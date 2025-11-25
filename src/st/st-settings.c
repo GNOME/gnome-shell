@@ -221,6 +221,8 @@ st_settings_uninhibit_animations (StSettings *settings)
 {
   gboolean enable_animations;
 
+  g_return_if_fail (settings->inhibit_animations_count > 0);
+
   enable_animations = get_enable_animations (settings);
   settings->inhibit_animations_count--;
 
