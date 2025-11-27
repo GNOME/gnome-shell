@@ -761,11 +761,7 @@ export const LayoutManager = GObject.registerClass({
             await this._updateBackgrounds();
         }
 
-        // Hack: Work around grab issue when testing greeter UI in nested
-        if (GLib.getenv('GDM_GREETER_TEST') === '1')
-            setTimeout(() => this.emit('startup-prepared'), 200);
-        else
-            this.emit('startup-prepared');
+        this.emit('startup-prepared');
     }
 
     async _startupAnimation() {
