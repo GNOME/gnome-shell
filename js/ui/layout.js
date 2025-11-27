@@ -734,8 +734,6 @@ export const LayoutManager = GObject.registerClass({
 
         // Force an update of the regions before we scale the UI group to
         // get the correct allocation for the struts.
-        // Do this even when we don't animate on restart, so that maximized
-        // windows restore to the right size.
         this._updateRegions();
 
         if (Main.sessionMode.isGreeter) {
