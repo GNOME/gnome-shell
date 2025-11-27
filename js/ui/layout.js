@@ -672,8 +672,15 @@ export const LayoutManager = GObject.registerClass({
         global.stage.show();
 
         try {
-            await this._prepareStartupAnimation();
-            await this._startupAnimation();
+            if (Main.sessionMode.isGreeter) {
+                // no further preparations necessary
+                this.emit('startup-prepared');
+                await this._startupAnimationGreeter();
+            } else {
+                await this._prepareStartupAnimationSession();
+                this.emit('startup-prepared');
+                await this._startupAnimationSession();
+            }
         } catch (e) {
             logError(e);
         } finally {
@@ -719,8 +726,10 @@ export const LayoutManager = GObject.registerClass({
     // When starting a normal user session, we want to grow it out of the middle
     // of the screen.
 
-    async _prepareStartupAnimation() {
+    async _prepareStartupAnimationSession() {
         await this._ensurePrimaryMonitor();
+
+        this.keyboardBox.hide();
 
         // During the initial transition, add a simple actor to block all events,
         // so they don't get delivered to X11 windows that have been transformed.
@@ -736,40 +745,26 @@ export const LayoutManager = GObject.registerClass({
         // get the correct allocation for the struts.
         this._updateRegions();
 
-        if (Main.sessionMode.isGreeter) {
-            this.panelBox.translation_y = -this.panelBox.height;
-        } else {
-            this.keyboardBox.hide();
+        const monitor = this.primaryMonitor;
 
-            const monitor = this.primaryMonitor;
+        if (!Main.sessionMode.hasOverview) {
+            const x = monitor.x + monitor.width / 2.0;
+            const y = monitor.y + monitor.height / 2.0;
 
-            if (!Main.sessionMode.hasOverview) {
-                const x = monitor.x + monitor.width / 2.0;
-                const y = monitor.y + monitor.height / 2.0;
-
-                this.uiGroup.set_pivot_point(
-                    x / global.screen_width,
-                    y / global.screen_height);
-                this.uiGroup.scale_x = this.uiGroup.scale_y = 0.75;
-                this.uiGroup.opacity = 0;
-            }
-
-            global.window_group.set_clip(monitor.x, monitor.y, monitor.width, monitor.height);
-
-            await this._updateBackgrounds();
+            this.uiGroup.set_pivot_point(
+                x / global.screen_width,
+                y / global.screen_height);
+            this.uiGroup.scale_x = this.uiGroup.scale_y = 0.75;
+            this.uiGroup.opacity = 0;
         }
 
-        this.emit('startup-prepared');
-    }
+        global.window_group.set_clip(monitor.x, monitor.y, monitor.width, monitor.height);
 
-    async _startupAnimation() {
-        if (Main.sessionMode.isGreeter)
-            await this._startupAnimationGreeter();
-        else
-            await this._startupAnimationSession();
+        await this._updateBackgrounds();
     }
 
     async _startupAnimationGreeter() {
+        this.panelBox.translation_y = -this.panelBox.height;
         await this.panelBox.easeAsync({
             translation_y: 0,
             duration: STARTUP_ANIMATION_TIME,
@@ -792,7 +787,7 @@ export const LayoutManager = GObject.registerClass({
     }
 
     _startupAnimationComplete() {
-        this._coverPane.destroy();
+        this._coverPane?.destroy();
         this._coverPane = null;
 
         this._systemBackground.destroy();
