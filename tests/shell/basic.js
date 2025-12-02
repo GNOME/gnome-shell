@@ -14,6 +14,9 @@ export var METRICS = {};
 export async function run() {
     console.debug('Running basic perf test');
 
+    if (!Main.overview.visible)
+        throw new Error('Overview should be visible on startup');
+
     /* eslint-disable no-await-in-loop */
     Scripting.defineScriptEvent('topBarNavStart', 'Starting to navigate the top bar');
     Scripting.defineScriptEvent('topBarNavDone', 'Done navigating the top bar');
