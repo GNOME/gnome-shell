@@ -282,19 +282,20 @@ async function _initializeUI() {
     if (automationScript) {
         Scripting = await import('./scripting.js');
         perfModule = await import(automationScript.get_uri());
-        if (perfModule.init)
-            perfModule.init();
+        perfModule.init?.();
     }
 
     layoutManager.connect('startup-complete', () => {
         if (actionMode === Shell.ActionMode.NONE)
             actionMode = Shell.ActionMode.NORMAL;
 
-        if (screenShield)
-            screenShield.lockIfWasLocked();
+        screenShield?.lockIfWasLocked();
 
-        if (sessionMode.currentMode !== 'gdm' &&
-            sessionMode.currentMode !== 'initial-setup') {
+        const isUserSession =
+            !sessionMode.isGreeter &&
+            sessionMode.currentMode !== 'initial-setup';
+
+        if (isUserSession) {
             GLib.log_structured(LOG_DOMAIN, GLib.LogLevelFlags.LEVEL_MESSAGE, {
                 'MESSAGE': 'GNOME Shell completed startup',
                 'MESSAGE_ID': GNOMESHELL_STARTED_MESSAGE_ID,
@@ -312,8 +313,7 @@ async function _initializeUI() {
             }
         }
 
-        if (sessionMode.currentMode !== 'gdm' &&
-            sessionMode.currentMode !== 'initial-setup')
+        if (isUserSession)
             _handleLockScreenWarning();
 
         LoginManager.registerDisplayWithGDM();
@@ -324,11 +324,8 @@ async function _initializeUI() {
         }
     });
 
-    if (sessionMode.isGreeter && screenShield) {
-        layoutManager.connect('startup-prepared', () => {
-            screenShield.showDialog();
-        });
-    }
+    if (sessionMode.isGreeter && screenShield)
+        layoutManager.connect('startup-prepared', () => screenShield.showDialog());
 
     layoutManager.init();
     overview.init();
