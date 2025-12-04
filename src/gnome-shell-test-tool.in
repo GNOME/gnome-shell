@@ -94,6 +94,12 @@ def start_shell(xdg_home, wrap=None, perf_output=None):
         args.append('--wayland-display')
         args.append('gnome-shell-test-display')
 
+    if options.mode:
+        if options.mode == 'gdm':
+            env['GDM_GREETER_TEST'] = '1'
+
+        args.append(f'--mode={options.mode}')
+
     gsettings_config.save(xdg_home)
 
     print("args: {}".format(args))
@@ -256,6 +262,8 @@ parser.add_argument("--disable-animations", action="store_true",
                     help="Run with animations disabled")
 parser.add_argument("--extension",
                     help="Run with extension installed and enabled")
+parser.add_argument("--mode",
+                    help="Run using the provided mode")
 
 options = parser.parse_args()
 
