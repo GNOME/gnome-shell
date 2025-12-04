@@ -82,6 +82,12 @@ shell_tests = [
     'repeat_without_animations': true,
   },
   {
+    'name': 'minimalGdm',
+    'basename': 'minimal',
+    'options': ['--mode=gdm'],
+    'repeat_without_animations': true,
+  },
+  {
     'name': 'basic',
     'repeat_without_animations': true,
   },
