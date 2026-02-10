@@ -276,6 +276,16 @@ async function _initializeUI() {
         loop.run();
     });
 
+    let Scripting;
+    let perfModule;
+    const {automationScript} = global;
+    if (automationScript) {
+        Scripting = await import('./scripting.js');
+        perfModule = await import(automationScript.get_uri());
+        if (perfModule.init)
+            perfModule.init();
+    }
+
     layoutManager.init();
     overview.init();
 
@@ -323,16 +333,6 @@ async function _initializeUI() {
         layoutManager.connect('startup-prepared', () => {
             screenShield.showDialog();
         });
-    }
-
-    let Scripting;
-    let perfModule;
-    const {automationScript} = global;
-    if (automationScript) {
-        Scripting = await import('./scripting.js');
-        perfModule = await import(automationScript.get_uri());
-        if (perfModule.init)
-            perfModule.init();
     }
 
     layoutManager.connect('startup-complete', () => {
