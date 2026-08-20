@@ -8,6 +8,11 @@ import * as Main from '../ui/main.js';
 import * as SignalTracker from '../misc/signalTracker.js';
 
 const SCALE_N_STEPS = 20;
+const BRIGHTNESS_ANIM_INTERVAL_MS = 16;
+const BRIGHTNESS_ANIM_THRESHOLD = 0.002;
+const BRIGHTNESS_SMOOTHING_USER = 0.3;
+const BRIGHTNESS_SMOOTHING_DIMMING = 0.05;
+const BRIGHTNESS_SMOOTHING_AUTO = 0.08;
 
 const KEYBINDING_SCHEMA = 'org.gnome.shell.keybindings';
 const POWER_SCHEMA = 'org.gnome.settings-daemon.plugins.power';
@@ -103,7 +108,7 @@ export const BrightnessManager = GObject.registerClass({
         if (this._dimmingEnabled === enable)
             return;
         this._dimmingEnabled = enable;
-        this._applyToBacklights();
+        this._applyToBacklights({smoothing: BRIGHTNESS_SMOOTHING_DIMMING});
     }
 
     get autoBrightnessTarget() {
@@ -114,7 +119,7 @@ export const BrightnessManager = GObject.registerClass({
         if (this._abTarget === target)
             return;
         this._abTarget = target;
-        this._applyToBacklights();
+        this._applyToBacklights({smoothing: BRIGHTNESS_SMOOTHING_AUTO});
     }
 
     get globalScale() {
@@ -213,6 +218,7 @@ export const BrightnessManager = GObject.registerClass({
 
         this._updating = true;
 
+        scale.stopAnimation();
         scale.readFromBacklight();
         // Disable dimming on any system-initiated backlight change
         this._dimmingEnabled = false;
@@ -230,7 +236,7 @@ export const BrightnessManager = GObject.registerClass({
         this._updating = true;
 
         this._syncGlobalFromMonitors();
-        this._applyToBacklights();
+        this._applyToBacklights({smoothing: BRIGHTNESS_SMOOTHING_USER});
         this._saveBrightnesses();
         this._showOSD([scale]);
 
@@ -247,7 +253,7 @@ export const BrightnessManager = GObject.registerClass({
         for (const scale of this._monitorScales.values())
             scale.value = this._globalScale.value * scale.scaleFactor;
 
-        this._applyToBacklights();
+        this._applyToBacklights({smoothing: BRIGHTNESS_SMOOTHING_USER});
         this._saveBrightnesses();
         this._showOSD(this._monitorScales.values());
 
@@ -275,7 +281,7 @@ export const BrightnessManager = GObject.registerClass({
         this._globalScale.value = max;
     }
 
-    _applyToBacklights() {
+    _applyToBacklights({smoothing = 0} = {}) {
         for (const scale of this._monitorScales.values()) {
             // When auto-brightness is active, the scale acts as a bias
             // around the sensor target rather than an absolute brightness
@@ -285,7 +291,10 @@ export const BrightnessManager = GObject.registerClass({
             const max = this._dimmingEnabled ? this._dimmingTarget : 1.0;
             const brightness = Math.min(max, target);
 
-            scale.writeToBacklight(brightness);
+            if (smoothing > 0)
+                scale.animateToBacklight(brightness, smoothing);
+            else
+                scale.writeToBacklight(brightness);
         }
     }
 
@@ -440,6 +449,9 @@ const MonitorBrightnessScale = GObject.registerClass({
         this._monitor = monitor;
         this._scaleFactor = 1.0;
         this._writingBacklight = false;
+        this._animId = 0;
+        this._animTarget = 0;
+        this._animCurrent = 0;
 
         this._backlights = this._monitor.get_monitors()
             .filter(m => m.get_backlight() && m.is_active())
@@ -451,6 +463,11 @@ const MonitorBrightnessScale = GObject.registerClass({
                     this.emit('backlight-changed');
             }, this);
         }
+    }
+
+    destroy() {
+        this.stopAnimation();
+        super.destroy();
     }
 
     get monitor() {
@@ -488,7 +505,47 @@ const MonitorBrightnessScale = GObject.registerClass({
     }
 
     writeToBacklight(brightness) {
+        this.stopAnimation();
         this._writeRaw(brightness);
+    }
+
+    animateToBacklight(brightness, smoothing) {
+        this._animTarget = brightness;
+        this._animSmoothing = smoothing;
+
+        // Already animating. The running timer picks up the new target and
+        // smoothing on its next tick.
+        if (this._animId)
+            return;
+
+        const current = this._getCurrentRelativeBrightness();
+        this._animCurrent = current >= 0 ? current : brightness;
+
+        this._animId = GLib.timeout_add(
+            GLib.PRIORITY_DEFAULT, BRIGHTNESS_ANIM_INTERVAL_MS, () => {
+                return this._animTick();
+            });
+    }
+
+    stopAnimation() {
+        if (this._animId) {
+            GLib.source_remove(this._animId);
+            this._animId = 0;
+        }
+    }
+
+    _animTick() {
+        const diff = this._animTarget - this._animCurrent;
+
+        if (Math.abs(diff) < BRIGHTNESS_ANIM_THRESHOLD) {
+            this._writeRaw(this._animTarget);
+            this._animId = 0;
+            return GLib.SOURCE_REMOVE;
+        }
+
+        this._animCurrent += diff * this._animSmoothing;
+        this._writeRaw(this._animCurrent);
+        return GLib.SOURCE_CONTINUE;
     }
 
     _writeRaw(brightness) {
