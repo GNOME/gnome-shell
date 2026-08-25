@@ -133,6 +133,9 @@ export const BrightnessManager = GObject.registerClass({
     _setupKeybindings() {
         const settings = new Gio.Settings({schema_id: KEYBINDING_SCHEMA});
 
+        // Unlike volume keys which are held down and use software key
+        // repeat, brightness keys generate discrete press+release pairs
+        // from firmware/ACPI, making software key repeat impossible.
         const bindings = [
             ['screen-brightness-up', () => this._globalScale?.stepUp()],
             ['screen-brightness-up-monitor', () => this._currentMonitorScale()?.stepUp()],
