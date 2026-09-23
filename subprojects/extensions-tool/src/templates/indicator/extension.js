@@ -27,8 +27,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 const Indicator = GObject.registerClass(
 class Indicator extends PanelMenu.Button {
-    _init() {
-        super._init(0.0, _('My Shiny Indicator'));
+    constructor() {
+        super(0.0, _('My Shiny Indicator'));
 
         this.add_child(new St.Icon({
             icon_name: 'face-smile-symbolic',
