@@ -1069,10 +1069,11 @@ export const LoginDialog = GObject.registerClass({
             });
 
         loginManager.connectObject(
-            'session-removed', (lm, sessionId) => {
+            'session-removed', async (lm, sessionId) => {
                 if (sessionId === conflictingSession.Id) {
                     conflictingSessionDialog.close();
-                    this._authPrompt.finish(() => this._startSession(serviceName));
+                    await this._authPrompt.finish();
+                    this._startSession(serviceName);
                 }
             }, this);
 
@@ -1141,7 +1142,7 @@ export const LoginDialog = GObject.registerClass({
                 }
             }
 
-            this._authPrompt.finish(() => this._startSession(serviceName));
+            this._authPrompt.finish().then(() => this._startSession(serviceName));
         } catch (error) {
             logError(error, `Failed to start session '${sessionId}'`);
             this._authPrompt.reset();
@@ -1436,7 +1437,7 @@ export const LoginDialog = GObject.registerClass({
         this._authPrompt.cancel();
     }
 
-    finish(onComplete) {
-        this._authPrompt.finish(onComplete);
+    async finish() {
+        await this._authPrompt.finish();
     }
 });
