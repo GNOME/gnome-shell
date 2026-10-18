@@ -20,6 +20,12 @@ export const BarLevel = GObject.registerClass({
     },
 }, class BarLevel extends St.DrawingArea {
     _init(params) {
+        super._init({
+            style_class: 'barlevel',
+            accessible_role: Atk.Role.LEVEL_BAR,
+            ...params,
+        });
+
         this._maxValue = 1;
         this._value = 0;
         this._overdriveStart = 1;
@@ -32,11 +38,6 @@ export const BarLevel = GObject.registerClass({
         this._barLevelActiveColor = null;
         this._barLevelOverdriveColor = null;
 
-        super._init({
-            style_class: 'barlevel',
-            accessible_role: Atk.Role.LEVEL_BAR,
-            ...params,
-        });
         this.connect('notify::allocation', () => {
             this._barLevelWidth = this.allocation.get_width();
         });

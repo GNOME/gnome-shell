@@ -239,14 +239,14 @@ class ShutdownItem extends QuickSettingsItem {
 const LockItem = GObject.registerClass(
 class LockItem extends QuickSettingsItem {
     _init() {
-        this._systemActions = new SystemActions.getDefault();
-
         super._init({
             style_class: 'icon-button',
             can_focus: true,
             icon_name: 'system-lock-screen-symbolic',
             accessible_name: C_('action', 'Lock Screen'),
         });
+
+        this._systemActions = new SystemActions.getDefault();
 
         this._systemActions.bind_property('can-lock-screen',
             this, 'visible',

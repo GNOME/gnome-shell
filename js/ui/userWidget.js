@@ -170,9 +170,6 @@ class UserWidgetLabel extends St.Widget {
 export const UserWidget = GObject.registerClass(
 class UserWidget extends St.BoxLayout {
     _init(user, orientation = Clutter.Orientation.HORIZONTAL) {
-        // If user is null, that implies a username-based login authorization.
-        this._user = user;
-
         const vertical = orientation === Clutter.Orientation.VERTICAL;
         const xAlign = vertical ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.START;
         const styleClass = vertical ? 'user-widget vertical' : 'user-widget horizontal';
@@ -182,6 +179,9 @@ class UserWidget extends St.BoxLayout {
             orientation,
             xAlign,
         });
+
+        // If user is null, that implies a username-based login authorization.
+        this._user = user;
 
         this._avatar = new Avatar(user);
         this._avatar.x_align = Clutter.ActorAlign.CENTER;

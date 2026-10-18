@@ -41,10 +41,10 @@ const RadialShaderEffect = GObject.registerClass({
     },
 }, class RadialShaderEffect extends Clutter.ShaderEffect {
     _init(params) {
+        super._init(params);
+
         this._brightness = undefined;
         this._sharpness = undefined;
-
-        super._init(params);
 
         this.brightness = 1.0;
         this.sharpness = 0.0;

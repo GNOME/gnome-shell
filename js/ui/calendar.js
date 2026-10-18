@@ -408,6 +408,12 @@ export const Calendar = GObject.registerClass({
     Signals: {'selected-date-changed': {param_types: [GLib.DateTime.$gtype]}},
 }, class Calendar extends St.Widget {
     _init() {
+        super._init({
+            style_class: 'calendar',
+            layout_manager: new Clutter.GridLayout(),
+            reactive: true,
+        });
+
         this._settings = new Gio.Settings({schema_id: 'org.gnome.desktop.calendar'});
 
         this._settings.connect(`changed::${WEEK_START_DAY_KEY}`, this._onSettingsChange.bind(this));
@@ -438,12 +444,6 @@ export const Calendar = GObject.registerClass({
         this._selectedDate = new Date();
 
         this._shouldDateGrabFocus = false;
-
-        super._init({
-            style_class: 'calendar',
-            layout_manager: new Clutter.GridLayout(),
-            reactive: true,
-        });
 
         this._buildHeader();
 

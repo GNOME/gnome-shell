@@ -305,13 +305,13 @@ const PadDiagram = GObject.registerClass({
     },
 }, class PadDiagram extends St.DrawingArea {
     _init(params) {
+        super._init(params);
         const file = Gio.File.new_for_uri('resource:///org/gnome/shell/theme/pad-osd.css');
         const [success_, css] = file.load_contents(null);
         this._curEdited = null;
         this._css = new TextDecoder().decode(css);
         this._labels = [];
         this._activeButtons = [];
-        super._init(params);
     }
 
     get image() {

@@ -58,12 +58,6 @@ export class WindowPreview extends Shell.WindowPreview {
     }
 
     _init(metaWindow, workspace, overviewAdjustment) {
-        this.metaWindow = metaWindow;
-        this.metaWindow._delegate = this;
-        this._windowActor = metaWindow.get_compositor_private();
-        this._workspace = workspace;
-        this._overviewAdjustment = overviewAdjustment;
-
         const windowContainer = new Clutter.Actor({
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
         });
@@ -75,6 +69,12 @@ export class WindowPreview extends Shell.WindowPreview {
             offscreen_redirect: Clutter.OffscreenRedirect.AUTOMATIC_FOR_OPACITY,
             windowContainer,
         });
+
+        this.metaWindow = metaWindow;
+        this.metaWindow._delegate = this;
+        this._windowActor = metaWindow.get_compositor_private();
+        this._workspace = workspace;
+        this._overviewAdjustment = overviewAdjustment;
 
         windowContainer.connect('notify::scale-x',
             () => this._adjustOverlayOffsets());

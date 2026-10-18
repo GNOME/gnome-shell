@@ -3188,18 +3188,19 @@ export class ScreenshotService {
 export const SelectArea = GObject.registerClass(
 class SelectArea extends St.Widget {
     _init() {
-        this._startX = -1;
-        this._startY = -1;
-        this._lastX = 0;
-        this._lastY = 0;
-        this._result = null;
-
         super._init({
             visible: false,
             reactive: true,
             x: 0,
             y: 0,
         });
+
+        this._startX = -1;
+        this._startY = -1;
+        this._lastX = 0;
+        this._lastY = 0;
+        this._result = null;
+
         Main.uiGroup.add_child(this);
 
         this._grabHelper = new GrabHelper.GrabHelper(this);
@@ -3309,12 +3310,12 @@ const RecolorEffect = GObject.registerClass({
     },
 }, class RecolorEffect extends Clutter.ShaderEffect {
     _init(params) {
+        super._init(params);
+
         this._color = new Cogl.Color();
         this._chroma = new Cogl.Color();
         this._threshold = 0;
         this._smoothing = 0;
-
-        super._init(params);
 
         this._updateColorUniform('recolor_color', this._color);
         this._updateColorUniform('chroma_color', this._chroma);

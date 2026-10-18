@@ -15,7 +15,6 @@ const PieTimer = GObject.registerClass({
     },
 }, class PieTimer extends St.DrawingArea {
     _init() {
-        this._angle = 0;
         super._init({
             style_class: 'pie-timer',
             opacity: 0,
@@ -23,6 +22,7 @@ const PieTimer = GObject.registerClass({
             can_focus: false,
             reactive: false,
         });
+        this._angle = 0;
 
         this.set_pivot_point(0.5, 0.5);
     }

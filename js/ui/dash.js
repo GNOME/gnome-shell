@@ -316,6 +316,13 @@ export const Dash = GObject.registerClass({
     }
 
     _init() {
+        super._init({
+            name: 'dash',
+            offscreen_redirect: Clutter.OffscreenRedirect.ALWAYS,
+            layout_manager: new Clutter.BinLayout(),
+            reactive: true,
+        });
+
         this._maxWidth = -1;
         this._maxHeight = -1;
         this.iconSize = 64;
@@ -328,13 +335,6 @@ export const Dash = GObject.registerClass({
         this._showLabelTimeoutId = 0;
         this._resetHoverTimeoutId = 0;
         this._labelShowing = false;
-
-        super._init({
-            name: 'dash',
-            offscreen_redirect: Clutter.OffscreenRedirect.ALWAYS,
-            layout_manager: new Clutter.BinLayout(),
-            reactive: true,
-        });
 
         this._dashContainer = new St.BoxLayout({
             x_align: Clutter.ActorAlign.CENTER,

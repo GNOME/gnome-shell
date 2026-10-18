@@ -66,15 +66,15 @@ class MaxWidthBox extends St.BoxLayout {
 export const SearchResult = GObject.registerClass(
 class SearchResult extends St.Button {
     _init(provider, metaInfo, resultsView) {
-        this.provider = provider;
-        this.metaInfo = metaInfo;
-        this._resultsView = resultsView;
-
         super._init({
             reactive: true,
             can_focus: true,
             track_hover: true,
         });
+
+        this.provider = provider;
+        this.metaInfo = metaInfo;
+        this._resultsView = resultsView;
     }
 
     vfunc_clicked() {
@@ -953,7 +953,6 @@ export const SearchResultsView = GObject.registerClass({
 const ProviderInfo = GObject.registerClass(
 class ProviderInfo extends St.Button {
     _init(provider) {
-        this.provider = provider;
         super._init({
             style_class: 'search-provider-icon',
             reactive: true,
@@ -962,6 +961,8 @@ class ProviderInfo extends St.Button {
             track_hover: true,
             y_align: Clutter.ActorAlign.START,
         });
+
+        this.provider = provider;
 
         this._content = new St.BoxLayout({
             orientation: Clutter.Orientation.HORIZONTAL,

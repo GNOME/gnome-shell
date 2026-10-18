@@ -8,11 +8,11 @@ import {QuickToggle, SystemIndicator} from '../quickSettings.js';
 const RotationToggle = GObject.registerClass(
 class RotationToggle extends QuickToggle {
     _init() {
-        this._systemActions = new SystemActions.getDefault();
-
         super._init({
             title: _('Auto Rotate'),
         });
+
+        this._systemActions = new SystemActions.getDefault();
 
         this._systemActions.bind_property('can-lock-orientation',
             this, 'visible',

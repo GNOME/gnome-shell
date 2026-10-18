@@ -922,6 +922,17 @@ const ActorLink = GObject.registerClass({
     },
 }, class ActorLink extends St.Button {
     _init(actor) {
+        const box = new St.BoxLayout();
+
+        super._init({
+            reactive: true,
+            track_hover: true,
+            toggle_mode: true,
+            style_class: 'actor-link',
+            child: box,
+            x_align: Clutter.ActorAlign.START,
+        });
+
         this._arrow = new St.Icon({
             icon_name: 'pan-end-symbolic',
             icon_size: 12,
@@ -944,19 +955,9 @@ const ActorLink = GObject.registerClass({
         });
         inspectButton.connect('clicked', () => this.emit('inspect-actor'));
 
-        const box = new St.BoxLayout();
         box.add_child(this._arrow);
         box.add_child(label);
         box.add_child(inspectButton);
-
-        super._init({
-            reactive: true,
-            track_hover: true,
-            toggle_mode: true,
-            style_class: 'actor-link',
-            child: box,
-            x_align: Clutter.ActorAlign.START,
-        });
 
         this._actor = actor;
     }
@@ -1112,6 +1113,15 @@ const DebugFlag = GObject.registerClass({
         });
         box.add_child(flagLabel);
 
+        super._init({
+            style_class: 'lg-debug-flag-button',
+            can_focus: true,
+            toggleMode: true,
+            child: box,
+            label_actor: flagLabel,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+
         this._flagSwitch = new PopupMenu.Switch(false);
         this._stateHandler = this._flagSwitch.connect('notify::state', () => {
             if (this._flagSwitch.state)
@@ -1136,15 +1146,6 @@ const DebugFlag = GObject.registerClass({
         });
 
         box.add_child(this._flagSwitch);
-
-        super._init({
-            style_class: 'lg-debug-flag-button',
-            can_focus: true,
-            toggleMode: true,
-            child: box,
-            label_actor: flagLabel,
-            y_align: Clutter.ActorAlign.CENTER,
-        });
 
         this.connect('clicked', () => this._flagSwitch.toggle());
     }

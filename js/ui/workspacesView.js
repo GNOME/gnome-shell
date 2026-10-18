@@ -590,20 +590,20 @@ class ExtraWorkspaceView extends WorkspacesViewBase {
 export const SecondaryMonitorDisplay = GObject.registerClass(
 class SecondaryMonitorDisplay extends St.Widget {
     _init(monitorIndex, controls, scrollAdjustment, fitModeAdjustment, overviewAdjustment) {
+        super._init({
+            style_class: 'secondary-monitor-workspaces',
+            constraints: new Layout.MonitorConstraint({
+                index: monitorIndex,
+                work_area: true,
+            }),
+            clip_to_allocation: true,
+        });
+
         this._monitorIndex = monitorIndex;
         this._controls = controls;
         this._scrollAdjustment = scrollAdjustment;
         this._fitModeAdjustment = fitModeAdjustment;
         this._overviewAdjustment = overviewAdjustment;
-
-        super._init({
-            style_class: 'secondary-monitor-workspaces',
-            constraints: new Layout.MonitorConstraint({
-                index: this._monitorIndex,
-                work_area: true,
-            }),
-            clip_to_allocation: true,
-        });
 
         this.connect('destroy', () => this._onDestroy());
 

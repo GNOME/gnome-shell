@@ -326,8 +326,6 @@ export const Switch = GObject.registerClass({
     },
 }, class Switch extends St.Widget {
     _init(state) {
-        this._state = false;
-
         super._init({
             style_class: 'toggle-switch',
             accessible_role: Atk.Role.CHECK_BOX,
@@ -335,6 +333,8 @@ export const Switch = GObject.registerClass({
             track_hover: true,
             reactive: true,
         });
+
+        this._state = false;
 
         const box = new St.BoxLayout({
             x_expand: true,

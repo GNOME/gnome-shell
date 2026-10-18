@@ -310,9 +310,9 @@ export const IconGridLayout = GObject.registerClass({
     },
 }, class IconGridLayout extends Clutter.LayoutManager {
     _init(params = {}) {
-        this._orientation = params.orientation ?? Clutter.Orientation.VERTICAL;
 
         super._init(params);
+        this._orientation = params.orientation ?? Clutter.Orientation.VERTICAL;
 
         if (!this.pagePadding)
             this.pagePadding = new Clutter.Margin();
@@ -1176,8 +1176,6 @@ export const IconGrid = GObject.registerClass({
             row_spacing: 0,
         });
         const layoutManager = new IconGridLayout(layoutParams);
-        const pagesChangedId = layoutManager.connect('pages-changed',
-            () => this.emit('pages-changed'));
 
         super._init({
             style_class: 'icon-grid',
@@ -1185,6 +1183,9 @@ export const IconGrid = GObject.registerClass({
             x_expand: true,
             y_expand: true,
         });
+
+        const pagesChangedId = layoutManager.connect('pages-changed',
+            () => this.emit('pages-changed'));
 
         this._gridModes = defaultGridModes;
         this._currentPage = 0;
