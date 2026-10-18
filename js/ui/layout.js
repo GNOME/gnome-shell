@@ -44,49 +44,25 @@ export const MonitorConstraint = GObject.registerClass({
     },
 }, class MonitorConstraint extends Clutter.Constraint {
     _init(props) {
-        this._primary = false;
-        this._index = -1;
-        this._workArea = false;
 
         super._init(props);
-    }
+        this.connect('notify::primary', () => {
+            if (this.primary)
+                this.index = -1;
 
-    get primary() {
-        return this._primary;
-    }
+            this.actor?.queue_relayout();
+        });
 
-    set primary(v) {
-        if (v)
-            this._index = -1;
-        this._primary = v;
-        if (this.actor)
-            this.actor.queue_relayout();
-        this.notify('primary');
-    }
+        this.connect('notify::index', () => {
+            if (this.index >= 0)
+                this.primary = false;
 
-    get index() {
-        return this._index;
-    }
+            this.actor?.queue_relayout();
+        });
 
-    set index(v) {
-        this._primary = false;
-        this._index = v;
-        if (this.actor)
-            this.actor.queue_relayout();
-        this.notify('index');
-    }
-
-    get workArea() {
-        return this._workArea;
-    }
-
-    set workArea(v) {
-        if (v === this._workArea)
-            return;
-        this._workArea = v;
-        if (this.actor)
-            this.actor.queue_relayout();
-        this.notify('work-area');
+        this.connect('notify::work-area', () => {
+            this.actor?.queue_relayout();
+        });
     }
 
     vfunc_set_actor(actor) {
@@ -119,20 +95,20 @@ export const MonitorConstraint = GObject.registerClass({
     }
 
     vfunc_update_allocation(actor, actorBox) {
-        if (!this._primary && this._index < 0)
+        if (!this.primary && this.index < 0)
             return;
 
         if (!Main.layoutManager.primaryMonitor)
             return;
 
         let index;
-        if (this._primary)
+        if (this.primary)
             index = Main.layoutManager.primaryIndex;
         else
-            index = Math.min(this._index, Main.layoutManager.monitors.length - 1);
+            index = Math.min(this.index, Main.layoutManager.monitors.length - 1);
 
         let rect;
-        if (this._workArea) {
+        if (this.workArea) {
             const workspaceManager = global.workspace_manager;
             const ws = workspaceManager.get_workspace_by_index(0);
             rect = ws.get_work_area_for_monitor(index);
