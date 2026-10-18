@@ -14,8 +14,8 @@ import {wiggle} from '../../misc/animationUtils.js';
 
 const KeyringDialog = GObject.registerClass(
 class KeyringDialog extends ModalDialog.ModalDialog {
-    _init() {
-        super._init({styleClass: 'prompt-dialog'});
+    constructor() {
+        super({styleClass: 'prompt-dialog'});
 
         this.prompt = new Shell.KeyringPrompt();
         this.prompt.connect('show-password', this._onShowPassword.bind(this));
@@ -200,8 +200,8 @@ class KeyringDummyDialog {
 
 const KeyringPrompter = GObject.registerClass(
 class KeyringPrompter extends Gcr.SystemPrompter {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this.connect('new-prompt', () => {
             const dialog = this._enabled
                 ? new KeyringDialog()

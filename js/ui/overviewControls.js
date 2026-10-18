@@ -38,9 +38,9 @@ export const ControlsState = {
 
 const ControlsManagerLayout = GObject.registerClass(
 class ControlsManagerLayout extends Clutter.LayoutManager {
-    _init(searchEntry, appDisplay, workspacesDisplay, workspacesThumbnails,
+    constructor(searchEntry, appDisplay, workspacesDisplay, workspacesThumbnails,
         searchController, dash, stateAdjustment) {
-        super._init();
+        super();
 
         this._appDisplay = appDisplay;
         this._workspacesDisplay = workspacesDisplay;
@@ -267,8 +267,8 @@ export const OverviewAdjustment = GObject.registerClass({
             false),
     },
 }, class OverviewAdjustment extends St.Adjustment {
-    _init(actor) {
-        super._init({
+    constructor(actor) {
+        super({
             actor,
             value: ControlsState.WINDOW_PICKER,
             lower: ControlsState.HIDDEN,
@@ -312,8 +312,8 @@ export const OverviewAdjustment = GObject.registerClass({
 
 export const ControlsManager = GObject.registerClass(
 class ControlsManager extends St.Widget {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'controls-manager',
             x_expand: true,
             y_expand: true,

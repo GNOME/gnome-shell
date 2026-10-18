@@ -52,8 +52,8 @@ function getScreenshotNotificationSource() {
 
 const IconLabelButton = GObject.registerClass(
 class IconLabelButton extends St.Button {
-    _init(iconName, label, params) {
-        super._init(params);
+    constructor(iconName, label, params) {
+        super(params);
 
         this._container = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
@@ -73,8 +73,8 @@ class IconLabelButton extends St.Button {
 
 export const Tooltip = GObject.registerClass(
 class Tooltip extends St.Label {
-    _init(widget, params) {
-        super._init(params);
+    constructor(widget, params) {
+        super(params);
 
         this._widget = widget;
         this._timeoutId = null;
@@ -143,8 +143,8 @@ class Tooltip extends St.Label {
 
 const UIAreaIndicator = GObject.registerClass(
 class UIAreaIndicator extends St.Widget {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
 
         this._topRect = new St.Widget({style_class: 'screenshot-ui-area-indicator-shade'});
         this._topRect.add_constraint(new Clutter.BindConstraint({
@@ -256,8 +256,8 @@ const SELECTION_KEYBOARD_INCREMENT = 5;
 const UIAreaSelector = GObject.registerClass({
     Signals: {'drag-started': {}, 'drag-ended': {}},
 }, class UIAreaSelector extends St.Widget {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
 
         this._areaIndicator = new UIAreaIndicator();
         this._areaIndicator.add_constraint(new Clutter.BindConstraint({
@@ -886,8 +886,8 @@ const UIAreaSelector = GObject.registerClass({
 
 const UIWindowSelectorLayout = GObject.registerClass(
 class UIWindowSelectorLayout extends Workspace.WorkspaceLayout {
-    _init(monitorIndex) {
-        super._init(null, monitorIndex, null);
+    constructor(monitorIndex) {
+        super(null, monitorIndex, null);
     }
 
     vfunc_set_container(container) {
@@ -1107,8 +1107,8 @@ class UIWindowSelectorWindowContent extends Clutter.Actor {
 
 const UIWindowSelectorWindow = GObject.registerClass(
 class UIWindowSelectorWindow extends St.Button {
-    _init(actor, params) {
-        super._init({
+    constructor(actor, params) {
+        super({
             child: new UIWindowSelectorWindowContent(actor),
             ...params,
         });
@@ -1165,8 +1165,8 @@ class UIWindowSelectorWindow extends St.Button {
 
 const UIWindowSelector = GObject.registerClass(
 class UIWindowSelector extends St.Widget {
-    _init(monitorIndex, params) {
-        super._init(params);
+    constructor(monitorIndex, params) {
+        super(params);
         super.layout_manager = new Clutter.BinLayout();
 
         this._monitorIndex = monitorIndex;
@@ -1503,8 +1503,8 @@ export class ScreenshotUI extends St.Widget {
         );
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'screenshot-ui',
             constraints: new Clutter.BindConstraint({
                 source: global.stage,
@@ -3187,8 +3187,8 @@ export class ScreenshotService {
 
 export const SelectArea = GObject.registerClass(
 class SelectArea extends St.Widget {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             visible: false,
             reactive: true,
             x: 0,
@@ -3309,8 +3309,8 @@ const RecolorEffect = GObject.registerClass({
             0.0, 1.0, 0.0),
     },
 }, class RecolorEffect extends Clutter.ShaderEffect {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
 
         this._color = new Cogl.Color();
         this._chroma = new Cogl.Color();
@@ -3404,8 +3404,8 @@ const RecolorEffect = GObject.registerClass({
 
 export const PickPixel = GObject.registerClass(
 class PickPixel extends St.Widget {
-    _init(screenshot) {
-        super._init({visible: false, reactive: true});
+    constructor(screenshot) {
+        super({visible: false, reactive: true});
 
         this._screenshot = screenshot;
 
@@ -3499,8 +3499,8 @@ const FLASHSPOT_ANIMATION_OUT_TIME = 500; // milliseconds
 
 export const Flashspot = GObject.registerClass(
 class Flashspot extends Lightbox.Lightbox {
-    _init(area) {
-        super._init(Main.uiGroup, {
+    constructor(area) {
+        super(Main.uiGroup, {
             inhibitEvents: true,
             width: area.width,
             height: area.height,

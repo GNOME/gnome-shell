@@ -48,8 +48,8 @@ Gio._promisify(Shell, 'util_stop_systemd_unit');
 
 const DisplayChangeDialog = GObject.registerClass(
 class DisplayChangeDialog extends ModalDialog.ModalDialog {
-    _init(wm) {
-        super._init();
+    constructor(wm) {
+        super();
 
         this._wm = wm;
 
@@ -125,8 +125,8 @@ class DisplayChangeDialog extends ModalDialog.ModalDialog {
 
 export const WindowDimmer = GObject.registerClass(
 class WindowDimmer extends Clutter.BrightnessContrastEffect {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: WINDOW_DIMMER_EFFECT_NAME,
             enabled: false,
         });
@@ -383,8 +383,8 @@ class WorkspaceTracker {
 
 export const TilePreview = GObject.registerClass(
 class TilePreview extends St.Widget {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         global.window_group.add_child(this);
 
         this._reset();
@@ -471,8 +471,8 @@ class TilePreview extends St.Widget {
 
 const ResizePopup = GObject.registerClass(
 class ResizePopup extends St.Widget {
-    _init() {
-        super._init({layout_manager: new Clutter.BinLayout()});
+    constructor() {
+        super({layout_manager: new Clutter.BinLayout()});
         this._label = new St.Label({
             style_class: 'resize-popup',
             x_align: Clutter.ActorAlign.CENTER,

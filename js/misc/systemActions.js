@@ -78,8 +78,8 @@ const SystemActions = GObject.registerClass({
             null),
     },
 }, class SystemActions extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._canHavePowerOff = true;
         this._powerOffNeedsAuth = false;

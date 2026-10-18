@@ -7,8 +7,8 @@ import {QuickToggle, SystemIndicator} from '../quickSettings.js';
 
 const DarkModeToggle = GObject.registerClass(
 class DarkModeToggle extends QuickToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             title: _('Dark Style'),
             iconName: 'dark-mode-symbolic',
         });
@@ -42,8 +42,8 @@ class DarkModeToggle extends QuickToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.quickSettingsItems.push(new DarkModeToggle());
     }

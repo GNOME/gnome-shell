@@ -207,8 +207,8 @@ function _setCheckBoxLabel(checkBox, text) {
 
 export const EndSessionDialog = GObject.registerClass(
 class EndSessionDialog extends ModalDialog.ModalDialog {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             styleClass: 'end-session-dialog',
             destroyOnClose: false,
         });

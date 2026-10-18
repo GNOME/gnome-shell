@@ -67,8 +67,8 @@ const ParentalControlsManager = GObject.registerClass({
             false),
     },
 }, class ParentalControlsManager extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._initialized = false;
         this._disabled = false;

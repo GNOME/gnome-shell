@@ -22,8 +22,8 @@ const VPN_UI_GROUP = 'VPN Plugin UI';
 
 const NetworkSecretDialog = GObject.registerClass(
 class NetworkSecretDialog extends ModalDialog.ModalDialog {
-    _init(agent, requestId, connection, settingName, hints, flags, contentOverride) {
-        super._init({styleClass: 'prompt-dialog'});
+    constructor(agent, requestId, connection, settingName, hints, flags, contentOverride) {
+        super({styleClass: 'prompt-dialog'});
 
         this._agent = agent;
         this._requestId = requestId;

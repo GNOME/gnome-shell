@@ -22,8 +22,8 @@ export const InputMethod = GObject.registerClass({
         'surrounding-text-set': {},
     },
 }, class InputMethod extends Clutter.InputMethod {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._hints = 0;
         this._purpose = 0;
         this._currentFocus = null;

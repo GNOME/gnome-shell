@@ -43,9 +43,9 @@ export const MonitorConstraint = GObject.registerClass({
             false),
     },
 }, class MonitorConstraint extends Clutter.Constraint {
-    _init(props) {
+    constructor(props) {
+        super(props);
 
-        super._init(props);
         this.connect('notify::primary', () => {
             if (this.primary)
                 this.index = -1;
@@ -170,8 +170,8 @@ export const LayoutManager = GObject.registerClass({
         'system-modal-opened': {},
     },
 }, class LayoutManager extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._rtl = Clutter.get_default_text_direction() === Clutter.TextDirection.RTL;
         this.monitors = [];
@@ -1123,8 +1123,8 @@ export const LayoutManager = GObject.registerClass({
 // overview.
 export const HotCorner = GObject.registerClass(
 class HotCorner extends Clutter.Actor {
-    _init(layoutManager, monitor, x, y) {
-        super._init();
+    constructor(layoutManager, monitor, x, y) {
+        super();
 
         this._monitor = monitor;
 
@@ -1368,8 +1368,8 @@ export class PressureBarrier extends Signals.EventEmitter {
 
 const ScreenTransition = GObject.registerClass(
 class ScreenTransition extends Clutter.Actor {
-    _init() {
-        super._init({visible: false});
+    constructor() {
+        super({visible: false});
     }
 
     vfunc_hide() {

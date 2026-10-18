@@ -33,8 +33,8 @@ export const ModalDialog = GObject.registerClass({
     },
     Signals: {'opened': {}, 'closed': {}},
 }, class ModalDialog extends St.Widget {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             visible: false,
             reactive: true,
             x: 0,

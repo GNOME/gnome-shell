@@ -23,8 +23,8 @@ export const InhibitShortcutsDialog = GObject.registerClass({
         'window': GObject.ParamSpec.override('window', Meta.InhibitShortcutsDialog),
     },
 }, class InhibitShortcutsDialog extends GObject.Object {
-    _init(window) {
-        super._init();
+    constructor(window) {
+        super();
         this._window = window;
 
         this._dialog = new ModalDialog.ModalDialog();

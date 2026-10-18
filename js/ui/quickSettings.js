@@ -25,8 +25,8 @@ export const QuickSettingsItem = GObject.registerClass({
             false),
     },
 }, class QuickSettingsItem extends St.Button {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
 
         if (this.hasMenu) {
             this.menu = new QuickToggleMenu(this);
@@ -52,8 +52,8 @@ export const QuickToggle = GObject.registerClass({
             Gio.Icon),
     },
 }, class QuickToggle extends QuickSettingsItem {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'quick-toggle button',
             accessible_role: Atk.Role.TOGGLE_BUTTON,
             can_focus: true,
@@ -162,8 +162,8 @@ export const QuickMenuToggle = GObject.registerClass({
             _('Open menu')),
     },
 }, class QuickMenuToggle extends QuickSettingsItem {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             ...params,
             hasMenu: true,
         });
@@ -264,8 +264,8 @@ export const QuickSlider = GObject.registerClass({
         'icon-clicked': {},
     },
 }, class QuickSlider extends QuickSettingsItem {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'quick-slider',
             ...params,
             can_focus: false,
@@ -563,8 +563,8 @@ const QuickSettingsLayout = GObject.registerClass({
             1, GLib.MAXINT32, 1),
     },
 }, class QuickSettingsLayout extends Clutter.LayoutManager {
-    _init(overlay, params) {
-        super._init(params);
+    constructor(overlay, params) {
+        super(params);
 
         this._overlay = overlay;
     }
@@ -877,8 +877,8 @@ export const QuickSettingsMenu = class extends PopupMenu.PopupMenu {
 
 export const SystemIndicator = GObject.registerClass(
 class SystemIndicator extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'panel-status-indicators-box',
             reactive: true,
             visible: false,

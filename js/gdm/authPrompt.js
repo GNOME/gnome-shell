@@ -31,8 +31,8 @@ export const MESSAGE_FADE_OUT_ANIMATION_TIME = 500;
 // when parental controls session limits are reached
 const ParentalControlsShield = GObject.registerClass(
 class ParentalControlsShield extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'parental-controls-shield',
             orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
@@ -155,8 +155,8 @@ export const AuthPrompt = GObject.registerClass({
             0, GLib.MAXUINT32, 0),
     },
 }, class AuthPrompt extends St.BoxLayout {
-    _init(gdmClient, mode) {
-        super._init({
+    constructor(gdmClient, mode) {
+        super({
             style_class: 'login-dialog-prompt-layout',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,

@@ -43,8 +43,8 @@ const BtClient = GObject.registerClass({
         'device-removed': {param_types: [GObject.TYPE_STRING]},
     },
 }, class BtClient extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._client = new GnomeBluetooth.Client();
         this._client.connect('notify::default-adapter-powered', () => {
@@ -271,8 +271,8 @@ class BluetoothDeviceItem extends PopupMenu.PopupBaseMenuItem {
 
 const BluetoothToggle = GObject.registerClass(
 class BluetoothToggle extends QuickMenuToggle {
-    _init(client) {
-        super._init({
+    constructor(client) {
+        super({
             title: _('Bluetooth'),
             menuButtonAccessibleName: _('Open Bluetooth menu'),
         });
@@ -441,8 +441,8 @@ class BluetoothToggle extends QuickMenuToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._client = new BtClient();
         this._client.connect('devices-changed', () => this._sync());

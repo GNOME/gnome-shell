@@ -215,8 +215,8 @@ class AuthRobot extends Signals.EventEmitter {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._indicator = this._addIndicator();
         this._indicator.icon_name = 'thunderbolt-symbolic';

@@ -199,8 +199,8 @@ export const MonitorGroup = GObject.registerClass({
             -Infinity, Infinity, 0),
     },
 }, class MonitorGroup extends St.Widget {
-    _init(monitor, workspaceIndices, movingWindow) {
-        super._init({
+    constructor(monitor, workspaceIndices, movingWindow) {
+        super({
             clip_to_allocation: true,
             style_class: 'workspace-animation',
         });

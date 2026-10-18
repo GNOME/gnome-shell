@@ -206,8 +206,8 @@ function _eventOverlapsInterval(e0, e1, i0, i1) {
 // an implementation that reads data from a session bus service
 export const DBusEventSource = GObject.registerClass(
 class DBusEventSource extends EventSourceBase {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._resetCache();
         this._isLoading = false;
 
@@ -407,8 +407,8 @@ class DBusEventSource extends EventSourceBase {
 export const Calendar = GObject.registerClass({
     Signals: {'selected-date-changed': {param_types: [GLib.DateTime.$gtype]}},
 }, class Calendar extends St.Widget {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'calendar',
             layout_manager: new Clutter.GridLayout(),
             reactive: true,
@@ -774,8 +774,8 @@ export const Calendar = GObject.registerClass({
 
 const Placeholder = GObject.registerClass(
 class Placeholder extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'message-list-placeholder',
             orientation: Clutter.Orientation.VERTICAL,
         });

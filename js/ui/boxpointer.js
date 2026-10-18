@@ -31,8 +31,8 @@ export const BoxPointer = GObject.registerClass({
      * @param {*} arrowSide side to draw the arrow on
      * @param {*} binProperties Properties to set on contained bin
      */
-    _init(arrowSide, binProperties) {
-        super._init();
+    constructor(arrowSide, binProperties) {
+        super();
 
         this.set_offscreen_redirect(Clutter.OffscreenRedirect.ALWAYS);
 

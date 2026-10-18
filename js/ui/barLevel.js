@@ -19,8 +19,8 @@ export const BarLevel = GObject.registerClass({
             1, 2, 1),
     },
 }, class BarLevel extends St.DrawingArea {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'barlevel',
             accessible_role: Atk.Role.LEVEL_BAR,
             ...params,

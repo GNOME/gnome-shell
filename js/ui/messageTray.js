@@ -214,8 +214,8 @@ export const NotificationPolicy = GObject.registerClass({
 
 export const NotificationGenericPolicy = GObject.registerClass({
 }, class NotificationGenericPolicy extends NotificationPolicy {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this.id = 'generic';
 
         this._masterSettings = new Gio.Settings({schema_id: 'org.gnome.desktop.notifications'});
@@ -244,8 +244,8 @@ export const NotificationGenericPolicy = GObject.registerClass({
 
 export const NotificationApplicationPolicy = GObject.registerClass({
 }, class NotificationApplicationPolicy extends NotificationPolicy {
-    _init(id) {
-        super._init();
+    constructor(id) {
+        super();
 
         this.id = id;
         this._canonicalId = this._canonicalizeId(id);
@@ -720,8 +720,8 @@ export class MessageTray extends St.Widget {
         );
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             visible: false,
             clip_to_allocation: true,
             layout_manager: new Clutter.BinLayout(),

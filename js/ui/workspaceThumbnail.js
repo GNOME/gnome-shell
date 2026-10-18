@@ -34,8 +34,8 @@ const MUTTER_SCHEMA = 'org.gnome.mutter';
    all using a fixed layout */
 const PrimaryActorLayout = GObject.registerClass(
 class PrimaryActorLayout extends Clutter.FixedLayout {
-    _init(primaryActor) {
-        super._init();
+    constructor(primaryActor) {
+        super();
 
         this.primaryActor = primaryActor;
     }
@@ -57,9 +57,9 @@ export const WindowClone = GObject.registerClass({
         'selected': {param_types: [GObject.TYPE_UINT]},
     },
 }, class WindowClone extends Clutter.Actor {
-    _init(realWindow) {
+    constructor(realWindow) {
         const clone = new Clutter.Clone({source: realWindow});
-        super._init({
+        super({
             layout_manager: new PrimaryActorLayout(clone),
             reactive: true,
         });
@@ -239,8 +239,8 @@ export const WorkspaceThumbnail = GObject.registerClass({
      * @param {Meta.Workspace} metaWorkspace
      * @param {number} monitorIndex
      */
-    _init(metaWorkspace, monitorIndex) {
-        super._init({
+    constructor(metaWorkspace, monitorIndex) {
+        super({
             clip_to_allocation: true,
             style_class: 'workspace-thumbnail',
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
@@ -588,8 +588,8 @@ export const ThumbnailsBox = GObject.registerClass({
             true),
     },
 }, class ThumbnailsBox extends St.Widget {
-    _init(scrollAdjustment, monitorIndex) {
-        super._init({
+    constructor(scrollAdjustment, monitorIndex) {
+        super({
             style_class: 'workspace-thumbnails',
             reactive: true,
             x_align: Clutter.ActorAlign.CENTER,

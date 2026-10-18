@@ -141,8 +141,8 @@ class AutoComplete extends Signals.EventEmitter {
 const Notebook = GObject.registerClass({
     Signals: {'selection': {param_types: [Clutter.Actor.$gtype]}},
 }, class Notebook extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             orientation: Clutter.Orientation.VERTICAL,
             y_expand: true,
         });
@@ -288,14 +288,14 @@ function objectToString(o) {
 
 const ObjLink = GObject.registerClass(
 class ObjLink extends St.Button {
-    _init(lookingGlass, o, title) {
+    constructor(lookingGlass, o, title) {
         let text;
         if (title)
             text = title;
         else
             text = objectToString(o);
 
-        super._init({
+        super({
             reactive: true,
             track_hover: true,
             style_class: 'shell-link',
@@ -315,8 +315,8 @@ class ObjLink extends St.Button {
 
 const Result = GObject.registerClass(
 class Result extends St.BoxLayout {
-    _init(lookingGlass, command, o, index) {
-        super._init({orientation: Clutter.Orientation.VERTICAL});
+    constructor(lookingGlass, command, o, index) {
+        super({orientation: Clutter.Orientation.VERTICAL});
 
         this.index = index;
         this.o = o;
@@ -338,8 +338,8 @@ class Result extends St.BoxLayout {
 
 const WindowList = GObject.registerClass({
 }, class WindowList extends St.BoxLayout {
-    _init(lookingGlass) {
-        super._init({
+    constructor(lookingGlass) {
+        super({
             name: 'LookingGlassWindows',
             orientation: Clutter.Orientation.VERTICAL,
         });
@@ -421,8 +421,8 @@ class ObjInspector extends St.ScrollView {
         );
     }
 
-    _init(lookingGlass) {
-        super._init({
+    constructor(lookingGlass) {
+        super({
             name: 'LookingGlassPropertyInspector',
             style_class: 'lg-dialog',
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
@@ -545,8 +545,8 @@ class ObjInspector extends St.ScrollView {
 
 const RedBorderEffect = GObject.registerClass(
 class RedBorderEffect extends Clutter.Effect {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._pipeline = null;
     }
 
@@ -601,8 +601,8 @@ export const Inspector = GObject.registerClass({
         'target': {param_types: [Clutter.Actor.$gtype, GObject.TYPE_DOUBLE, GObject.TYPE_DOUBLE]},
     },
 }, class Inspector extends Clutter.Actor {
-    _init(lookingGlass) {
-        super._init({width: 0, height: 0});
+    constructor(lookingGlass) {
+        super({width: 0, height: 0});
 
         Main.uiGroup.add_child(this);
 
@@ -741,8 +741,8 @@ export const Inspector = GObject.registerClass({
 
 const Extensions = GObject.registerClass({
 }, class Extensions extends St.BoxLayout {
-    _init(lookingGlass) {
-        super._init({
+    constructor(lookingGlass) {
+        super({
             orientation: Clutter.Orientation.VERTICAL,
             name: 'LookingGlassExtensions',
         });
@@ -921,10 +921,10 @@ const ActorLink = GObject.registerClass({
         'inspect-actor': {},
     },
 }, class ActorLink extends St.Button {
-    _init(actor) {
+    constructor(actor) {
         const box = new St.BoxLayout();
 
-        super._init({
+        super({
             reactive: true,
             track_hover: true,
             toggle_mode: true,
@@ -972,8 +972,8 @@ const ActorLink = GObject.registerClass({
 
 const ActorTreeViewer = GObject.registerClass(
 class ActorTreeViewer extends St.BoxLayout {
-    _init(lookingGlass) {
-        super._init({name: 'LookingGlassActors'});
+    constructor(lookingGlass) {
+        super({name: 'LookingGlassActors'});
 
         this._lookingGlass = lookingGlass;
         this._actorData = new Map();
@@ -1102,7 +1102,7 @@ class ActorTreeViewer extends St.BoxLayout {
 const DebugFlag = GObject.registerClass({
     GTypeFlags: GObject.TypeFlags.ABSTRACT,
 }, class DebugFlag extends St.Button {
-    _init(label) {
+    constructor(label) {
         const box = new St.BoxLayout({x_expand: true});
 
         const flagLabel = new St.Label({
@@ -1113,7 +1113,7 @@ const DebugFlag = GObject.registerClass({
         });
         box.add_child(flagLabel);
 
-        super._init({
+        super({
             style_class: 'lg-debug-flag-button',
             can_focus: true,
             toggleMode: true,
@@ -1166,8 +1166,8 @@ const DebugFlag = GObject.registerClass({
 
 const ClutterDebugFlag = GObject.registerClass(
 class ClutterDebugFlag extends DebugFlag {
-    _init(categoryName, flagName) {
-        super._init(flagName);
+    constructor(categoryName, flagName) {
+        super(flagName);
 
         this._argPos = CLUTTER_DEBUG_FLAG_CATEGORIES.get(categoryName).argPos;
         this._enumValue = Clutter[categoryName][flagName];
@@ -1195,8 +1195,8 @@ class ClutterDebugFlag extends DebugFlag {
 
 const MutterPaintDebugFlag = GObject.registerClass(
 class MutterPaintDebugFlag extends DebugFlag {
-    _init(flagName) {
-        super._init(flagName);
+    constructor(flagName) {
+        super(flagName);
 
         this._enumValue = Meta.DebugPaintFlag[flagName];
     }
@@ -1216,8 +1216,8 @@ class MutterPaintDebugFlag extends DebugFlag {
 
 const MutterTopicDebugFlag = GObject.registerClass(
 class MutterTopicDebugFlag extends DebugFlag {
-    _init(flagName) {
-        super._init(flagName);
+    constructor(flagName) {
+        super(flagName);
 
         this._enumValue = Meta.DebugTopic[flagName];
     }
@@ -1237,8 +1237,8 @@ class MutterTopicDebugFlag extends DebugFlag {
 
 const UnsafeModeDebugFlag = GObject.registerClass(
 class UnsafeModeDebugFlag extends DebugFlag {
-    _init() {
-        super._init('unsafe-mode');
+    constructor() {
+        super('unsafe-mode');
     }
 
     _isEnabled() {
@@ -1256,8 +1256,8 @@ class UnsafeModeDebugFlag extends DebugFlag {
 
 const DebugControlExportedDebugFlag = GObject.registerClass(
 class DebugControlExportedDebugFlag extends DebugFlag {
-    _init() {
-        super._init('debug-control');
+    constructor() {
+        super('debug-control');
     }
 
     _isEnabled() {
@@ -1323,8 +1323,8 @@ class SlowDownFactorDebugFlag extends St.Button {
 
 const DebugFlags = GObject.registerClass(
 class DebugFlags extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'LookingGlassDebugFlags',
             orientation: Clutter.Orientation.VERTICAL,
             x_align: Clutter.ActorAlign.CENTER,
@@ -1412,8 +1412,8 @@ export class LookingGlass extends St.BoxLayout {
         );
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'LookingGlassDialog',
             style_class: 'lg-dialog',
             orientation: Clutter.Orientation.VERTICAL,

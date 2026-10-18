@@ -151,8 +151,8 @@ const DiscreteItem = GObject.registerClass({
 
 const KeyboardBrightnessToggle = GObject.registerClass(
 class KeyboardBrightnessToggle extends QuickMenuToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             title: _('Keyboard'),
             iconName: 'display-brightness-symbolic',
             menuButtonAccessibleName: _('Open keyboard brightness menu'),
@@ -234,8 +234,8 @@ class KeyboardBrightnessToggle extends QuickMenuToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.quickSettingsItems.push(new KeyboardBrightnessToggle());
     }

@@ -34,8 +34,8 @@ const MAX_BODY_LENGTH = 850;
 
 export const URLHighlighter = GObject.registerClass(
 class URLHighlighter extends St.Label {
-    _init(text = '', lineWrap, allowMarkup) {
-        super._init({
+    constructor(text = '', lineWrap, allowMarkup) {
+        super({
             reactive: true,
             style_class: 'url-highlighter',
             x_expand: true,
@@ -309,8 +309,8 @@ export const Source = GObject.registerClass({
 
 const TimeLabel = GObject.registerClass(
 class TimeLabel extends St.Label {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'event-time',
             x_expand: true,
             y_expand: true,

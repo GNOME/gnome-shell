@@ -62,8 +62,8 @@ function getWindows(workspace) {
 
 export const AppSwitcherPopup = GObject.registerClass(
 class AppSwitcherPopup extends SwitcherPopup.SwitcherPopup {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._thumbnails = null;
         this._thumbnailTimeoutId = 0;
@@ -411,8 +411,8 @@ class AppSwitcherPopup extends SwitcherPopup.SwitcherPopup {
 
 const CyclerHighlight = GObject.registerClass(
 class CyclerHighlight extends St.Widget {
-    _init() {
-        super._init({layout_manager: new Clutter.BinLayout()});
+    constructor() {
+        super({layout_manager: new Clutter.BinLayout()});
         this._window = null;
 
         this._clone = new Clutter.Clone();
@@ -491,8 +491,8 @@ const CyclerList = GObject.registerClass({
 const CyclerPopup = GObject.registerClass({
     GTypeFlags: GObject.TypeFlags.ABSTRACT,
 }, class CyclerPopup extends SwitcherPopup.SwitcherPopup {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._items = this._getWindows();
 
@@ -546,9 +546,9 @@ const CyclerPopup = GObject.registerClass({
 
 export const GroupCyclerPopup = GObject.registerClass(
 class GroupCyclerPopup extends CyclerPopup {
-    _init() {
+    constructor() {
+        super();
         this._settings = new Gio.Settings({schema_id: 'org.gnome.shell.app-switcher'});
-        super._init();
     }
 
     _getWindows() {
@@ -579,8 +579,8 @@ class GroupCyclerPopup extends CyclerPopup {
 
 export const WindowSwitcherPopup = GObject.registerClass(
 class WindowSwitcherPopup extends SwitcherPopup.SwitcherPopup {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._settings = new Gio.Settings({schema_id: 'org.gnome.shell.window-switcher'});
 
         const windows = this._getWindowList();
@@ -637,9 +637,9 @@ class WindowSwitcherPopup extends SwitcherPopup.SwitcherPopup {
 
 export const WindowCyclerPopup = GObject.registerClass(
 class WindowCyclerPopup extends CyclerPopup {
-    _init() {
+    constructor() {
+        super();
         this._settings = new Gio.Settings({schema_id: 'org.gnome.shell.window-switcher'});
-        super._init();
     }
 
     _getWindows() {
@@ -668,8 +668,8 @@ class WindowCyclerPopup extends CyclerPopup {
 
 export const AppIcon = GObject.registerClass(
 class AppIcon extends St.BoxLayout {
-    _init(app) {
-        super._init({
+    constructor(app) {
+        super({
             style_class: 'alt-tab-app',
             orientation: Clutter.Orientation.VERTICAL,
         });
@@ -694,8 +694,8 @@ class AppIcon extends St.BoxLayout {
 
 const AppSwitcher = GObject.registerClass(
 class AppSwitcher extends SwitcherPopup.SwitcherList {
-    _init(apps, altTabPopup) {
-        super._init(true);
+    constructor(apps, altTabPopup) {
+        super(true);
 
         this.icons = [];
         this._arrows = [];
@@ -910,8 +910,8 @@ class AppSwitcher extends SwitcherPopup.SwitcherList {
 
 const ThumbnailSwitcher = GObject.registerClass(
 class ThumbnailSwitcher extends SwitcherPopup.SwitcherList {
-    _init(windows) {
-        super._init(false);
+    constructor(windows) {
+        super(false);
 
         this._labels = [];
         this._thumbnailBins = [];
@@ -1000,8 +1000,8 @@ class ThumbnailSwitcher extends SwitcherPopup.SwitcherList {
 
 export const WindowIcon = GObject.registerClass(
 class WindowIcon extends St.BoxLayout {
-    _init(window, mode) {
-        super._init({
+    constructor(window, mode) {
+        super({
             style_class: 'alt-tab-app',
             orientation: Clutter.Orientation.VERTICAL,
         });
@@ -1060,8 +1060,8 @@ class WindowIcon extends St.BoxLayout {
 
 const WindowSwitcher = GObject.registerClass(
 class WindowSwitcher extends SwitcherPopup.SwitcherList {
-    _init(windows, mode) {
-        super._init(true);
+    constructor(windows, mode) {
+        super(true);
 
         this._label = new St.Label({
             x_align: Clutter.ActorAlign.CENTER,

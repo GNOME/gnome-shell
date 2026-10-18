@@ -115,8 +115,8 @@ const ModemBase = GObject.registerClass({
             0, 100, 0),
     },
 }, class ModemBase extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._operatorName = null;
         this._signalQuality = 0;
     }
@@ -146,8 +146,8 @@ const ModemBase = GObject.registerClass({
 
 export const ModemGsm = GObject.registerClass(
 class ModemGsm extends ModemBase {
-    _init(path) {
-        super._init();
+    constructor(path) {
+        super();
         this._proxy = new ModemGsmNetworkProxy(Gio.DBus.system, 'org.freedesktop.ModemManager', path);
 
         // Code is duplicated because the function have different signatures
@@ -180,8 +180,8 @@ class ModemGsm extends ModemBase {
 
 export const ModemCdma = GObject.registerClass(
 class ModemCdma extends ModemBase {
-    _init(path) {
-        super._init();
+    constructor(path) {
+        super();
         this._proxy = new ModemCdmaProxy(Gio.DBus.system, 'org.freedesktop.ModemManager', path);
 
         this._proxy.connectSignal('SignalQuality', (proxy, sender, params) => {
@@ -240,8 +240,8 @@ export const BroadbandModem = GObject.registerClass({
             NM.DeviceModemCapabilities.NONE),
     },
 }, class BroadbandModem extends ModemBase {
-    _init(path, capabilities) {
-        super._init({capabilities});
+    constructor(path, capabilities) {
+        super({capabilities});
         this._proxy = new BroadbandModemProxy(Gio.DBus.system, 'org.freedesktop.ModemManager1', path);
         this._proxy_3gpp = new BroadbandModem3gppProxy(Gio.DBus.system, 'org.freedesktop.ModemManager1', path);
         this._proxy_cdma = new BroadbandModemCdmaProxy(Gio.DBus.system, 'org.freedesktop.ModemManager1', path);

@@ -40,8 +40,8 @@ const LAST_PROFILE_KEY = 'last-selected-power-profile';
 
 const PowerProfilesToggle = GObject.registerClass(
 class PowerProfilesToggle extends QuickMenuToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             title: C_('Quick settings button title', 'Power Mode'),
             menuButtonAccessibleName: _('Open power profiles menu'),
         });
@@ -133,8 +133,8 @@ class PowerProfilesToggle extends QuickMenuToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._indicator = this._addIndicator();
 

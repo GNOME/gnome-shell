@@ -21,8 +21,8 @@ export const INPUT_SOURCE_TYPE_IBUS = 'ibus';
 
 export const LayoutMenuItem = GObject.registerClass(
 class LayoutMenuItem extends PopupMenu.PopupBaseMenuItem {
-    _init(displayName, shortName) {
-        super._init();
+    constructor(displayName, shortName) {
+        super();
 
         this.label = new St.Label({
             text: displayName,
@@ -77,8 +77,8 @@ export class InputSource extends Signals.EventEmitter {
 
 export const InputSourcePopup = GObject.registerClass(
 class InputSourcePopup extends SwitcherPopup.SwitcherPopup {
-    _init(items, action, actionBackward) {
-        super._init(items);
+    constructor(items, action, actionBackward) {
+        super(items);
 
         this._action = action;
         this._actionBackward = actionBackward;
@@ -110,8 +110,8 @@ class InputSourcePopup extends SwitcherPopup.SwitcherPopup {
 
 const InputSourceSwitcher = GObject.registerClass(
 class InputSourceSwitcher extends SwitcherPopup.SwitcherList {
-    _init(items) {
-        super._init(true);
+    constructor(items) {
+        super(true);
 
         for (let i = 0; i < items.length; i++)
             this._addIcon(items[i]);
@@ -873,8 +873,8 @@ class InputSourceIndicatorContainer extends St.Widget {
 
 export const InputSourceIndicator = GObject.registerClass(
 class InputSourceIndicator extends PanelMenu.Button {
-    _init() {
-        super._init(0.5, _('Keyboard'));
+    constructor() {
+        super(0.5, _('Keyboard'));
 
         this.connect('destroy', this._onDestroy.bind(this));
 

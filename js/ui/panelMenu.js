@@ -8,8 +8,8 @@ import * as PopupMenu from './popupMenu.js';
 
 export const ButtonBox = GObject.registerClass(
 class ButtonBox extends St.Widget {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'panel-button',
             x_expand: true,
             y_expand: true,
@@ -93,8 +93,8 @@ class ButtonBox extends St.Widget {
 export const Button = GObject.registerClass({
     Signals: {'menu-set': {}},
 }, class PanelMenuButton extends ButtonBox {
-    _init(menuAlignment, nameText, dontCreateMenu) {
-        super._init({
+    constructor(menuAlignment, nameText, dontCreateMenu) {
+        super({
             reactive: true,
             can_focus: true,
             track_hover: true,

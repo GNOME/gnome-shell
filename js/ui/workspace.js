@@ -410,8 +410,8 @@ export const WorkspaceLayout = GObject.registerClass({
             false),
     },
 }, class WorkspaceLayout extends Clutter.LayoutManager {
-    _init(metaWorkspace, monitorIndex, overviewAdjustment) {
-        super._init();
+    constructor(metaWorkspace, monitorIndex, overviewAdjustment) {
+        super();
 
         this._spacing = 20;
         this._layoutFrozen = false;
@@ -941,8 +941,8 @@ export const WorkspaceLayout = GObject.registerClass({
 
 export const WorkspaceBackground = GObject.registerClass(
 class WorkspaceBackground extends Shell.WorkspaceBackground {
-    _init(monitorIndex, stateAdjustment) {
-        super._init({
+    constructor(monitorIndex, stateAdjustment) {
+        super({
             style_class: 'workspace-background',
             x_expand: true,
             y_expand: true,
@@ -1035,8 +1035,8 @@ class Workspace extends St.Widget {
      * @param {number} monitorIndex
      * @param {OverviewAdjustment} overviewAdjustment
      */
-    _init(metaWorkspace, monitorIndex, overviewAdjustment) {
-        super._init({
+    constructor(metaWorkspace, monitorIndex, overviewAdjustment) {
+        super({
             style_class: 'window-picker',
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
             layout_manager: new Clutter.BinLayout(),

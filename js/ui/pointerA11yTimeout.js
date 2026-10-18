@@ -14,8 +14,8 @@ const PieTimer = GObject.registerClass({
             0, 2 * Math.PI, 0),
     },
 }, class PieTimer extends St.DrawingArea {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'pie-timer',
             opacity: 0,
             visible: false,

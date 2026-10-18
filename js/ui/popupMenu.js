@@ -92,7 +92,7 @@ export class PopupBaseMenuItem extends St.BoxLayout {
             'activate', Clutter.KEY_Return, 0, obj => obj._activateBinding());
     }
 
-    _init(params) {
+    constructor(params) {
         params = Params.parse(params, {
             reactive: true,
             activate: true,
@@ -100,7 +100,7 @@ export class PopupBaseMenuItem extends St.BoxLayout {
             style_class: null,
             can_focus: true,
         });
-        super._init({
+        super({
             style_class: 'popup-menu-item',
             reactive: params.reactive,
             track_hover: params.reactive,
@@ -271,8 +271,8 @@ export class PopupBaseMenuItem extends St.BoxLayout {
 
 export const PopupMenuItem = GObject.registerClass(
 class PopupMenuItem extends PopupBaseMenuItem {
-    _init(text, params) {
-        super._init(params);
+    constructor(text, params) {
+        super(params);
 
         this.label = new St.Label({
             text,
@@ -287,8 +287,8 @@ class PopupMenuItem extends PopupBaseMenuItem {
 
 export const PopupSeparatorMenuItem = GObject.registerClass(
 class PopupSeparatorMenuItem extends PopupBaseMenuItem {
-    _init(text) {
-        super._init({
+    constructor(text) {
+        super({
             style_class: 'popup-separator-menu-item',
             reactive: false,
             can_focus: false,
@@ -325,8 +325,8 @@ export const Switch = GObject.registerClass({
             false),
     },
 }, class Switch extends St.Widget {
-    _init(state) {
-        super._init({
+    constructor(state) {
+        super({
             style_class: 'toggle-switch',
             accessible_role: Atk.Role.CHECK_BOX,
             y_align: Clutter.ActorAlign.CENTER,
@@ -478,8 +478,8 @@ export const PopupSwitchMenuItem = GObject.registerClass({
     },
     Signals: {'toggled': {param_types: [GObject.TYPE_BOOLEAN]}},
 }, class PopupSwitchMenuItem extends PopupBaseMenuItem {
-    _init(text, active, params) {
-        super._init(params);
+    constructor(text, active, params) {
+        super(params);
 
         this.label = new St.Label({
             text,
@@ -580,8 +580,8 @@ export const PopupSwitchMenuItem = GObject.registerClass({
 
 export const PopupImageMenuItem = GObject.registerClass(
 class PopupImageMenuItem extends PopupBaseMenuItem {
-    _init(text, icon, params) {
-        super._init(params);
+    constructor(text, icon, params) {
+        super(params);
 
         this._icon = new St.Icon({
             style_class: 'popup-menu-icon',
@@ -1420,8 +1420,8 @@ export class PopupSubMenuMenuItem extends PopupBaseMenuItem {
             });
     }
 
-    _init(text, wantIcon) {
-        super._init();
+    constructor(text, wantIcon) {
+        super();
 
         this.add_style_class_name('popup-submenu-menu-item');
 

@@ -27,8 +27,8 @@ const CandidateArea = GObject.registerClass({
         'previous-page': {},
     },
 }, class CandidateArea extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             orientation: Clutter.Orientation.VERTICAL,
             reactive: true,
             visible: false,
@@ -149,8 +149,8 @@ const CandidateArea = GObject.registerClass({
 
 export const CandidatePopup = GObject.registerClass(
 class IbusCandidatePopup extends BoxPointer.BoxPointer {
-    _init() {
-        super._init(St.Side.TOP);
+    constructor() {
+        super(St.Side.TOP);
         this.visible = false;
         this.style_class = 'candidate-popup-boxpointer';
 

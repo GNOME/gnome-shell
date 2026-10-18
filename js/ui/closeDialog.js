@@ -17,8 +17,8 @@ export const CloseDialog = GObject.registerClass({
         'window': GObject.ParamSpec.override('window', Meta.CloseDialog),
     },
 }, class CloseDialog extends GObject.Object {
-    _init(window) {
-        super._init();
+    constructor(window) {
+        super();
         this._window = window;
         this._dialog = null;
         this._timeoutId = 0;

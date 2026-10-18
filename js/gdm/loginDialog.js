@@ -63,12 +63,12 @@ Gio._promisify(Gio.File.prototype, 'load_contents_async');
 export const UserListItem = GObject.registerClass({
     Signals: {'activate': {}},
 }, class UserListItem extends St.Button {
-    _init(user) {
+    constructor(user) {
         const layout = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
         });
-        super._init({
+        super({
             style_class: 'login-dialog-user-list-item',
             button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.SECONDARY,
             can_focus: true,
@@ -180,8 +180,8 @@ const UserList = GObject.registerClass({
         'item-added': {param_types: [UserListItem.$gtype]},
     },
 }, class UserList extends St.ScrollView {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'login-dialog-user-list-view',
             x_expand: true,
             y_expand: true,
@@ -373,8 +373,8 @@ export const LoginDialog = GObject.registerClass({
         'wake-up-screen': {},
     },
 }, class LoginDialog extends St.Widget {
-    _init(parentActor) {
-        super._init({
+    constructor(parentActor) {
+        super({
             style_class: 'login-dialog',
             visible: false,
             reactive: true,

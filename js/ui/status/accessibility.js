@@ -31,8 +31,8 @@ const KEY_HIGH_CONTRAST             = 'high-contrast';
 
 export const ATIndicator = GObject.registerClass(
 class ATIndicator extends PanelMenu.Button {
-    _init() {
-        super._init(0.5, _('Accessibility'));
+    constructor() {
+        super(0.5, _('Accessibility'));
 
         this.add_child(new St.Icon({
             style_class: 'system-status-icon',

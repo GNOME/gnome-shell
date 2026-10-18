@@ -29,8 +29,8 @@ const SECONDARY_WORKSPACE_SCALE = 0.80;
 const WorkspacesViewBase = GObject.registerClass({
     GTypeFlags: GObject.TypeFlags.ABSTRACT,
 }, class WorkspacesViewBase extends St.Widget {
-    _init(monitorIndex, overviewAdjustment) {
-        super._init({
+    constructor(monitorIndex, overviewAdjustment) {
+        super({
             style_class: 'workspaces-view',
             x_expand: true,
             y_expand: true,
@@ -90,10 +90,10 @@ export const FitMode = {
 
 export const WorkspacesView = GObject.registerClass(
 class WorkspacesView extends WorkspacesViewBase {
-    _init(monitorIndex, controls, scrollAdjustment, fitModeAdjustment, overviewAdjustment) {
+    constructor(monitorIndex, controls, scrollAdjustment, fitModeAdjustment, overviewAdjustment) {
         const workspaceManager = global.workspace_manager;
 
-        super._init(monitorIndex, overviewAdjustment);
+        super(monitorIndex, overviewAdjustment);
 
         this._controls = controls;
         this._fitModeAdjustment = fitModeAdjustment;
@@ -539,8 +539,8 @@ class WorkspacesView extends WorkspacesViewBase {
 
 export const ExtraWorkspaceView = GObject.registerClass(
 class ExtraWorkspaceView extends WorkspacesViewBase {
-    _init(monitorIndex, overviewAdjustment) {
-        super._init(monitorIndex, overviewAdjustment);
+    constructor(monitorIndex, overviewAdjustment) {
+        super(monitorIndex, overviewAdjustment);
         this._workspace =
             new Workspace.Workspace(null, monitorIndex, overviewAdjustment);
         this.add_child(this._workspace);
@@ -589,8 +589,8 @@ class ExtraWorkspaceView extends WorkspacesViewBase {
 
 export const SecondaryMonitorDisplay = GObject.registerClass(
 class SecondaryMonitorDisplay extends St.Widget {
-    _init(monitorIndex, controls, scrollAdjustment, fitModeAdjustment, overviewAdjustment) {
-        super._init({
+    constructor(monitorIndex, controls, scrollAdjustment, fitModeAdjustment, overviewAdjustment) {
+        super({
             style_class: 'secondary-monitor-workspaces',
             constraints: new Layout.MonitorConstraint({
                 index: monitorIndex,
@@ -844,8 +844,8 @@ export class WorkspacesDisplay extends St.Widget {
             });
     }
 
-    _init(controls, scrollAdjustment, overviewAdjustment) {
-        super._init({
+    constructor(controls, scrollAdjustment, overviewAdjustment) {
+        super({
             layout_manager: new Clutter.BinLayout(),
             reactive: true,
         });

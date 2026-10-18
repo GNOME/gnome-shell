@@ -34,8 +34,8 @@ export class Slider extends BarLevel.BarLevel {
         );
     }
 
-    _init(value) {
-        super._init({
+    constructor(value) {
+        super({
             value,
             style_class: 'slider',
             can_focus: true,

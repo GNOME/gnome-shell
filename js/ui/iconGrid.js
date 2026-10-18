@@ -60,7 +60,7 @@ export const DragLocation = {
 
 export const BaseIcon = GObject.registerClass(
 class BaseIcon extends Shell.SquareBin {
-    _init(label, params) {
+    constructor(label, params) {
         params = Params.parse(params, {
             createIcon: null,
             setSizeManually: false,
@@ -71,7 +71,7 @@ class BaseIcon extends Shell.SquareBin {
         if (params.showLabel)
             styleClass += ' overview-icon-with-label';
 
-        super._init({style_class: styleClass});
+        super({style_class: styleClass});
 
         this._box = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
@@ -108,7 +108,7 @@ class BaseIcon extends Shell.SquareBin {
     }
 
     // This can be overridden by a subclass, or by the createIcon
-    // parameter to _init()
+    // parameter to constructor()
     createIcon(_size) {
         throw new GObject.NotImplementedError(`createIcon in ${this.constructor.name}`);
     }
@@ -309,9 +309,9 @@ export const IconGridLayout = GObject.registerClass({
         'pages-changed': {},
     },
 }, class IconGridLayout extends Clutter.LayoutManager {
-    _init(params = {}) {
+    constructor(params = {}) {
+        super(params);
 
-        super._init(params);
         this._orientation = params.orientation ?? Clutter.Orientation.VERTICAL;
 
         if (!this.pagePadding)
@@ -1162,7 +1162,7 @@ export const IconGrid = GObject.registerClass({
         'pages-changed': {},
     },
 }, class IconGrid extends St.Viewport {
-    _init(layoutParams = {}) {
+    constructor(layoutParams = {}) {
         layoutParams = Params.parse(layoutParams, {
             allow_incomplete_pages: false,
             orientation: Clutter.Orientation.HORIZONTAL,
@@ -1177,7 +1177,7 @@ export const IconGrid = GObject.registerClass({
         });
         const layoutManager = new IconGridLayout(layoutParams);
 
-        super._init({
+        super({
             style_class: 'icon-grid',
             layoutManager,
             x_expand: true,

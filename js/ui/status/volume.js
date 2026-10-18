@@ -34,8 +34,8 @@ const StreamSlider = GObject.registerClass({
         'stream-updated': {},
     },
 }, class StreamSlider extends QuickSlider {
-    _init(control) {
-        super._init({
+    constructor(control) {
+        super({
             icon_reactive: true,
         });
 
@@ -292,8 +292,8 @@ const StreamSlider = GObject.registerClass({
 
 const OutputStreamSlider = GObject.registerClass(
 class OutputStreamSlider extends StreamSlider {
-    _init(control) {
-        super._init(control);
+    constructor(control) {
+        super(control);
 
         this.slider.accessible_name = _('Volume');
 
@@ -366,8 +366,8 @@ class OutputStreamSlider extends StreamSlider {
 
 const InputStreamSlider = GObject.registerClass(
 class InputStreamSlider extends StreamSlider {
-    _init(control) {
-        super._init(control);
+    constructor(control) {
+        super(control);
 
         this.slider.accessible_name = _('Microphone');
 

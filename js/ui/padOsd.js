@@ -25,8 +25,8 @@ const RTL = 1;
 const PadChooser = GObject.registerClass({
     Signals: {'pad-selected': {param_types: [Clutter.InputDevice.$gtype]}},
 }, class PadChooser extends St.Button {
-    _init(device, groupDevices) {
-        super._init({
+    constructor(device, groupDevices) {
+        super({
             style_class: 'pad-chooser-button',
             toggle_mode: true,
         });
@@ -94,8 +94,8 @@ const PadChooser = GObject.registerClass({
 const KeybindingEntry = GObject.registerClass({
     Signals: {'keybinding-edited': {param_types: [GObject.TYPE_STRING]}},
 }, class KeybindingEntry extends St.Entry {
-    _init() {
-        super._init({hint_text: _('New shortcut…'), style: 'width: 10em'});
+    constructor() {
+        super({hint_text: _('New shortcut…'), style: 'width: 10em'});
     }
 
     vfunc_captured_event(event) {
@@ -114,8 +114,8 @@ const KeybindingEntry = GObject.registerClass({
 const ActionComboBox = GObject.registerClass({
     Signals: {'action-selected': {param_types: [GObject.TYPE_INT]}},
 }, class ActionComboBox extends St.Button {
-    _init() {
-        super._init({style_class: 'button'});
+    constructor() {
+        super({style_class: 'button'});
         this.set_toggle_mode(true);
 
         const boxLayout = new Clutter.BoxLayout({
@@ -203,13 +203,13 @@ const ActionComboBox = GObject.registerClass({
 const ActionEditor = GObject.registerClass({
     Signals: {'done': {}},
 }, class ActionEditor extends St.Widget {
-    _init() {
+    constructor() {
         const boxLayout = new Clutter.BoxLayout({
             orientation: Clutter.Orientation.HORIZONTAL,
             spacing: 12,
         });
 
-        super._init({layout_manager: boxLayout});
+        super({layout_manager: boxLayout});
 
         this._actionComboBox = new ActionComboBox();
         this._actionComboBox.connect('action-selected', this._onActionSelected.bind(this));
@@ -304,8 +304,8 @@ const PadDiagram = GObject.registerClass({
             Clutter.Actor.$gtype),
     },
 }, class PadDiagram extends St.DrawingArea {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
         const file = Gio.File.new_for_uri('resource:///org/gnome/shell/theme/pad-osd.css');
         const [success_, css] = file.load_contents(null);
         this._curEdited = null;
@@ -640,8 +640,8 @@ export const PadOsd = GObject.registerClass({
         'closed': {},
     },
 }, class PadOsd extends St.BoxLayout {
-    _init(padDevice, settings, imagePath, editionMode, monitorIndex) {
-        super._init({
+    constructor(padDevice, settings, imagePath, editionMode, monitorIndex) {
+        super({
             style_class: 'pad-osd-window',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,

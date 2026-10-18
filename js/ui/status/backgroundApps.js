@@ -33,11 +33,11 @@ const BackgroundAppMenuItem = GObject.registerClass({
             null),
     },
 }, class BackgroundAppMenuItem extends PopupMenu.PopupImageMenuItem {
-    _init(app, params = {}) {
+    constructor(app, params = {}) {
         const message = params.message;
         delete params.message;
 
-        super._init(app.get_name(), app.get_icon(), {
+        super(app.get_name(), app.get_icon(), {
             ...params,
         });
 
@@ -135,8 +135,8 @@ const BackgroundAppMenuItem = GObject.registerClass({
 
 const BackgroundAppsToggle = GObject.registerClass(
 class BackgroundAppsToggle extends QuickToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             visible: false,
             hasMenu: true,
             // The background apps toggle looks like a flat menu, but doesn't
@@ -250,8 +250,8 @@ class BackgroundAppsToggle extends QuickToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.quickSettingsItems.push(new BackgroundAppsToggle());
     }

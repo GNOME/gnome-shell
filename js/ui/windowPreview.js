@@ -57,12 +57,12 @@ export class WindowPreview extends Shell.WindowPreview {
         );
     }
 
-    _init(metaWindow, workspace, overviewAdjustment) {
+    constructor(metaWindow, workspace, overviewAdjustment) {
         const windowContainer = new Clutter.Actor({
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
         });
 
-        super._init({
+        super({
             reactive: true,
             can_focus: true,
             accessible_role: Atk.Role.PUSH_BUTTON,

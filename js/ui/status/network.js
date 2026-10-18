@@ -764,8 +764,8 @@ const WirelessNetwork = GObject.registerClass({
     static _securityTypes =
         Object.values(NM.UtilsSecurityType).sort((a, b) => b - a);
 
-    _init(device) {
-        super._init();
+    constructor(device) {
+        super();
 
         this._device = device;
 
@@ -999,8 +999,8 @@ registerDestroyableType(WirelessNetwork);
 
 const NMWirelessNetworkItem = GObject.registerClass(
 class NMWirelessNetworkItem extends PopupMenu.PopupBaseMenuItem {
-    _init(network) {
-        super._init({style_class: 'nm-network-item'});
+    constructor(network) {
+        super({style_class: 'nm-network-item'});
 
         this._network = network;
 
@@ -2102,8 +2102,8 @@ class CaptivePortalHandler extends Signals.EventEmitter {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._portalHandler = null;
 

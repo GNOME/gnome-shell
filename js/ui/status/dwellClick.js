@@ -34,8 +34,8 @@ const DWELL_CLICK_MODES = {
 
 export const DwellClickIndicator = GObject.registerClass(
 class DwellClickIndicator extends PanelMenu.Button {
-    _init() {
-        super._init(0.5, _('Dwell Click'));
+    constructor() {
+        super(0.5, _('Dwell Click'));
 
         this._icon = new St.Icon({
             style_class: 'system-status-icon',

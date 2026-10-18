@@ -30,8 +30,8 @@ const ALLOWED_SENDERS = [
 
 const AccessDialog = GObject.registerClass(
 class AccessDialog extends ModalDialog.ModalDialog {
-    _init(invocation, handle, title, description, body, options) {
-        super._init({styleClass: 'access-dialog'});
+    constructor(invocation, handle, title, description, body, options) {
+        super({styleClass: 'access-dialog'});
 
         this._invocation = invocation;
         this._handle = handle;

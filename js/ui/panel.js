@@ -215,8 +215,8 @@ class ActivitiesButton extends PanelMenu.Button {
             });
     }
 
-    _init() {
-        super._init(0.0, null, true);
+    constructor() {
+        super(0.0, null, true);
 
         this.set({
             name: 'panelActivities',
@@ -286,8 +286,8 @@ class ActivitiesButton extends PanelMenu.Button {
 
 const UnsafeModeIndicator = GObject.registerClass(
 class UnsafeModeIndicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._indicator = this._addIndicator();
         this._indicator.icon_name = 'channel-insecure-symbolic';
@@ -457,8 +457,8 @@ export class Panel extends St.Widget {
         );
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'panel',
             reactive: true,
         });

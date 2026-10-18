@@ -7,8 +7,8 @@ import St from 'gi://St';
 
 export const Dialog = GObject.registerClass(
 class Dialog extends St.Widget {
-    _init(parentActor, styleClass) {
-        super._init({
+    constructor(parentActor, styleClass) {
+        super({
             layout_manager: new Clutter.BinLayout(),
             reactive: true,
         });
@@ -164,8 +164,8 @@ export const MessageDialogContent = GObject.registerClass({
             null),
     },
 }, class MessageDialogContent extends St.BoxLayout {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'message-dialog-content',
             x_expand: true,
             orientation: Clutter.Orientation.VERTICAL,
@@ -247,8 +247,8 @@ export const ListSection = GObject.registerClass({
             null),
     },
 }, class ListSection extends St.BoxLayout {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'dialog-list',
             x_expand: true,
             orientation: Clutter.Orientation.VERTICAL,
@@ -300,8 +300,8 @@ export const ListSectionItem = GObject.registerClass({
             null),
     },
 }, class ListSectionItem extends St.BoxLayout {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'dialog-list-item',
             ...params,
         });

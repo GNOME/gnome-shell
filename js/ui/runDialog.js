@@ -33,8 +33,8 @@ export class RunDialog extends ModalDialog.ModalDialog {
         );
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             styleClass: 'run-dialog',
             destroyOnClose: false,
         });

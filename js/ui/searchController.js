@@ -31,8 +31,8 @@ export const SearchController = GObject.registerClass({
             false),
     },
 }, class SearchController extends St.Widget {
-    _init(searchEntry, showAppsButton) {
-        super._init({
+    constructor(searchEntry, showAppsButton) {
+        super({
             name: 'searchController',
             layout_manager: new Clutter.BinLayout(),
             x_expand: true,

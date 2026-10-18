@@ -32,8 +32,8 @@ const BACKSPACE_WORD_DELETE_THRESHOLD = 50;
 
 const AspectContainer = GObject.registerClass(
 class AspectContainer extends St.Widget {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
         this._ratio = 1;
     }
 
@@ -130,13 +130,13 @@ class NoGrabPopup extends PopupMenu.PopupMenu {
 
 const KeyContainer = GObject.registerClass(
 class KeyContainer extends St.Widget {
-    _init() {
+    constructor() {
         const gridLayout = new Clutter.GridLayout({
             orientation: Clutter.Orientation.HORIZONTAL,
             column_homogeneous: true,
             row_homogeneous: true,
         });
-        super._init({
+        super({
             layout_manager: gridLayout,
             x_expand: true,
             y_expand: true,
@@ -170,8 +170,8 @@ class KeyContainer extends St.Widget {
 
 const Suggestions = GObject.registerClass(
 class Suggestions extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'word-suggestions',
             orientation: Clutter.Orientation.HORIZONTAL,
             x_align: Clutter.ActorAlign.CENTER,
@@ -229,9 +229,9 @@ const Key = GObject.registerClass({
         'commit': {param_types: [GObject.TYPE_STRING]},
     },
 }, class Key extends St.BoxLayout {
-    _init(params, extendedKeys = []) {
+    constructor(params, extendedKeys = []) {
         const {label, iconName, commitString, keyval, hasAction} = {keyval: 0, ...params};
-        super._init({style_class: 'key-container'});
+        super({style_class: 'key-container'});
 
         this._keyval = parseInt(keyval, 16);
         this.keyButton = this._makeKey(commitString, label, iconName);
@@ -478,8 +478,8 @@ const EmojiPager = GObject.registerClass({
         },
     },
 }, class EmojiPager extends St.Widget {
-    _init(sections) {
-        super._init({
+    constructor(sections) {
+        super({
             layout_manager: new Clutter.BinLayout(),
             reactive: true,
             clip_to_allocation: true,
@@ -609,7 +609,7 @@ const EmojiPager = GObject.registerClass({
         }
     }
 
-    _initPagingInfo() {
+    constructorPagingInfo() {
         this._pages = [];
 
         for (let i = 0; i < this._sections.length; i++) {
@@ -743,13 +743,13 @@ const EmojiSelection = GObject.registerClass({
         'toggle': {},
     },
 }, class EmojiSelection extends St.Widget {
-    _init() {
+    constructor() {
         const gridLayout = new Clutter.GridLayout({
             orientation: Clutter.Orientation.HORIZONTAL,
             column_homogeneous: true,
             row_homogeneous: true,
         });
-        super._init({
+        super({
             layout_manager: gridLayout,
             style_class: 'emoji-panel',
             x_expand: true,
@@ -1033,8 +1033,8 @@ export const Keyboard = GObject.registerClass({
         'visibility-changed': {},
     },
 }, class Keyboard extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'keyboard',
             reactive: true,
             // Keyboard models are defined in LTR, we must override

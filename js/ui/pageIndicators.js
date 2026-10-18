@@ -11,9 +11,9 @@ const INDICATOR_INACTIVE_SCALE_PRESSED = 0.5;
 export const PageIndicators = GObject.registerClass({
     Signals: {'page-activated': {param_types: [GObject.TYPE_INT]}},
 }, class PageIndicators extends St.BoxLayout {
-    _init(orientation = Clutter.Orientation.VERTICAL) {
+    constructor(orientation = Clutter.Orientation.VERTICAL) {
         const vertical = orientation === Clutter.Orientation.VERTICAL;
-        super._init({
+        super({
             style_class: 'page-indicators',
             orientation,
             x_expand: true, y_expand: true,

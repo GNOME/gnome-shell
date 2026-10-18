@@ -14,8 +14,8 @@ const colorInfo = Gio.DBusInterfaceInfo.new_for_xml(ColorInterface);
 
 const NightLightToggle = GObject.registerClass(
 class NightLightToggle extends QuickToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             title: _('Night Light'),
             iconName: 'night-light-symbolic',
             toggleMode: true,
@@ -37,8 +37,8 @@ class NightLightToggle extends QuickToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._indicator = this._addIndicator();
         this._indicator.icon_name = 'night-light-symbolic';

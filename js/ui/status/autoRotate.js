@@ -7,8 +7,8 @@ import {QuickToggle, SystemIndicator} from '../quickSettings.js';
 
 const RotationToggle = GObject.registerClass(
 class RotationToggle extends QuickToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             title: _('Auto Rotate'),
         });
 
@@ -37,8 +37,8 @@ class RotationToggle extends QuickToggle {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.quickSettingsItems.push(new RotationToggle());
     }

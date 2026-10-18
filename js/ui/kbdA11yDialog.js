@@ -12,8 +12,8 @@ const KEY_SLOW_KEYS_ENABLED   = 'slowkeys-enable';
 
 export const KbdA11yDialog = GObject.registerClass(
 class KbdA11yDialog extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._a11ySettings = new Gio.Settings({schema_id: KEYBOARD_A11Y_SCHEMA});
 

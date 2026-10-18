@@ -40,8 +40,8 @@ const BLUR_RADIUS = 90;
 const NotificationsBox = GObject.registerClass({
     Signals: {'wake-up-screen': {}},
 }, class NotificationsBox extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             orientation: Clutter.Orientation.VERTICAL,
             name: 'unlockDialogNotifications',
         });
@@ -359,8 +359,8 @@ const NotificationsBox = GObject.registerClass({
 
 const Clock = GObject.registerClass(
 class UnlockDialogClock extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'unlock-dialog-clock',
             orientation: Clutter.Orientation.VERTICAL,
         });
@@ -506,8 +506,8 @@ class UnlockStack extends Shell.Stack {
 
 const UnlockDialogLayout = GObject.registerClass(
 class UnlockDialogLayout extends Clutter.LayoutManager {
-    _init(stack, notifications, authIndicatorButton, bottomButtonGroup) {
-        super._init();
+    constructor(stack, notifications, authIndicatorButton, bottomButtonGroup) {
+        super();
 
         this._stack = stack;
         this._notifications = notifications;
@@ -607,8 +607,8 @@ export const UnlockDialog = GObject.registerClass({
         'wake-up-screen': {},
     },
 }, class UnlockDialog extends St.Widget {
-    _init(parentActor) {
-        super._init({
+    constructor(parentActor) {
+        super({
             accessible_role: Atk.Role.WINDOW,
             style_class: 'unlock-dialog',
             visible: false,

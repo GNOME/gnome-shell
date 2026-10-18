@@ -36,8 +36,8 @@ class BrightnessSliderMenu extends PopupMenu.PopupMenuSection {
 
 const BrightnessItem = GObject.registerClass(
 class BrightnessItem extends QuickSlider {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             iconName: 'display-brightness-symbolic',
             menuButtonAccessibleName: _('Open brightness menu'),
         });
@@ -93,8 +93,8 @@ class BrightnessItem extends QuickSlider {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.quickSettingsItems.push(new BrightnessItem());
     }

@@ -295,8 +295,8 @@ class EnableError extends Error {
 
 const InstallExtensionDialog = GObject.registerClass(
 class InstallExtensionDialog extends ModalDialog.ModalDialog {
-    _init(uuid, info, invocation) {
-        super._init({styleClass: 'extension-dialog'});
+    constructor(uuid, info, invocation) {
+        super({styleClass: 'extension-dialog'});
 
         this._uuid = uuid;
         this._info = info;

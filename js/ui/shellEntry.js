@@ -163,8 +163,8 @@ export function addContextMenu(entry, params) {
 
 export const CapsLockWarning = GObject.registerClass(
 class CapsLockWarning extends St.Label {
-    _init(params) {
-        super._init({
+    constructor(params) {
+        super({
             style_class: 'caps-lock-warning-label',
             ...params,
         });

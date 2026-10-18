@@ -6,12 +6,12 @@ import St from 'gi://St';
 
 export const CheckBox = GObject.registerClass(
 class CheckBox extends St.Button {
-    _init(label) {
+    constructor(label) {
         const container = new St.BoxLayout({
             x_expand: true,
             y_expand: true,
         });
-        super._init({
+        super({
             style_class: 'check-box',
             child: container,
             button_mask: St.ButtonMask.PRIMARY,

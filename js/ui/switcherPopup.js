@@ -37,8 +37,8 @@ function primaryModifier(mask) {
 export const SwitcherPopup = GObject.registerClass({
     GTypeFlags: GObject.TypeFlags.ABSTRACT,
 }, class SwitcherPopup extends St.Widget {
-    _init(items) {
-        super._init({
+    constructor(items) {
+        super({
             style_class: 'switcher-popup',
             reactive: true,
             visible: false,
@@ -380,8 +380,8 @@ export const SwitcherPopup = GObject.registerClass({
 
 const SwitcherButton = GObject.registerClass(
 class SwitcherButton extends St.Button {
-    _init(square) {
-        super._init({
+    constructor(square) {
+        super({
             style_class: 'item-box',
             reactive: true,
         });
@@ -404,8 +404,8 @@ export const SwitcherList = GObject.registerClass({
         'item-removed': {param_types: [GObject.TYPE_INT]},
     },
 }, class SwitcherList extends St.Widget {
-    _init(squareItems) {
-        super._init({style_class: 'switcher-list'});
+    constructor(squareItems) {
+        super({style_class: 'switcher-list'});
 
         this._list = new St.BoxLayout({
             style_class: 'switcher-list-item-container',

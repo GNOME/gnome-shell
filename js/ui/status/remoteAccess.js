@@ -13,8 +13,8 @@ const MIN_SHARED_INDICATOR_VISIBLE_TIME_US = 5 * GLib.TIME_SPAN_SECOND;
 
 export const RemoteAccessApplet = GObject.registerClass(
 class RemoteAccessApplet extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         const controller = global.backend.get_remote_access_controller();
 
@@ -65,8 +65,8 @@ class RemoteAccessApplet extends SystemIndicator {
 export const ScreenRecordingIndicator = GObject.registerClass({
     Signals: {'menu-set': {}},
 }, class ScreenRecordingIndicator extends PanelMenu.ButtonBox {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             reactive: true,
             can_focus: true,
             track_hover: true,
@@ -133,8 +133,8 @@ export const ScreenRecordingIndicator = GObject.registerClass({
 export const ScreenSharingIndicator = GObject.registerClass({
     Signals: {'menu-set': {}},
 }, class ScreenSharingIndicator extends PanelMenu.ButtonBox {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             reactive: true,
             can_focus: true,
             track_hover: true,

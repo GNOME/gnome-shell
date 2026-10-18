@@ -8,8 +8,8 @@ import * as Main from './main.js';
 
 const OsdMonitorLabel = GObject.registerClass(
 class OsdMonitorLabel extends St.Widget {
-    _init(monitor, label) {
-        super._init({x_expand: true, y_expand: true});
+    constructor(monitor, label) {
+        super({x_expand: true, y_expand: true});
 
         this._monitor = monitor;
 

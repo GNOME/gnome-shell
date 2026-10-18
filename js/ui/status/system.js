@@ -30,8 +30,8 @@ const PowerToggle = GObject.registerClass({
             ''),
     },
 }, class PowerToggle extends QuickToggle {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             accessible_role: Atk.Role.PUSH_BUTTON,
         });
 
@@ -108,8 +108,8 @@ const PowerToggle = GObject.registerClass({
 
 const ScreenshotItem = GObject.registerClass(
 class ScreenshotItem extends QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'icon-button',
             can_focus: true,
             icon_name: 'screenshooter-symbolic',
@@ -131,8 +131,8 @@ class ScreenshotItem extends QuickSettingsItem {
 
 const SettingsItem = GObject.registerClass(
 class SettingsItem extends QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'icon-button',
             can_focus: true,
             child: new St.Icon(),
@@ -165,8 +165,8 @@ class SettingsItem extends QuickSettingsItem {
 
 const ShutdownItem = GObject.registerClass(
 class ShutdownItem extends QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'icon-button',
             hasMenu: true,
             canFocus: true,
@@ -238,8 +238,8 @@ class ShutdownItem extends QuickSettingsItem {
 
 const LockItem = GObject.registerClass(
 class LockItem extends QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'icon-button',
             can_focus: true,
             icon_name: 'system-lock-screen-symbolic',
@@ -261,8 +261,8 @@ class LockItem extends QuickSettingsItem {
 
 const SystemItem = GObject.registerClass(
 class SystemItem extends QuickSettingsItem {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'quick-settings-system-item',
             reactive: false,
         });
@@ -307,8 +307,8 @@ class SystemItem extends QuickSettingsItem {
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._desktopSettings = new Gio.Settings({
             schema_id: 'org.gnome.desktop.interface',

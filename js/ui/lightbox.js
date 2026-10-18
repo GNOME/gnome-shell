@@ -40,8 +40,8 @@ const RadialShaderEffect = GObject.registerClass({
             0, 1, 0),
     },
 }, class RadialShaderEffect extends Clutter.ShaderEffect {
-    _init(params) {
-        super._init(params);
+    constructor(params) {
+        super(params);
 
         this._brightness = undefined;
         this._sharpness = undefined;
@@ -116,7 +116,7 @@ export const Lightbox = GObject.registerClass({
      * @param {number=} params.fadeFactor: fading opacity factor
      * @param {boolean=} params.radialEffect: whether to enable the GLSL radial effect
      */
-    _init(container, params) {
+    constructor(container, params) {
         params = Params.parse(params, {
             inhibitEvents: false,
             width: null,
@@ -125,7 +125,7 @@ export const Lightbox = GObject.registerClass({
             radialEffect: false,
         });
 
-        super._init({
+        super({
             reactive: params.inhibitEvents,
             width: params.width,
             height: params.height,

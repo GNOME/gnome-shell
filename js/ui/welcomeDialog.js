@@ -17,8 +17,8 @@ const DialogResponse = {
 
 export const WelcomeDialog = GObject.registerClass(
 class WelcomeDialog extends ModalDialog.ModalDialog {
-    _init() {
-        super._init({styleClass: 'welcome-dialog'});
+    constructor() {
+        super({styleClass: 'welcome-dialog'});
 
         const appSystem = Shell.AppSystem.get_default();
         this._tourAppInfo = appSystem.lookup_app('org.gnome.Tour.desktop');

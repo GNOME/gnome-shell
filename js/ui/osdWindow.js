@@ -13,8 +13,8 @@ export const LEVEL_ANIMATION_TIME = 100;
 
 export const OsdWindow = GObject.registerClass(
 class OsdWindow extends Clutter.Actor {
-    _init(monitorIndex) {
-        super._init({
+    constructor(monitorIndex) {
+        super({
             x_expand: true,
             y_expand: true,
             x_align: Clutter.ActorAlign.CENTER,

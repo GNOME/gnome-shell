@@ -247,8 +247,8 @@ class ShellMountQuestionDialog extends ModalDialog.ModalDialog {
         );
     }
 
-    _init() {
-        super._init({styleClass: 'mount-question-dialog'});
+    constructor() {
+        super({styleClass: 'mount-question-dialog'});
 
         this._oldChoices = [];
 
@@ -277,11 +277,11 @@ const ShellMountPasswordDialog = GObject.registerClass({
         },
     },
 }, class ShellMountPasswordDialog extends ModalDialog.ModalDialog {
-    _init(message, flags) {
+    constructor(message, flags) {
         const strings = message.split('\n');
         const title = strings.shift() || null;
         const description = strings.shift() || null;
-        super._init({styleClass: 'prompt-dialog'});
+        super({styleClass: 'prompt-dialog'});
 
         const disksApp = Shell.AppSystem.get_default().lookup_app('org.gnome.DiskUtility.desktop');
 
@@ -503,8 +503,8 @@ class ShellProcessesDialog extends ModalDialog.ModalDialog {
         );
     }
 
-    _init() {
-        super._init({styleClass: 'processes-dialog'});
+    constructor() {
+        super({styleClass: 'processes-dialog'});
 
         this._oldChoices = [];
 

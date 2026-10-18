@@ -47,8 +47,8 @@ const CROSS_HAIRS_CLIP_KEY      = 'cross-hairs-clip';
 const MouseSpriteContent = GObject.registerClass({
     Implements: [Clutter.Content],
 }, class MouseSpriteContent extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._scale = 1.0;
         this._monitorScale = 1.0;
         this._texture = null;
@@ -1871,14 +1871,14 @@ class ZoomRegion {
 
 const Crosshairs = GObject.registerClass(
 class Crosshairs extends Clutter.Actor {
-    _init() {
+    constructor() {
         // Set the group containing the crosshairs to three times the desktop
         // size in case the crosshairs need to appear to be infinite in
         // length (i.e., extend beyond the edges of the view they appear in).
         const groupWidth = global.screen_width * 3;
         const groupHeight = global.screen_height * 3;
 
-        super._init({
+        super({
             clip_to_allocation: false,
             width: groupWidth,
             height: groupHeight,

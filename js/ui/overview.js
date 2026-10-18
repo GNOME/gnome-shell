@@ -25,8 +25,8 @@ const OVERVIEW_ACTIVATION_TIMEOUT = 0.5;
 
 const OverviewActor = GObject.registerClass(
 class OverviewActor extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'overview',
             /* Translators: This is the main view to select
                 activities. See also note for "Activities" string. */

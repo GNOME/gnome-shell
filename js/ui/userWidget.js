@@ -17,7 +17,7 @@ const AVATAR_ICON_SIZE = 64;
 
 export const Avatar = GObject.registerClass(
 class Avatar extends St.Bin {
-    _init(user, params) {
+    constructor(user, params) {
         const themeContext = St.ThemeContext.get_for_stage(global.stage);
         params = Params.parse(params, {
             styleClass: 'user-icon',
@@ -25,7 +25,7 @@ class Avatar extends St.Bin {
             iconSize: AVATAR_ICON_SIZE,
         });
 
-        super._init({
+        super({
             style_class: params.styleClass,
             reactive: params.reactive,
             width: params.iconSize * themeContext.scaleFactor,
@@ -100,8 +100,8 @@ class Avatar extends St.Bin {
 
 export const UserWidgetLabel = GObject.registerClass(
 class UserWidgetLabel extends St.Widget {
-    _init(user) {
-        super._init({layout_manager: new Clutter.BinLayout()});
+    constructor(user) {
+        super({layout_manager: new Clutter.BinLayout()});
 
         this._user = user;
 
@@ -169,12 +169,12 @@ class UserWidgetLabel extends St.Widget {
 
 export const UserWidget = GObject.registerClass(
 class UserWidget extends St.BoxLayout {
-    _init(user, orientation = Clutter.Orientation.HORIZONTAL) {
+    constructor(user, orientation = Clutter.Orientation.HORIZONTAL) {
         const vertical = orientation === Clutter.Orientation.VERTICAL;
         const xAlign = vertical ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.START;
         const styleClass = vertical ? 'user-widget vertical' : 'user-widget horizontal';
 
-        super._init({
+        super({
             styleClass,
             orientation,
             xAlign,

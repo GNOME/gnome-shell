@@ -28,8 +28,8 @@ const DELAYED_RESET_TIMEOUT = 200;
 const AuthenticationDialog = GObject.registerClass({
     Signals: {'done': {param_types: [GObject.TYPE_BOOLEAN]}},
 }, class AuthenticationDialog extends ModalDialog.ModalDialog {
-    _init(actionId, description, cookie, userNames) {
-        super._init({styleClass: 'prompt-dialog'});
+    constructor(actionId, description, cookie, userNames) {
+        super({styleClass: 'prompt-dialog'});
 
         this.actionId = actionId;
         this.message = description;
@@ -411,8 +411,8 @@ const AuthenticationDialog = GObject.registerClass({
 
 const AuthenticationAgent = GObject.registerClass(
 class AuthenticationAgent extends Shell.PolkitAuthenticationAgent {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._currentDialog = null;
         this.connect('initiate', this._onInitiate.bind(this));

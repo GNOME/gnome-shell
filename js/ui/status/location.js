@@ -70,8 +70,8 @@ const GeoclueAgent = GObject.registerClass({
             0, 8, 0),
     },
 }, class GeoclueAgent extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._settings = new Gio.Settings({schema_id: LOCATION_SCHEMA});
         this._settings.connectObject(
@@ -210,8 +210,8 @@ const GeoclueAgent = GObject.registerClass({
 
 export const Indicator = GObject.registerClass(
 class Indicator extends SystemIndicator {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._agent = getGeoclueAgent();
 
@@ -329,8 +329,8 @@ class AppAuthorizer {
 export const GeolocationDialog = GObject.registerClass({
     Signals: {'response': {param_types: [GObject.TYPE_UINT]}},
 }, class GeolocationDialog extends ModalDialog.ModalDialog {
-    _init(name, reason, reqAccuracyLevel) {
-        super._init({styleClass: 'geolocation-dialog'});
+    constructor(name, reason, reqAccuracyLevel) {
+        super({styleClass: 'geolocation-dialog'});
         this.reqAccuracyLevel = reqAccuracyLevel;
 
         const content = new Dialog.MessageDialogContent({

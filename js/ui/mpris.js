@@ -192,8 +192,8 @@ export const MprisSource = GObject.registerClass({
         'player-removed': {param_types: [MprisPlayer]},
     },
 }, class MprisSource extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._players = new Map();
 

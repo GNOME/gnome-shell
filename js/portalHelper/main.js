@@ -47,10 +47,10 @@ const HelperDBusInterface = loadInterfaceXML('org.gnome.Shell.PortalHelper');
 
 const PortalSecurityButton = GObject.registerClass(
 class PortalSecurityButton extends Gtk.MenuButton {
-    _init() {
+    constructor() {
         const popover = new Gtk.Popover();
 
-        super._init({
+        super({
             popover,
             visible: false,
         });
@@ -115,8 +115,8 @@ class PortalSecurityButton extends Gtk.MenuButton {
 
 const PortalWindow = GObject.registerClass(
 class PortalWindow extends Gtk.ApplicationWindow {
-    _init(application, url, timestamp, statusChangedCallback) {
-        super._init({
+    constructor(application, url, timestamp, statusChangedCallback) {
+        super({
             application,
             title: _('Hotspot Login'),
             default_width: 600,
@@ -357,8 +357,8 @@ class PortalWindow extends Gtk.ApplicationWindow {
 
 const WebPortalHelper = GObject.registerClass(
 class WebPortalHelper extends Adw.Application {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             application_id: 'org.gnome.Shell.PortalHelper',
             flags: Gio.ApplicationFlags.IS_SERVICE,
             inactivity_timeout: 30000,

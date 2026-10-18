@@ -133,8 +133,8 @@ export class CtrlAltTabManager {
 
 const CtrlAltTabPopup = GObject.registerClass(
 class CtrlAltTabPopup extends SwitcherPopup.SwitcherPopup {
-    _init(items) {
-        super._init(items);
+    constructor(items) {
+        super(items);
 
         this._switcherList = new CtrlAltTabSwitcher(this._items);
     }
@@ -162,8 +162,8 @@ class CtrlAltTabPopup extends SwitcherPopup.SwitcherPopup {
 
 const CtrlAltTabSwitcher = GObject.registerClass(
 class CtrlAltTabSwitcher extends SwitcherPopup.SwitcherList {
-    _init(items) {
-        super._init(true);
+    constructor(items) {
+        super(true);
 
         for (let i = 0; i < items.length; i++)
             this._addIcon(items[i]);

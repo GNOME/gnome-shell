@@ -65,8 +65,8 @@ class MaxWidthBox extends St.BoxLayout {
 
 export const SearchResult = GObject.registerClass(
 class SearchResult extends St.Button {
-    _init(provider, metaInfo, resultsView) {
-        super._init({
+    constructor(provider, metaInfo, resultsView) {
+        super({
             reactive: true,
             can_focus: true,
             track_hover: true,
@@ -94,8 +94,8 @@ class SearchResult extends St.Button {
 
 export const ListSearchResult = GObject.registerClass(
 class ListSearchResult extends SearchResult {
-    _init(provider, metaInfo, resultsView) {
-        super._init(provider, metaInfo, resultsView);
+    constructor(provider, metaInfo, resultsView) {
+        super(provider, metaInfo, resultsView);
 
         this.style_class = 'list-search-result';
 
@@ -158,8 +158,8 @@ class ListSearchResult extends SearchResult {
 
 export const GridSearchResult = GObject.registerClass(
 class GridSearchResult extends SearchResult {
-    _init(provider, metaInfo, resultsView) {
-        super._init(provider, metaInfo, resultsView);
+    constructor(provider, metaInfo, resultsView) {
+        super(provider, metaInfo, resultsView);
 
         this.style_class = 'grid-search-result';
 
@@ -186,8 +186,8 @@ const SearchResultsBase = GObject.registerClass({
             Clutter.Actor.$gtype),
     },
 }, class SearchResultsBase extends St.BoxLayout {
-    _init(provider, resultsView) {
-        super._init({
+    constructor(provider, resultsView) {
+        super({
             style_class: 'search-section',
             orientation: Clutter.Orientation.VERTICAL,
         });
@@ -313,8 +313,8 @@ const SearchResultsBase = GObject.registerClass({
 
 export const ListSearchResults = GObject.registerClass(
 class ListSearchResults extends SearchResultsBase {
-    _init(provider, resultsView) {
-        super._init(provider, resultsView);
+    constructor(provider, resultsView) {
+        super(provider, resultsView);
 
         this._container = new St.BoxLayout({
             style_class: 'search-section-content',
@@ -375,8 +375,8 @@ const GridSearchResultsLayout = GObject.registerClass({
             GObject.ParamFlags.READWRITE, 0, GLib.MAXINT32, 0),
     },
 }, class GridSearchResultsLayout extends Clutter.LayoutManager {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this._spacing = 0;
     }
 
@@ -495,8 +495,8 @@ const GridSearchResultsLayout = GObject.registerClass({
 
 export const GridSearchResults = GObject.registerClass(
 class GridSearchResults extends SearchResultsBase {
-    _init(provider, resultsView) {
-        super._init(provider, resultsView);
+    constructor(provider, resultsView) {
+        super(provider, resultsView);
 
         this._grid = new St.Widget({style_class: 'grid-search-results'});
         this._grid.layout_manager = new GridSearchResultsLayout();
@@ -589,8 +589,8 @@ class GridSearchResults extends SearchResultsBase {
 export const SearchResultsView = GObject.registerClass({
     Signals: {'terms-changed': {}},
 }, class SearchResultsView extends St.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'searchResults',
             orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
@@ -952,8 +952,8 @@ export const SearchResultsView = GObject.registerClass({
 
 const ProviderInfo = GObject.registerClass(
 class ProviderInfo extends St.Button {
-    _init(provider) {
-        super._init({
+    constructor(provider) {
+        super({
             style_class: 'search-provider-icon',
             reactive: true,
             can_focus: true,

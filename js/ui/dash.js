@@ -20,8 +20,8 @@ const DASH_ITEM_HOVER_TIMEOUT = 300;
 
 export const DashIcon = GObject.registerClass(
 class DashIcon extends AppDisplay.AppIcon {
-    _init(app) {
-        super._init(app, {
+    constructor(app) {
+        super(app, {
             setSizeManually: true,
             showLabel: false,
             popupMenuSide: St.Side.BOTTOM,
@@ -48,8 +48,8 @@ class DashIcon extends AppDisplay.AppIcon {
 // when requesting a size
 export const DashItemContainer = GObject.registerClass(
 class DashItemContainer extends St.Widget {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'dash-item-container',
             pivot_point: new Graphene.Point({x: .5, y: .5}),
             layout_manager: new Clutter.BinLayout(),
@@ -187,8 +187,8 @@ class DashItemContainer extends St.Widget {
 
 export const ShowAppsIcon = GObject.registerClass(
 class ShowAppsIcon extends DashItemContainer {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this.toggleButton = new St.Button({
             style_class: 'show-apps',
@@ -272,24 +272,24 @@ class ShowAppsIcon extends DashItemContainer {
 
 const DragPlaceholderItem = GObject.registerClass(
 class DragPlaceholderItem extends DashItemContainer {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this.setChild(new St.Bin({style_class: 'placeholder'}));
     }
 });
 
 const EmptyDropTargetItem = GObject.registerClass(
 class EmptyDropTargetItem extends DashItemContainer {
-    _init() {
-        super._init();
+    constructor() {
+        super();
         this.setChild(new St.Bin({style_class: 'empty-dash-drop-target'}));
     }
 });
 
 const DashIconsLayout = GObject.registerClass(
 class DashIconsLayout extends Clutter.BoxLayout {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             orientation: Clutter.Orientation.HORIZONTAL,
         });
     }
@@ -315,8 +315,8 @@ export const Dash = GObject.registerClass({
             return null;
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             name: 'dash',
             offscreen_redirect: Clutter.OffscreenRedirect.ALWAYS,
             layout_manager: new Clutter.BinLayout(),

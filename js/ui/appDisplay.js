@@ -151,8 +151,8 @@ export const AppGrid = GObject.registerClass({
             Clutter.Margin.$gtype),
     },
 }, class AppGrid extends IconGrid.IconGrid {
-    _init(layoutParams) {
-        super._init(layoutParams);
+    constructor(layoutParams) {
+        super(layoutParams);
 
         this._indicatorsPadding = new Clutter.Margin();
         this.set_accessible_name(_('App grid'));
@@ -190,12 +190,12 @@ export const AppGrid = GObject.registerClass({
 
 const BaseAppViewGridLayout = GObject.registerClass(
 class BaseAppViewGridLayout extends Clutter.BinLayout {
-    _init(grid, scrollView, nextPageIndicator, nextPageArrow,
+    constructor(grid, scrollView, nextPageIndicator, nextPageArrow,
         previousPageIndicator, previousPageArrow) {
         if (!(grid instanceof AppGrid))
             throw new Error('Grid must be an AppGrid subclass');
 
-        super._init();
+        super();
 
         this._grid = grid;
         this._scrollView = scrollView;
@@ -475,8 +475,8 @@ var BaseAppView = GObject.registerClass({
         'view-loaded': {},
     },
 }, class BaseAppView extends St.Widget {
-    _init(params = {}) {
-        super._init(params);
+    constructor(params = {}) {
+        super(params);
 
         this._grid = this._createGrid();
         this._grid._delegate = this;
@@ -1252,8 +1252,8 @@ var BaseAppView = GObject.registerClass({
 const PageManager = GObject.registerClass({
     Signals: {'layout-changed': {}},
 }, class PageManager extends GObject.Object {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._updatingPages = false;
         this._loadPages();
@@ -1342,8 +1342,8 @@ export class AppDisplay extends BaseAppView {
             });
     }
 
-    _init() {
-        super._init({
+    constructor() {
+        super({
             layout_manager: new Clutter.BinLayout(),
             x_expand: true,
             y_expand: true,
@@ -1846,8 +1846,8 @@ export class AppSearchProvider {
 
 export const AppViewItem = GObject.registerClass(
 class AppViewItem extends St.Button {
-    _init(params = {}, isDraggable = true, expandTitleOnHover = true) {
-        super._init({
+    constructor(params = {}, isDraggable = true, expandTitleOnHover = true) {
+        super({
             pivot_point: new Graphene.Point({x: 0.5, y: 0.5}),
             reactive: true,
             button_mask: St.ButtonMask.PRIMARY | St.ButtonMask.MIDDLE,
@@ -2064,8 +2064,8 @@ class AppViewItem extends St.Button {
 
 const FolderGrid = GObject.registerClass(
 class FolderGrid extends AppGrid {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             allow_incomplete_pages: false,
             columns_per_page: 3,
             rows_per_page: 3,
@@ -2084,8 +2084,8 @@ class FolderGrid extends AppGrid {
 
 export const FolderView = GObject.registerClass(
 class FolderView extends BaseAppView {
-    _init(folder, id, parentView) {
-        super._init({
+    constructor(folder, id, parentView) {
+        super({
             layout_manager: new Clutter.BinLayout(),
             x_expand: true,
             y_expand: true,
@@ -2281,8 +2281,8 @@ export const FolderIcon = GObject.registerClass({
         'apps-changed': {},
     },
 }, class FolderIcon extends AppViewItem {
-    _init(id, path, parentView) {
-        super._init({
+    constructor(id, path, parentView) {
+        super({
             style_class: 'overview-tile app-folder',
             button_mask: St.ButtonMask.PRIMARY,
             can_focus: true,
@@ -2464,8 +2464,8 @@ export const AppFolderDialog = GObject.registerClass({
         'open-state-changed': {param_types: [GObject.TYPE_BOOLEAN]},
     },
 }, class AppFolderDialog extends St.Bin {
-    _init(source, folder, appDisplay) {
-        super._init({
+    constructor(source, folder, appDisplay) {
+        super({
             visible: false,
             x_expand: true,
             y_expand: true,
@@ -2916,7 +2916,7 @@ export const AppIcon = GObject.registerClass({
         'sync-tooltip': {},
     },
 }, class AppIcon extends AppViewItem {
-    _init(app, iconParams = {}) {
+    constructor(app, iconParams = {}) {
         // Get properties without passing them on to the BaseIcon:
         const isDraggable = iconParams['isDraggable'] ?? true;
         delete iconParams['isDraggable'];
@@ -2925,7 +2925,7 @@ export const AppIcon = GObject.registerClass({
         const expandTitleOnHover = iconParams['expandTitleOnHover'];
         delete iconParams['expandTitleOnHover'];
 
-        super._init({style_class: 'overview-tile'}, isDraggable, expandTitleOnHover);
+        super({style_class: 'overview-tile'}, isDraggable, expandTitleOnHover);
 
         this.app = app;
         this._id = app.get_id();

@@ -24,8 +24,8 @@ const AudioDeviceSelectionIface = loadInterfaceXML('org.gnome.Shell.AudioDeviceS
 const AudioDeviceSelectionDialog = GObject.registerClass({
     Signals: {'device-selected': {param_types: [GObject.TYPE_UINT]}},
 }, class AudioDeviceSelectionDialog extends ModalDialog.ModalDialog {
-    _init(devices) {
-        super._init({styleClass: 'audio-device-selection-dialog'});
+    constructor(devices) {
+        super({styleClass: 'audio-device-selection-dialog'});
 
         this._deviceItems = {};
 

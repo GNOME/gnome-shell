@@ -103,8 +103,8 @@ const TouchpadSwipeGesture = GObject.registerClass({
         'end':    {param_types: [GObject.TYPE_UINT, GObject.TYPE_DOUBLE]},
     },
 }, class TouchpadSwipeGesture extends GObject.Object {
-    _init(actor, allowedModes) {
-        super._init();
+    constructor(actor, allowedModes) {
+        super();
         this._allowedModes = allowedModes;
         this._state = TouchpadState.NONE;
         this._cumulativeX = 0;
@@ -229,8 +229,8 @@ const ScrollGesture = GObject.registerClass({
         'end':    {param_types: [GObject.TYPE_UINT, GObject.TYPE_DOUBLE]},
     },
 }, class ScrollGesture extends GObject.Object {
-    _init(actor, allowedModes) {
-        super._init();
+    constructor(actor, allowedModes) {
+        super();
         this._allowedModes = allowedModes;
         this._began = false;
         this._enabled = true;
@@ -365,7 +365,7 @@ export const SwipeTracker = GObject.registerClass({
         'end':    {param_types: [GObject.TYPE_UINT64, GObject.TYPE_DOUBLE]},
     },
 }, class SwipeTracker extends GObject.Object {
-    _init(actor, orientation, allowedModes, params) {
+    constructor(actor, orientation, allowedModes, params) {
         params = Params.parse(params, {
             allowDrag: true,
             allowScroll: true,
@@ -373,7 +373,7 @@ export const SwipeTracker = GObject.registerClass({
             name: 'SwipeTracker',
         });
 
-        super._init();
+        super();
 
         this.orientation = orientation;
         this._allowedModes = allowedModes;

@@ -50,11 +50,11 @@ function _gDateTimeToDate(datetime) {
 
 const TodayButton = GObject.registerClass(
 class TodayButton extends St.Button {
-    _init(calendar) {
+    constructor(calendar) {
         // Having the ability to go to the current date if the user is already
         // on the current date can be confusing. So don't make the button reactive
         // until the selected date changes.
-        super._init({
+        super({
             style_class: 'datemenu-today-button',
             x_expand: true,
             can_focus: true,
@@ -110,8 +110,8 @@ class TodayButton extends St.Button {
 
 const EventsSection = GObject.registerClass(
 class EventsSection extends St.Button {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'events-button',
             can_focus: true,
             x_expand: true,
@@ -330,8 +330,8 @@ class EventsSection extends St.Button {
 
 const WorldClocksSection = GObject.registerClass(
 class WorldClocksSection extends St.Button {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'world-clocks-button',
             can_focus: true,
             x_expand: true,
@@ -541,8 +541,8 @@ class WorldClocksSection extends St.Button {
 
 const WeatherSection = GObject.registerClass(
 class WeatherSection extends St.Button {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'weather-button',
             can_focus: true,
             x_expand: true,
@@ -740,8 +740,8 @@ class WeatherSection extends St.Button {
 
 const MessagesIndicator = GObject.registerClass(
 class MessagesIndicator extends St.Icon {
-    _init() {
-        super._init({
+    constructor() {
+        super({
             style_class: 'messages-indicator',
             icon_name: 'message-indicator-symbolic',
             visible: false,
@@ -799,8 +799,8 @@ class MessagesIndicator extends St.Icon {
 
 const FreezableBinLayout = GObject.registerClass(
 class FreezableBinLayout extends Clutter.BinLayout {
-    _init() {
-        super._init();
+    constructor() {
+        super();
 
         this._frozen = false;
         this._savedWidth = [NaN, NaN];
@@ -839,8 +839,8 @@ class FreezableBinLayout extends Clutter.BinLayout {
 
 const CalendarColumnLayout = GObject.registerClass(
 class CalendarColumnLayout extends Clutter.BoxLayout {
-    _init(actors) {
-        super._init({orientation: Clutter.Orientation.VERTICAL});
+    constructor(actors) {
+        super({orientation: Clutter.Orientation.VERTICAL});
         this._colActors = actors;
     }
 
@@ -858,8 +858,8 @@ class CalendarColumnLayout extends Clutter.BoxLayout {
 
 export const DateMenuButton = GObject.registerClass(
 class DateMenuButton extends PanelMenu.Button {
-    _init() {
-        super._init(0.5);
+    constructor() {
+        super(0.5);
 
         this._clockDisplay = new St.Label({style_class: 'clock'});
         this._clockDisplay.clutter_text.y_align = Clutter.ActorAlign.CENTER;

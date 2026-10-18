@@ -9,7 +9,7 @@ const APP_ICON_SIZE = 96;
 
 export const SwitchMonitorPopup = GObject.registerClass(
 class SwitchMonitorPopup extends SwitcherPopup.SwitcherPopup {
-    _init() {
+    constructor() {
         const items = [];
 
         items.push({
@@ -49,7 +49,7 @@ class SwitchMonitorPopup extends SwitcherPopup.SwitcherPopup {
             });
         }
 
-        super._init(items);
+        super(items);
 
         this._switcherList = new SwitchMonitorSwitcher(items);
     }
@@ -92,8 +92,8 @@ class SwitchMonitorPopup extends SwitcherPopup.SwitcherPopup {
 
 const SwitchMonitorSwitcher = GObject.registerClass(
 class SwitchMonitorSwitcher extends SwitcherPopup.SwitcherList {
-    _init(items) {
-        super._init(true);
+    constructor(items) {
+        super(true);
 
         for (let i = 0; i < items.length; i++)
             this._addIcon(items[i]);
