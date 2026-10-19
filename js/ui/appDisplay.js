@@ -2834,7 +2834,11 @@ export const AppFolderDialog = GObject.registerClass({
     }
 
     handleDragOver(source, actor, x, y) {
-        if (this._withinDialog(x, y)) {
+        // DnD passes coordinates relative to the target actor, while
+        // _withinDialog() works with stage coordinates
+        const stagePoint =
+            this.apply_transform_to_point(new Graphene.Point3D({x, y}));
+        if (this._withinDialog(stagePoint.x, stagePoint.y)) {
             this._setLighterBackground(false);
             this._removePopdownTimeout();
             this._removeDragMonitor();
