@@ -584,7 +584,7 @@ export const WorkspaceLayout = GObject.registerClass({
 
     _syncWorkareaTracking() {
         if (this._container) {
-            if (this._workAreaChangedId)
+            if (this._workareasChangedId)
                 return;
             this._workarea = Main.layoutManager.getWorkAreaForMonitor(this._monitorIndex);
             this._workareasChangedId =
