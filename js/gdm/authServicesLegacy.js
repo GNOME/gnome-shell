@@ -476,9 +476,13 @@ export class AuthServicesLegacy extends AuthServices {
         if (role === Role.SMARTCARD && !this._smartcardManager.hasInsertedTokens())
             return false;
 
+        if (this._reauthOnly) {
+            return role === Role.SMARTCARD &&
+                this._enabledMechanisms.some(m => m.role === role);
+        }
+
         return this._enabledMechanisms.some(m => m.role === role) &&
-            this._promptStatus === PromptStatus.NONE &&
-            !this._reauthOnly;
+            this._promptStatus === PromptStatus.NONE;
     }
 
     _onSmartcardChanged() {

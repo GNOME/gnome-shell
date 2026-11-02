@@ -650,10 +650,15 @@ export class AuthServicesSSSDSwitchable extends AuthServices {
         if (role === Role.SMARTCARD && !this._smartcardManager.hasInsertedTokens())
             return false;
 
+        if (this._reauthOnly) {
+            return role === Role.SMARTCARD &&
+                this._mechanismsStatus === MechanismsStatus.FOUND &&
+                this._enabledMechanisms.some(m => m.role === role);
+        }
+
         return this._enabledRoles.includes(role) &&
             this._promptStatus === PromptStatus.NONE &&
-            this._mechanismsStatus === MechanismsStatus.WAITING &&
-            !this._reauthOnly;
+            this._mechanismsStatus === MechanismsStatus.WAITING;
     }
 
     _onSmartcardChanged() {
