@@ -1,3 +1,30 @@
+51.2
+====
+* Remember previous keyboard backlight level [Sundeep; !3509]
+* Do not rely on AccountsService to recover username [Joan; !4489]
+* Do not forward space character when waking up lock screen [Joan; !4531]
+* Tweak caret style [Jakub; !4548]
+* Do not treat removal of external network connections as failure
+  [adrinjalali; !4538]
+* Fix password entry sometimes not showing after suspend [Victor; !4512]
+* Do not block when deactivating network connections [Gabriel; !4527]
+* Fix glitch in top bar workspace indicator [Nathan; !4490]
+* Fix notifications getting stuck when updated during hiding [Tobias; !4524]
+* Misc. bug fixes and cleanups [Misha, Florian, Chris, CynthiaOketch, Thomas,
+  Christian, Vitaly, Maxime, Adil, Ananta, Johan, Joan; !4510, !4468, !4455,
+  !4525, !4485, !4546, !4491, !4530, !4488, !4526, !4549, !4511, !4558, !4561]
+
+Contributors:
+  adrinjalali, Maxime Allanic, Thomas Anderson, Victor C., CynthiaOketch,
+  Tobias Eggert, Christian Glombek, Adil Hanney, Gabriel Hege, Ananta Krishnan,
+  Chris Mayo, Sundeep Mediratta, Florian Müllner, Misha Nasledov,
+  Vitaly Ostanin, Nathan Poirier, Ramal Rahimov, Jakub Steiner,
+  Joan Torres Lopez, Johan Walles
+
+Translators:
+  Ramal Rahimov [az], Aidan Tuhoro-Bell [mi], Flynn Peck [kw],
+  Aefgh Threenine [th], Yuri Chornoivan [uk], Quentin PAGÈS [oc]
+
 51.1
 ====
 * Improve web login and banner layout [Joan; !4434]
