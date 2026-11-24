@@ -1,5 +1,5 @@
 project('gnome-extensions-app',
-  version: '50.6',
+  version: '50.7',
   meson_version: '>= 0.58.0',
   license: 'GPL-2.0-or-later',
 )

@@ -1,5 +1,5 @@
 project('gnome-shell', 'c',
-  version: '50.6',
+  version: '50.7',
   meson_version: '>= 1.3.0',
   license: 'GPL-2.0-or-later',
 )
