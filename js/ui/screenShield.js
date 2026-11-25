@@ -178,6 +178,8 @@ export class ScreenShield extends Signals.EventEmitter {
 
         if (this._loginSession)
             this._loginSession.SetLockedHintAsync(locked).catch(logError);
+
+        this._syncInhibitor();
     }
 
     _activateDialog() {
@@ -208,8 +210,10 @@ export class ScreenShield extends Signals.EventEmitter {
     async _syncInhibitor() {
         const lockEnabled = this._settings.get_boolean(LOCK_ENABLED_KEY);
         const lockLocked = this._lockSettings.get_boolean(DISABLE_LOCK_KEY);
+        const shieldReady = this._isActive ||
+            (this._isLocked && this._lockScreenState === MessageTray.State.SHOWN);
         const inhibit = !!this._loginSession && this._loginSession.Active &&
-                         !this._isActive && lockEnabled && !lockLocked &&
+                         !shieldReady && lockEnabled && !lockLocked &&
                          !!Main.sessionMode.unlockDialog;
 
         if (inhibit === this._inhibited)
@@ -499,6 +503,7 @@ export class ScreenShield extends Signals.EventEmitter {
                 this._activateFade(this._shortLightbox, MANUAL_FADE_TIME);
             });
             GLib.Source.set_name_by_id(id, '[gnome-shell] this._activateFade');
+            this._syncInhibitor();
         } else {
             if (params.fadeToBlack)
                 this._activateFade(this._shortLightbox, 0);
