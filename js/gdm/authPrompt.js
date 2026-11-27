@@ -134,6 +134,31 @@ export const ResetType = {
     REUSE_USERNAME: 2,
 };
 
+export const AuthPromptInputWell = GObject.registerClass(
+class AuthPromptInputWell extends St.Bin {
+    constructor() {
+        super({
+            y_expand: true,
+            y_align: Clutter.ActorAlign.START,
+            clip_to_allocation: true,
+            // Allow the well to shrink even while animating the content's height
+            min_height: 0,
+        });
+
+        this._content = new St.BoxLayout({
+            x_expand: true,
+            y_expand: true,
+            y_align: Clutter.ActorAlign.START,
+            orientation: Clutter.Orientation.VERTICAL,
+        });
+        this.child = this._content;
+    }
+
+    addContent(child) {
+        this._content.add_child(child);
+    }
+});
+
 export const AuthPrompt = GObject.registerClass({
     Signals: {
         'cancelled': {},
@@ -201,24 +226,20 @@ export const AuthPrompt = GObject.registerClass({
         });
         this.add_child(this._userWell);
 
-        this._inputWell = new St.BoxLayout({
-            style_class: 'login-dialog-input-well',
-            orientation: Clutter.Orientation.VERTICAL,
-            y_align: Clutter.ActorAlign.START,
-        });
+        this._inputWell = new AuthPromptInputWell();
         this.add_child(this._inputWell);
         this._mainContent = this._inputWell;
 
         this._initInputRow();
 
         const capsLockPlaceholder = new St.Label();
-        this._inputWell.add_child(capsLockPlaceholder);
+        this._inputWell.addContent(capsLockPlaceholder);
 
         this._capsLockWarningLabel = new ShellEntry.CapsLockWarning({
             x_expand: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
-        this._inputWell.add_child(this._capsLockWarningLabel);
+        this._inputWell.addContent(this._capsLockWarningLabel);
 
         this._capsLockWarningLabel.bind_property('visible',
             capsLockPlaceholder, 'visible',
@@ -232,7 +253,7 @@ export const AuthPrompt = GObject.registerClass({
         });
         this._message.clutter_text.line_wrap = true;
         this._message.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
-        this._inputWell.add_child(this._message);
+        this._inputWell.addContent(this._message);
     }
 
     /**
@@ -282,7 +303,7 @@ export const AuthPrompt = GObject.registerClass({
             orientation: Clutter.Orientation.HORIZONTAL,
             y_expand: false,
         });
-        this._inputWell.add_child(this._mainBox);
+        this._inputWell.addContent(this._mainBox);
 
         this.cancelButton = new St.Button({
             style_class: 'login-dialog-button cancel-button',
@@ -301,7 +322,7 @@ export const AuthPrompt = GObject.registerClass({
         this._authList = new AuthList.AuthList();
         this._authList.hide();
         this._authListActivateId = 0;
-        this._inputWell.add_child(this._authList);
+        this._inputWell.addContent(this._authList);
 
         this._authListTitle = new St.Bin({
             style_class: 'login-dialog-auth-list-title',
@@ -361,7 +382,7 @@ export const AuthPrompt = GObject.registerClass({
             scale_x: 0,
         });
 
-        this._inputWell.add_child(this._timedLoginIndicator);
+        this._inputWell.addContent(this._timedLoginIndicator);
 
         [this._textEntry, this._passwordEntry].forEach(entry => {
             entry.clutter_text.connect('text-changed', () => {
@@ -412,7 +433,7 @@ export const AuthPrompt = GObject.registerClass({
         this._webLoginDialog = new WebLogin.WebLoginDialog();
         this._webLoginDialog.connect('cancel', () => this._handleCancel());
         this._webLoginDialog.connect('loading', () => this.emit('loading', this._webLoginDialog.isLoading));
-        this._inputWell.add_child(this._webLoginDialog);
+        this._inputWell.addContent(this._webLoginDialog);
 
         // center elements inside _mainBox between the cancel
         // button on the left and this spacer on the right
