@@ -26,6 +26,7 @@ const TimerChildProxy = Gio.DBusProxy.makeProxyWrapper(TimerChildIface);
 export const DEFAULT_BUTTON_WELL_ICON_SIZE = 16;
 export const DEFAULT_BUTTON_WELL_ANIMATION_TIME = 300;
 export const MESSAGE_FADE_OUT_ANIMATION_TIME = 500;
+const CONTENT_RESIZE_TIME = 150;
 const CONTENT_FADE_IN_TIME = 180;
 
 // A widget displayed instead of the unlock prompt
@@ -838,12 +839,36 @@ export const AuthPrompt = GObject.registerClass({
         element?.show();
     }
 
+    async _resizeInputWellContent() {
+        const inputWell = this._inputWell;
+        if (!inputWell.mapped)
+            return;
+
+        const content = inputWell.child;
+        const previousHeight = inputWell.allocation.get_height();
+        content.height = -1;
+        // Force layout to measure the height constrained by the parent.
+        const targetHeight = inputWell.get_allocation_box().get_height();
+        content.height = previousHeight;
+
+        try {
+            await content.easeAsync({
+                height: targetHeight,
+                duration: CONTENT_RESIZE_TIME,
+                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            });
+        } finally {
+            content.height = -1;
+        }
+    }
+
     // Show an authentication element inside the input well by fading it in.
     // Only pass input-well authentication elements, never other actors.
     async _showElement(element) {
         try {
             element.set_opacity(0);
             this._setAuthWidget(element);
+            await this._resizeInputWellContent();
             await element.easeAsync({
                 opacity: 255,
                 duration: CONTENT_FADE_IN_TIME,
