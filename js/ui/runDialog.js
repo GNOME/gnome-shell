@@ -18,10 +18,6 @@ const HISTORY_KEY = 'command-history';
 const LOCKDOWN_SCHEMA = 'org.gnome.desktop.lockdown';
 const DISABLE_COMMAND_LINE_KEY = 'disable-command-line';
 
-const TERMINAL_SCHEMA = 'org.gnome.desktop.default-applications.terminal';
-const EXEC_KEY = 'exec';
-const EXEC_ARG_KEY = 'exec-arg';
-
 export class RunDialog extends ModalDialog.ModalDialog {
     static {
         GObject.registerClass(this);
@@ -49,7 +45,6 @@ export class RunDialog extends ModalDialog.ModalDialog {
         });
 
         this._lockdownSettings = new Gio.Settings({schema_id: LOCKDOWN_SCHEMA});
-        this._terminalSettings = new Gio.Settings({schema_id: TERMINAL_SCHEMA});
         global.settings.connect('changed::development-tools', () => {
             this._updateEnableInternalCommands();
         });
@@ -202,7 +197,6 @@ export class RunDialog extends ModalDialog.ModalDialog {
 
     _run(input, inTerminal) {
         input = this._history.addItem(input); // trims input
-        let command = input;
 
         this._commandError = false;
         let f;
@@ -215,11 +209,12 @@ export class RunDialog extends ModalDialog.ModalDialog {
         } else {
             try {
                 if (inTerminal) {
-                    const exec = this._terminalSettings.get_string(EXEC_KEY);
-                    const execArg = this._terminalSettings.get_string(EXEC_ARG_KEY);
-                    command = `${exec} ${execArg} ${input}`;
+                    const appInfo = Gio.AppInfo.create_from_commandline(input,
+                        null, Gio.AppInfoCreateFlags.NEEDS_TERMINAL);
+                    appInfo.launch([], global.create_app_launch_context(0, -1));
+                } else {
+                    Util.trySpawnCommandLine(input);
                 }
-                Util.trySpawnCommandLine(command);
             } catch (e) {
                 // Mmmh, that failed - see if @input matches an existing file
                 let path = null;
