@@ -224,6 +224,9 @@ export class AuthMenuButton extends St.Button {
 
     _findItems(searchCriteria) {
         const items = [];
+        if (searchCriteria == null)
+            return items;
+
         for (const itemKey of this._items.keys()) {
             const item = JSON.parse(itemKey);
 
