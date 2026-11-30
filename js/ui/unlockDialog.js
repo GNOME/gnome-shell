@@ -444,7 +444,7 @@ class UnlockDialogClock extends St.BoxLayout {
     }
 });
 
-class UnlockStack extends Shell.Stack {
+class UnlockStack extends St.Widget {
     static {
         GObject.registerClass(this);
     }
@@ -489,6 +489,18 @@ class UnlockStack extends Shell.Stack {
         return clockOffset + (promptOffset - clockOffset) * this._progress;
     }
 
+    vfunc_get_preferred_width(forHeight) {
+        const [clockMinWidth, clockNatWidth] =
+            this._clock.get_preferred_width(forHeight);
+        const [promptMinWidth, promptNatWidth] =
+            this._promptBox.get_preferred_width(forHeight);
+
+        return [
+            Math.max(clockMinWidth, promptMinWidth),
+            Math.max(clockNatWidth, promptNatWidth),
+        ];
+    }
+
     vfunc_get_preferred_height(forWidth) {
         const [clockMinHeight, clockNatHeight] =
             this._clock.get_preferred_height(forWidth);
@@ -501,6 +513,32 @@ class UnlockStack extends Shell.Stack {
             clockNatHeight + (promptNatHeight - clockNatHeight) * this._progress;
 
         return [minHeight, natHeight];
+    }
+
+    vfunc_allocate(box) {
+        this.set_allocation(box);
+
+        const width = box.get_width();
+        for (const actor of [this._clock, this._promptBox]) {
+            const [, naturalHeight] = actor.get_preferred_height(width);
+            const actorBox = new Clutter.ActorBox({
+                x1: 0,
+                y1: 0,
+                x2: width,
+                y2: naturalHeight,
+            });
+            actor.allocate(actorBox);
+        }
+    }
+
+    vfunc_navigate_focus(from, direction) {
+        let child = this.get_last_child();
+        while (child && !child.visible)
+            child = child.get_previous_sibling();
+
+        return child instanceof St.Widget
+            ? child.navigate_focus(from, direction, false)
+            : false;
     }
 }
 
