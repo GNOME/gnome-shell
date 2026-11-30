@@ -502,6 +502,22 @@ class UnlockStack extends Shell.Stack {
 
         return [minHeight, natHeight];
     }
+
+    vfunc_allocate(box) {
+        this.set_allocation(box);
+
+        const width = box.get_width();
+        for (const actor of [this._clock, this._promptBox]) {
+            const [, naturalHeight] = actor.get_preferred_height(width);
+            const actorBox = new Clutter.ActorBox({
+                x1: 0,
+                y1: 0,
+                x2: width,
+                y2: naturalHeight,
+            });
+            actor.allocate(actorBox);
+        }
+    }
 }
 
 const UnlockDialogLayout = GObject.registerClass(
