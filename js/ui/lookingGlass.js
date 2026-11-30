@@ -282,7 +282,7 @@ function objectToString(o) {
             ? '<module>'
             : '<unknown>';
     } else {
-        return `${o}`;
+        return String(o);
     }
 }
 
