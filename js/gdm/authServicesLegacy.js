@@ -19,13 +19,13 @@ const SMARTCARD_SERVICE_NAME = 'gdm-smartcard';
 const FINGERPRINT_SERVICE_NAME = 'gdm-fingerprint';
 
 const PromptStatus = {
-    NONE: 0,
-    STARTING: 1,
-    PASSWORD_PROMPT: 2,
-    PASSWORD_WAITING: 3,
-    CERT_LIST_PROMPT: 4,
-    PIN_PROMPT: 5,
-    PIN_WAITING: 6,
+    NONE: Symbol('NONE'),
+    STARTING: Symbol('STARTING'),
+    PASSWORD_PROMPT: Symbol('PASSWORD_PROMPT'),
+    PASSWORD_WAITING: Symbol('PASSWORD_WAITING'),
+    CERT_LIST_PROMPT: Symbol('CERT_LIST_PROMPT'),
+    PIN_PROMPT: Symbol('PIN_PROMPT'),
+    PIN_WAITING: Symbol('PIN_WAITING'),
 };
 
 const Mechanisms = [
