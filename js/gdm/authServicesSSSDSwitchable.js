@@ -11,24 +11,24 @@ import {SWITCHABLE_AUTHENTICATION_KEY} from './settings.js';
 const SWITCHABLE_AUTH_SERVICE_NAME = 'gdm-switchable-auth';
 
 const MechanismsStatus = {
-    WAITING: 0,
-    NOT_FOUND: 1,
-    FOUND: 2,
+    WAITING: Symbol('WAITING'),
+    NOT_FOUND: Symbol('NOT_FOUND'),
+    FOUND: Symbol('FOUND'),
 };
 
 const PromptStatus = {
-    NONE: 0,
-    STARTING: 1,
-    PASSWORD_PROMPT: 2,
-    PASSWORD_WAITING: 3,
-    CERT_LIST_PROMPT: 4,
-    PIN_PROMPT: 5,
-    PIN_WAITING: 6,
-    INSERT_KEY_PROMPT: 7,
-    TOUCH_PROMPT: 8,
-    WEB_LOGIN_INTRO_PROMPT: 9,
-    WEB_LOGIN_DIALOG_PROMPT: 10,
-    WEB_LOGIN_DIALOG_WAITING: 11,
+    NONE: Symbol('NONE'),
+    STARTING: Symbol('STARTING'),
+    PASSWORD_PROMPT: Symbol('PASSWORD_PROMPT'),
+    PASSWORD_WAITING: Symbol('PASSWORD_WAITING'),
+    CERT_LIST_PROMPT: Symbol('CERT_LIST_PROMPT'),
+    PIN_PROMPT: Symbol('PIN_PROMPT'),
+    PIN_WAITING: Symbol('PIN_WAITING'),
+    INSERT_KEY_PROMPT: Symbol('INSERT_KEY_PROMPT'),
+    TOUCH_PROMPT: Symbol('TOUCH_PROMPT'),
+    WEB_LOGIN_INTRO_PROMPT: Symbol('WEB_LOGIN_INTRO_PROMPT'),
+    WEB_LOGIN_DIALOG_PROMPT: Symbol('WEB_LOGIN_DIALOG_PROMPT'),
+    WEB_LOGIN_DIALOG_WAITING: Symbol('WEB_LOGIN_DIALOG_WAITING'),
 };
 
 export class AuthServicesSSSDSwitchable extends AuthServices {
