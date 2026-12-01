@@ -313,6 +313,9 @@ export class ScreenShield extends Signals.EventEmitter {
         }
 
         if (this._isLocked) {
+            if (this._loginManager.preparingForSleep)
+                return;
+
             this._longLightbox.lightOff();
             this._shortLightbox.lightOff();
         } else {
