@@ -307,8 +307,10 @@ export class ScreenShield extends Signals.EventEmitter {
         // Note: if the (long) lightbox is shown then we're necessarily
         // active, because we call activate() without animation.
 
-        this.idleMonitor.remove_watch(this._becameActiveId);
-        this._becameActiveId = 0;
+        if (this._becameActiveId) {
+            this.idleMonitor.remove_watch(this._becameActiveId);
+            this._becameActiveId = 0;
+        }
 
         if (this._isLocked) {
             this._longLightbox.lightOff();
