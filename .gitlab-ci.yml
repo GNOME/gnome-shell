@@ -7,7 +7,7 @@ include:
   - project: 'Infrastructure/freedesktop-ci-templates'
     file: 'templates/ci-fairy.yml'
     ref: 'aec7a6ce7bb38902c70641526f6611e27141784a'
-  - component: "gitlab.gnome.org/GNOME/citemplates/release-service@25.5"
+  - component: "gitlab.gnome.org/GNOME/citemplates/release-service@26.4"
     inputs:
       job-stage: deploy
       dist-job-name: "dist-tarball"
