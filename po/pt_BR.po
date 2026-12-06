@@ -24,21 +24,22 @@
 # Rafael Fontenelle <rafaelff@gnome.org>, 2013-2026.
 # Luiggi R. Cardoso <luiggicardoso@outlook.com>, 2026.
 # Álvaro Burns <>, 2026.
+# Juliano de Souza Camargo <julianosc@pm.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-shell\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-08-07 19:05+0000\n"
-"PO-Revision-Date: 2026-08-01 11:05-0300\n"
-"Last-Translator: Álvaro Burns <>\n"
+"POT-Creation-Date: 2026-11-27 13:27+0000\n"
+"PO-Revision-Date: 2026-12-06 09:40-0300\n"
+"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-Project-Style: gnome\n"
 "X-DL-Team: pt_BR\n"
 "X-DL-Module: gnome-shell\n"
@@ -123,7 +124,7 @@ msgid "Open new window of pinned app 9"
 msgstr "Abrir nova janela do aplicativo fixado 9"
 
 #. Translators: name of the folder under ~/Pictures for screenshots.
-#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2694
+#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2692
 msgid "Screenshots"
 msgstr "Capturas de tela"
 
@@ -148,7 +149,7 @@ msgid "Record a screencast interactively"
 msgstr "Fazer uma gravação de tela interativa"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1328
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "Sistema"
 
@@ -657,19 +658,19 @@ msgstr ""
 msgid "Ignore"
 msgstr "Ignorar"
 
-#: js/gdm/authPrompt.js:269
+#: js/gdm/authPrompt.js:288
 msgid "Back"
 msgstr "Voltar"
 
-#: js/gdm/authPrompt.js:366
+#: js/gdm/authPrompt.js:385
 msgid "Submit"
 msgstr "Submeter"
 
-#: js/gdm/authPrompt.js:533 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:547 js/gdm/authServicesLegacy.js:25
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
-#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:349
+#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:347
 #: subprojects/extensions-tool/src/command-upload.c:252
 msgid "Password"
 msgstr "Senha"
@@ -706,19 +707,19 @@ msgstr "(ou deslize o dedo pelo leitor de impressão digital)"
 msgid "(or place finger on reader)"
 msgstr "(ou coloque o dedo no leitor de impressão digital)"
 
-#: js/gdm/authServicesSSSDSwitchable.js:467
+#: js/gdm/authServicesSSSDSwitchable.js:471
 msgid "Insert Smartcard"
 msgstr "Inserir cartão inteligente"
 
-#: js/gdm/authServicesSSSDSwitchable.js:468
+#: js/gdm/authServicesSSSDSwitchable.js:472
 msgid "Select Identity"
 msgstr "Selecionar identidade"
 
-#: js/gdm/authServicesSSSDSwitchable.js:507
+#: js/gdm/authServicesSSSDSwitchable.js:511
 msgid "Organization"
 msgstr "Organização"
 
-#: js/gdm/authServicesSSSDSwitchable.js:534
+#: js/gdm/authServicesSSSDSwitchable.js:538
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
@@ -727,7 +728,7 @@ msgstr ""
 "Você tem %d tentativas restantes. Se a chave de acesso for bloqueada, você "
 "não poderá acessar sua conta."
 
-#: js/gdm/authServicesSSSDSwitchable.js:561 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:565 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "Concluído"
 
@@ -789,11 +790,11 @@ msgstr ""
 "Uma parada forçada vai fechar todos os aplicativos e processos em execução, "
 "e pode resultar em perda de dados"
 
-#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:191
-#: js/ui/audioDeviceSelection.js:60 js/ui/components/networkAgent.js:114
-#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:402
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:399
-#: js/ui/shellMountOperation.js:409
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
+#: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
+#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
+#: js/ui/extensionDownloader.js:308 js/ui/shellMountOperation.js:397
+#: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -801,52 +802,52 @@ msgstr "Cancelar"
 msgid "Force Stop"
 msgstr "Forçar parada"
 
-#: js/gdm/loginDialog.js:53 js/gdm/loginDialog.js:534 js/ui/unlockDialog.js:678
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:536 js/ui/unlockDialog.js:734
 msgid "Login Options"
 msgstr "Opções de início de sessão"
 
-#: js/gdm/loginDialog.js:54
+#: js/gdm/loginDialog.js:53
 msgid "Session Type"
 msgstr "Tipo de sessão"
 
-#: js/gdm/loginDialog.js:332 js/ui/status/accessibility.js:35
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
 msgstr "Acessibilidade"
 
-#: js/gdm/loginDialog.js:450
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "Não está na lista?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1100
+#: js/gdm/loginDialog.js:1094
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(ex.: usuário ou %s)"
 
-#: js/gdm/loginDialog.js:1107 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1101 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Nome de usuário"
 
-#: js/gdm/loginDialog.js:1171
+#: js/gdm/loginDialog.js:1165
 msgid "Login Attempt Timed Out"
-msgstr "A tentativa de início de seção expirou"
+msgstr "A tentativa de início de sessão expirou"
 
-#: js/gdm/loginDialog.js:1172
+#: js/gdm/loginDialog.js:1166
 msgid "Login took too long, please try again"
-msgstr "O início de seção demorou muito. Tente novamente"
+msgstr "O início de sessão demorou muito. Tente novamente"
 
-#: js/gdm/loginDialog.js:1534
+#: js/gdm/loginDialog.js:1529
 msgid "Login Window"
-msgstr "Janela de início de seção"
+msgstr "Janela de início de sessão"
 
-#: js/gdm/userVerifier.js:306
+#: js/gdm/userVerifier.js:315
 msgid "Authentication error"
 msgstr "Erro de autenticação"
 
-#: js/gdm/webLogin.js:63
+#: js/gdm/webLogin.js:104
 msgid "Login code: "
 msgstr "Código de início de sessão:"
 
@@ -1027,7 +1028,7 @@ msgid_plural "Break in %d seconds"
 msgstr[0] "Pausa em %d segundo"
 msgstr[1] "Pausa em %d segundos"
 
-#: js/misc/brightnessManager.js:292 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:294 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "Brilho"
 
@@ -1316,15 +1317,15 @@ msgstr "Permitir"
 msgid "App grid"
 msgstr "Grade de aplicativos"
 
-#: js/ui/appDisplay.js:1737
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
 msgstr "Pasta sem nome"
 
-#: js/ui/appDisplay.js:2564
+#: js/ui/appDisplay.js:2562
 msgid "Folder name"
 msgstr "Nome da pasta"
 
-#: js/ui/appDisplay.js:2587
+#: js/ui/appDisplay.js:2585
 msgid "Edit folder name"
 msgstr "Editar nome da pasta"
 
@@ -1375,23 +1376,23 @@ msgstr "Iniciar usando placa de vídeo integrada"
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Iniciar usando placa de vídeo dedicada"
 
-#: js/ui/audioDeviceSelection.js:46
+#: js/ui/audioDeviceSelection.js:47
 msgid "Select Audio Device"
 msgstr "Selecione o dispositivo de áudio"
 
-#: js/ui/audioDeviceSelection.js:67 js/ui/status/volume.js:81
+#: js/ui/audioDeviceSelection.js:68 js/ui/status/volume.js:81
 msgid "Sound Settings"
 msgstr "Configurações de som"
 
-#: js/ui/audioDeviceSelection.js:75
+#: js/ui/audioDeviceSelection.js:76
 msgid "Headphones"
 msgstr "Fones de ouvido"
 
-#: js/ui/audioDeviceSelection.js:77
+#: js/ui/audioDeviceSelection.js:78
 msgid "Headset"
 msgstr "Fone de ouvido com microfone"
 
-#: js/ui/audioDeviceSelection.js:79 js/ui/status/volume.js:372
+#: js/ui/audioDeviceSelection.js:80 js/ui/status/volume.js:372
 msgid "Microphone"
 msgstr "Microfone"
 
@@ -1535,19 +1536,19 @@ msgstr "Forçar saída"
 msgid "Wait"
 msgstr "Esperar"
 
-#: js/ui/components/automountManager.js:82
+#: js/ui/components/automountManager.js:87
 msgid "External drive connected"
 msgstr "Unidade externa conectada"
 
-#: js/ui/components/automountManager.js:95
+#: js/ui/components/automountManager.js:100
 msgid "External drive disconnected"
 msgstr "Unidade externa desconectada"
 
-#: js/ui/components/automountManager.js:209
+#: js/ui/components/automountManager.js:214
 msgid "Unable to unlock volume"
 msgstr "Não foi possível desbloquear o volume"
 
-#: js/ui/components/automountManager.js:210
+#: js/ui/components/automountManager.js:215
 msgid "The installed udisks version does not support the PIM setting"
 msgstr "A versão do udisks instalado não possui suporte à configuração do PIM"
 
@@ -1658,11 +1659,11 @@ msgstr "Autenticar"
 #. * requested authentication was not gained; this can happen
 #. * because of an authentication error (like invalid password),
 #. * for instance.
-#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:432
+#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:430
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Desculpe, essa tentativa falhou. Por favor, tente novamente."
 
-#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:408
+#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:411
 msgid "Windows"
 msgstr "Janelas"
 
@@ -1672,7 +1673,7 @@ msgstr "Mostrar aplicativos"
 
 #. Translators: this is the name of the dock/favorites area on
 #. the bottom of the overview
-#: js/ui/dash.js:400
+#: js/ui/dash.js:401
 msgid "Dash"
 msgstr "Favoritos"
 
@@ -1732,119 +1733,119 @@ msgstr "%m/%d"
 msgid "No Events"
 msgstr "Nenhum evento"
 
-#: js/ui/dateMenu.js:412
+#: js/ui/dateMenu.js:411
 msgid "Add World Clocks…"
 msgstr "Adicionar relógios mundiais…"
 
-#: js/ui/dateMenu.js:413
+#: js/ui/dateMenu.js:412
 msgid "World Clocks"
 msgstr "Relógios mundiais"
 
-#: js/ui/dateMenu.js:704
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "Conecte-se à internet para obter as informações meteorológicas"
 
-#: js/ui/dateMenu.js:716
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "Informações meteorológicas não disponíveis"
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "Meteorologia"
 
-#: js/ui/dateMenu.js:728
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "Selecionar um local para previsão do tempo…"
 
-#: js/ui/endSessionDialog.js:46
+#: js/ui/endSessionDialog.js:47
 #, javascript-format
 msgctxt "title"
 msgid "Log Out %s"
 msgstr "Encerrar sessão de %s"
 
-#: js/ui/endSessionDialog.js:47
+#: js/ui/endSessionDialog.js:48
 msgctxt "title"
 msgid "Log Out"
 msgstr "Encerrar sessão"
 
-#: js/ui/endSessionDialog.js:50
+#: js/ui/endSessionDialog.js:51
 #, javascript-format
 msgid "%s will be logged out automatically in %d second"
 msgid_plural "%s will be logged out automatically in %d seconds"
 msgstr[0] "%s encerrará a sessão automaticamente em %d segundo"
 msgstr[1] "%s encerrará a sessão automaticamente em %d segundos"
 
-#: js/ui/endSessionDialog.js:56
+#: js/ui/endSessionDialog.js:57
 #, javascript-format
 msgid "You will be logged out automatically in %d second"
 msgid_plural "You will be logged out automatically in %d seconds"
 msgstr[0] "Sua sessão será encerrada automaticamente em %d segundo"
 msgstr[1] "Sua sessão será encerrada automaticamente em %d segundos"
 
-#: js/ui/endSessionDialog.js:63
+#: js/ui/endSessionDialog.js:64
 msgctxt "button"
 msgid "Log Out"
 msgstr "Encerrar sessão"
 
-#: js/ui/endSessionDialog.js:69 js/ui/status/system.js:180
+#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:180
 msgctxt "title"
 msgid "Power Off"
 msgstr "Desligar"
 
-#: js/ui/endSessionDialog.js:70
+#: js/ui/endSessionDialog.js:71
 msgctxt "title"
 msgid "Install Updates & Power Off"
 msgstr "Instalar atualizações e desligar"
 
-#: js/ui/endSessionDialog.js:73
+#: js/ui/endSessionDialog.js:74
 #, javascript-format
 msgid "The system will power off automatically in %d second"
 msgid_plural "The system will power off automatically in %d seconds"
 msgstr[0] "O sistema será desligado automaticamente em %d segundo"
 msgstr[1] "O sistema será desligado automaticamente em %d segundos"
 
-#: js/ui/endSessionDialog.js:77 js/ui/endSessionDialog.js:96
+#: js/ui/endSessionDialog.js:78 js/ui/endSessionDialog.js:97
 msgctxt "checkbox"
 msgid "Install pending software updates"
 msgstr "Instalar atualizações de software pendentes"
 
-#: js/ui/endSessionDialog.js:81
+#: js/ui/endSessionDialog.js:82
 msgctxt "button"
 msgid "Power Off"
 msgstr "Desligar"
 
-#: js/ui/endSessionDialog.js:88
+#: js/ui/endSessionDialog.js:89
 msgctxt "title"
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: js/ui/endSessionDialog.js:89
+#: js/ui/endSessionDialog.js:90
 msgctxt "title"
 msgid "Install Updates & Restart"
 msgstr "Instalar atualizações e reiniciar"
 
-#: js/ui/endSessionDialog.js:92
+#: js/ui/endSessionDialog.js:93
 #, javascript-format
 msgid "The system will restart automatically in %d second"
 msgid_plural "The system will restart automatically in %d seconds"
 msgstr[0] "O sistema irá reiniciar automaticamente em %d segundo"
 msgstr[1] "O sistema irá reiniciar automaticamente em %d segundos"
 
-#: js/ui/endSessionDialog.js:100
+#: js/ui/endSessionDialog.js:101
 msgctxt "button"
 msgid "Restart"
 msgstr "Reiniciar"
 
-#: js/ui/endSessionDialog.js:108
+#: js/ui/endSessionDialog.js:109
 msgctxt "title"
 msgid "Restart & Install Updates"
 msgstr "Reiniciar e instalar atualizações"
 
-#: js/ui/endSessionDialog.js:111
+#: js/ui/endSessionDialog.js:112
 #, javascript-format
 msgid "The system will automatically restart and install updates in %d second"
 msgid_plural ""
@@ -1855,68 +1856,68 @@ msgstr[1] ""
 "O sistema irá reiniciar e instalar atualizações automaticamente em %d "
 "segundos"
 
-#: js/ui/endSessionDialog.js:118
+#: js/ui/endSessionDialog.js:119
 msgctxt "button"
 msgid "Restart & Install"
 msgstr "Reiniciar e instalar"
 
-#: js/ui/endSessionDialog.js:120
+#: js/ui/endSessionDialog.js:121
 msgctxt "button"
 msgid "Install & Power Off"
 msgstr "Instalar e desligar"
 
-#: js/ui/endSessionDialog.js:121
+#: js/ui/endSessionDialog.js:122
 msgctxt "checkbox"
 msgid "Power off after updates are installed"
 msgstr "Desligar após instalação das atualizações"
 
-#: js/ui/endSessionDialog.js:262
+#: js/ui/endSessionDialog.js:263
 msgid "Low battery power: please plug in before installing updates"
 msgstr "Bateria fraca: conecte na tomada antes de instalar atualizações"
 
-#: js/ui/endSessionDialog.js:271
+#: js/ui/endSessionDialog.js:272
 msgid "Some applications are busy or have unsaved work"
 msgstr "Alguns aplicativos estão ocupados ou possuem trabalhos não salvos"
 
-#: js/ui/endSessionDialog.js:276
+#: js/ui/endSessionDialog.js:277
 msgid "Other users are logged in"
 msgstr "Existem outros usuários com sessão aberta"
 
-#: js/ui/endSessionDialog.js:432
+#: js/ui/endSessionDialog.js:436
 msgctxt "button"
 msgid "Boot Options"
 msgstr "Opções de inicialização do sistema"
 
 #. Translators: Remote here refers to a remote session, like a ssh login
-#: js/ui/endSessionDialog.js:637
+#: js/ui/endSessionDialog.js:641
 #, javascript-format
 msgid "%s (remote)"
 msgstr "%s (remoto)"
 
 #. Translators: Console here refers to a tty like a VT console
-#: js/ui/endSessionDialog.js:640
+#: js/ui/endSessionDialog.js:644
 #, javascript-format
 msgid "%s (console)"
 msgstr "%s (console)"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:312
 msgid "Install"
 msgstr "Instalar"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:318
 msgid "Install Extension"
 msgstr "Instalar extensão"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:319
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
 msgstr "Baixar e instalar “%s” de extensions.gnome.org?"
 
-#: js/ui/extensionSystem.js:354
+#: js/ui/extensionSystem.js:356
 msgid "Extension Updates Available"
 msgstr "Atualizações de extensões disponíveis"
 
-#: js/ui/extensionSystem.js:355
+#: js/ui/extensionSystem.js:357
 msgid "Extension updates are ready to be installed"
 msgstr "Atualizações de extensões estão prontas para serem instaladas"
 
@@ -2088,7 +2089,7 @@ msgstr "O bloqueio de tela requer o gerenciador de janelas do GNOME"
 
 #. Translators: this is the string displayed in the header when a message
 #. source doesn't have a name
-#: js/ui/messageList.js:405
+#: js/ui/messageList.js:407
 msgid "Unknown App"
 msgstr "Aplicativo desconhecido"
 
@@ -2108,11 +2109,11 @@ msgstr "Título desconhecido"
 #. in the search entry when no search is
 #. active; it should not exceed ~30
 #. characters.
-#: js/ui/overviewControls.js:331
+#: js/ui/overviewControls.js:332
 msgid "Type to search"
 msgstr "Digite para pesquisar"
 
-#: js/ui/overviewControls.js:396
+#: js/ui/overviewControls.js:399
 msgid "Apps"
 msgstr "Aplicativos"
 
@@ -2198,130 +2199,130 @@ msgstr "GNOME precisa bloquear a tela"
 msgid "Screen Capture"
 msgstr "Captura de tela"
 
-#: js/ui/screenshot.js:1690
+#: js/ui/screenshot.js:1683
 msgid "Selection"
 msgstr "Seleção"
 
-#: js/ui/screenshot.js:1700
+#: js/ui/screenshot.js:1693
 msgid "Area Selection"
 msgstr "Seleção de área"
 
-#: js/ui/screenshot.js:1705
+#: js/ui/screenshot.js:1698
 msgid "Screen"
 msgstr "Tela"
 
-#: js/ui/screenshot.js:1715
+#: js/ui/screenshot.js:1708
 msgid "Screen Selection"
 msgstr "Seleção de tela"
 
-#: js/ui/screenshot.js:1720
+#: js/ui/screenshot.js:1713
 msgid "Window"
 msgstr "Janela"
 
-#: js/ui/screenshot.js:1730
+#: js/ui/screenshot.js:1723
 msgid "Window Selection"
 msgstr "Seleção de janela"
 
-#: js/ui/screenshot.js:1755 js/ui/status/system.js:117
+#: js/ui/screenshot.js:1748 js/ui/status/system.js:117
 msgid "Take Screenshot"
 msgstr "Fazer captura de tela"
 
-#: js/ui/screenshot.js:1771
+#: js/ui/screenshot.js:1764
 msgid "Record Screen"
 msgstr "Gravar tela"
 
 #. Translators: since this string refers to an action,
 #. it needs to be phrased as a verb.
-#: js/ui/screenshot.js:1788
+#: js/ui/screenshot.js:1781
 msgid "Capture"
 msgstr "Capturar"
 
-#: js/ui/screenshot.js:1810
+#: js/ui/screenshot.js:1803
 msgid "Show Pointer"
 msgstr "Mostrar cursor"
 
 #. Translators: this is the folder where recorded
 #. screencasts are stored.
-#: js/ui/screenshot.js:2443
+#: js/ui/screenshot.js:2436
 msgid "Screencasts"
 msgstr "Gravações de tela"
 
 #. Translators: this is a filename used for screencast
 #. * recording, where "%d" and "%t" date and time, e.g.
 #. * "Screencast From 07-17-2013 10:00:46 PM"
-#: js/ui/screenshot.js:2448
+#: js/ui/screenshot.js:2441
 #, no-c-format
 msgid "Screencast From %d %t"
 msgstr "Gravação de tela de %d %t"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2494
+#: js/ui/screenshot.js:2487
 msgid "Screencast Recorded"
 msgstr "Gravação de tela registrada"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2507
+#: js/ui/screenshot.js:2500
 msgid "Screencast Failed to Start"
 msgstr "Falha ao iniciar a gravação da tela"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2513
+#: js/ui/screenshot.js:2506
 msgid "Screencast Failed: Out of Disk Space"
 msgstr "Gravação de tela encerrada: sem espaço em disco"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
-#: js/ui/screenshot.js:2519
+#: js/ui/screenshot.js:2512
 msgid "Screencast Failed, Please Try Again"
 msgstr "A gravação de tela falhou,tente novamente"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2522
+#: js/ui/screenshot.js:2515
 msgid "Screencast Failed"
 msgstr "A gravação de tela falhou"
 
 #. Translators: notification body when a screencast was recorded.
-#: js/ui/screenshot.js:2535
+#: js/ui/screenshot.js:2528
 msgid "Click here to view the video"
 msgstr "Clique aqui para ver o vídeo"
 
 #. Translators: button on the screencast notification.
 #. Translators: button on the screenshot notification.
-#: js/ui/screenshot.js:2543 js/ui/screenshot.js:2761
+#: js/ui/screenshot.js:2536 js/ui/screenshot.js:2759
 msgid "Show in Files"
 msgstr "Mostrar em Arquivos"
 
 #. Translators: this is the name of the file that the screenshot is
 #. saved to. The placeholder is a timestamp, e.g. "2017-05-21 12-24-03".
-#: js/ui/screenshot.js:2707
+#: js/ui/screenshot.js:2705
 #, javascript-format
 msgid "Screenshot From %s"
 msgstr "Captura de tela de %s"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2751
+#: js/ui/screenshot.js:2749
 msgid "Screenshot Captured"
 msgstr "Captura de tela salva"
 
 #. Translators: notification body when a screenshot was captured.
-#: js/ui/screenshot.js:2753
+#: js/ui/screenshot.js:2751
 msgid "You can paste the image from the clipboard"
 msgstr "Você pode colar a imagem a partir da área de transferência"
 
-#: js/ui/screenshot.js:2812 js/ui/screenshot.js:2975
+#: js/ui/screenshot.js:2810 js/ui/screenshot.js:2973
 msgid "Screenshot taken"
 msgstr "Captura de tela obtida"
 
-#: js/ui/search.js:887
+#: js/ui/search.js:874
 msgid "Searching"
 msgstr "Pesquisando"
 
-#: js/ui/search.js:890
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "Nenhum resultado"
 
-#: js/ui/search.js:1026
+#: js/ui/search.js:1013
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2352,20 +2353,20 @@ msgstr "Ocultar texto"
 msgid "Caps lock is on"
 msgstr "Caps lock está ligado"
 
-#: js/ui/shellMountOperation.js:303
+#: js/ui/shellMountOperation.js:301
 msgid "Hidden Volume"
 msgstr "Volume oculto"
 
-#: js/ui/shellMountOperation.js:306
+#: js/ui/shellMountOperation.js:304
 msgid "Windows System Volume"
 msgstr "Volume de sistema Windows"
 
-#: js/ui/shellMountOperation.js:309
+#: js/ui/shellMountOperation.js:307
 msgid "Uses Keyfiles"
 msgstr "Usa arquivos de chave"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:317
+#: js/ui/shellMountOperation.js:315
 #, javascript-format
 msgid ""
 "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
@@ -2373,7 +2374,7 @@ msgstr ""
 "Para desbloquear um volume que usa arquivos de chave, use o utilitário "
 "<i>%s</i>"
 
-#: js/ui/shellMountOperation.js:321
+#: js/ui/shellMountOperation.js:319
 msgid ""
 "You need an external utility like <i>Disks</i> to unlock a volume that uses "
 "keyfiles"
@@ -2381,25 +2382,25 @@ msgstr ""
 "Você precisa de um utilitário externo como <i>Discos</i> para desbloquear um "
 "volume que usa arquivos-chave"
 
-#: js/ui/shellMountOperation.js:329
+#: js/ui/shellMountOperation.js:327
 msgid "PIM Number"
 msgstr "Insira um número PIM"
 
-#: js/ui/shellMountOperation.js:388
+#: js/ui/shellMountOperation.js:386
 msgid "Remember Password"
 msgstr "Lembrar senha"
 
-#: js/ui/shellMountOperation.js:403
+#: js/ui/shellMountOperation.js:401
 msgid "Unlock"
 msgstr "Desbloquear"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:417
+#: js/ui/shellMountOperation.js:415
 #, javascript-format
 msgid "Open %s"
 msgstr "Abrir o %s"
 
-#: js/ui/shellMountOperation.js:453
+#: js/ui/shellMountOperation.js:451
 msgid "The PIM must be a number or empty"
 msgstr "O PIM deve ser um número ou vazio"
 
@@ -2491,11 +2492,11 @@ msgstr "Baixo"
 msgid "High"
 msgstr "Alto"
 
-#: js/ui/status/backlight.js:158 js/ui/status/keyboard.js:877
+#: js/ui/status/backlight.js:156 js/ui/status/keyboard.js:877
 msgid "Keyboard"
 msgstr "Teclado"
 
-#: js/ui/status/backlight.js:160
+#: js/ui/status/backlight.js:158
 msgid "Open keyboard brightness menu"
 msgstr "Abrir menu de brilho do teclado"
 
@@ -2523,7 +2524,7 @@ msgstr "Bluetooth"
 msgid "Open Bluetooth menu"
 msgstr "Abrir menu de Bluetooth"
 
-#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1939
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "Configurações de Bluetooth"
 
@@ -2633,88 +2634,88 @@ msgstr "%s, %s, %s"
 msgid "%s Hotspot"
 msgstr "Ponto de acesso %s"
 
-#: js/ui/status/network.js:1448
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
 msgstr[0] "%d conectado"
 msgstr[1] "%d conectados"
 
-#: js/ui/status/network.js:1546 js/ui/status/network.js:1563
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1547
+#: js/ui/status/network.js:1556
 msgid "Open VPN menu"
 msgstr "Abrir menu de VPN"
 
-#: js/ui/status/network.js:1548
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "Configurações de VPN"
 
-#: js/ui/status/network.js:1808
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Wi–Fi"
 
-#: js/ui/status/network.js:1809
+#: js/ui/status/network.js:1819
 msgid "Open Wi–Fi menu"
 msgstr "Abrir menu de Wi-Fi"
 
-#: js/ui/status/network.js:1811
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "Todas as redes"
 
-#: js/ui/status/network.js:1921
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "Conexões cabeadas"
 
-#: js/ui/status/network.js:1922
+#: js/ui/status/network.js:1932
 msgid "Open wired connections menu"
 msgstr "Abrir menu de conexões cabeadas"
 
-#: js/ui/status/network.js:1923
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "Configurações da rede cabeada"
 
-#: js/ui/status/network.js:1937
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "Ancoragem Bluetooth"
 
-#: js/ui/status/network.js:1938
+#: js/ui/status/network.js:1948
 msgid "Open Bluetooth tethers menu"
 msgstr "Abrir menu de ancoragem Bluetooth"
 
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1945
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "Ancoragem"
 
-#: js/ui/status/network.js:1958
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "Conexões móveis"
 
-#: js/ui/status/network.js:1959
+#: js/ui/status/network.js:1969
 msgid "Open mobile connections menu"
 msgstr "Abrir menu de conexões móveis"
 
-#: js/ui/status/network.js:1961
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "Configurações de banda larga móvel"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1970
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "Móvel"
 
-#: js/ui/status/network.js:2004
+#: js/ui/status/network.js:2014
 msgid "Sign in to Network"
 msgstr "Entrar na rede"
 
-#: js/ui/status/network.js:2191
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "Falha de conexão"
 
-#: js/ui/status/network.js:2192
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "Falha ao ativar a conexão da rede"
 
@@ -2792,7 +2793,7 @@ msgstr "Desligar…"
 msgid "Log Out…"
 msgstr "Encerrar sessão…"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:671
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:727
 msgid "Switch User…"
 msgstr "Trocar de usuário…"
 
@@ -2893,33 +2894,33 @@ msgstr "Externa apenas"
 msgid "Built-in Only"
 msgstr "Interna apenas"
 
-#: js/ui/unlockDialog.js:24
+#: js/ui/unlockDialog.js:25
 msgid "Unlock Options"
 msgstr "Opções de desbloqueio"
 
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:419
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%A, %-d de %B"
 
-#: js/ui/unlockDialog.js:434
+#: js/ui/unlockDialog.js:433
 msgid "Swipe up"
 msgstr "Deslize para cima"
 
-#: js/ui/unlockDialog.js:436
+#: js/ui/unlockDialog.js:435
 msgid "Click or press a key"
 msgstr "Clique ou pressione uma tecla"
 
-#: js/ui/unlockDialog.js:652
+#: js/ui/unlockDialog.js:708
 msgid "Unlock Window"
 msgstr "Desbloquear janela"
 
-#: js/ui/unlockDialog.js:666
+#: js/ui/unlockDialog.js:722
 msgid "Log in as another user"
 msgstr "Iniciar sessão como outro usuário"
 
-#: js/ui/unlockDialog.js:694
+#: js/ui/unlockDialog.js:750
 msgid "Background Authentication Methods"
 msgstr "Métodos de autenticação em segundo plano"
 
@@ -3045,15 +3046,15 @@ msgstr "Mover para o monitor à direita"
 msgid "Close"
 msgstr "Fechar"
 
-#: src/calendar-server/reminder-watcher.c:128
+#: src/calendar-server/reminder-watcher.c:130
 msgid "Reminders"
 msgstr "Lembretes"
 
-#: src/calendar-server/reminder-watcher.c:133
+#: src/calendar-server/reminder-watcher.c:135
 msgid "Snooze"
 msgstr "Adiantar"
 
-#: src/calendar-server/reminder-watcher.c:134
+#: src/calendar-server/reminder-watcher.c:136
 msgid "Dismiss"
 msgstr "Descartar"
 
@@ -3096,7 +3097,7 @@ msgstr "As senhas não coincidem"
 msgid "Password cannot be blank"
 msgstr "A senha não pode estar em branco"
 
-#: src/shell-polkit-authentication-agent.c:342
+#: src/shell-polkit-authentication-agent.c:347
 msgid "Authentication dialog was dismissed by the user"
 msgstr "O diálogo de autenticação foi descartado pelo usuário"
 
