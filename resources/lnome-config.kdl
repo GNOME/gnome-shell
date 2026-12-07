@@ -283,6 +283,23 @@ layout {
 // Pinned apps: ~/.config/lnome/dock-pinned (imported from GNOME's favourites on first start).
 spawn-at-startup "lnome-shell"
 
+// lnome: run apps natively on Wayland where they support it (crisper, less latency than X11).
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto" // Discord, VS Code, other Electron apps
+    MOZ_ENABLE_WAYLAND "1"              // Firefox ESR
+    QT_QPA_PLATFORM "wayland;xcb"
+    _JAVA_AWT_WM_NONREPARENTING "1"     // JetBrains IDEs (X11 through xwayland-satellite)
+}
+
+// lnome: what gnome-shell used to provide, by small standalone programs (Debian packages
+// mako-notifier, policykit-1-gnome, swaybg, swaylock, swayidle). Each will be replaced by an
+// lnome-shell part over time; until then, comment out any you don't want.
+spawn-at-startup "lnome-wallpaper"          // GNOME's wallpaper, via swaybg
+spawn-at-startup "mako"                     // notifications
+spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1" // password prompts
+// Lock after 5 min idle, screens off after 10 min, always lock before suspend.
+spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f -c 202020' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 202020'"
+
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 
@@ -426,6 +443,9 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
+    // lnome: lock the screen. Mod+L like GNOME's Super+L (focus-right stays on Mod+Right).
+    Mod+L hotkey-overlay-title="Lock the Screen" { spawn "swaylock" "-f" "-c" "202020"; }
+
     // Open/close the Overview: a zoomed-out view of workspaces and windows.
     // You can also move the mouse into the top-left hot corner,
     // or do a four-finger swipe up on a touchpad.
@@ -442,7 +462,6 @@ binds {
     Mod+H     { focus-column-left; }
     Mod+J     { focus-window-down; }
     Mod+K     { focus-window-up; }
-    Mod+L     { focus-column-right; }
 
     Mod+Ctrl+Left  { move-column-left; }
     Mod+Ctrl+Down  { move-window-down; }

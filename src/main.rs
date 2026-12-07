@@ -91,7 +91,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
 
         // Set the current desktop for xdg-desktop-portal.
-        env::set_var("XDG_CURRENT_DESKTOP", "niri");
+        // lnome: Debian 12 workaround (lnome-plan/debian12-workarounds.md #7): its
+        // xdg-desktop-portal 1.16 ignores portals.conf and picks backends by their UseIn=gnome,
+        // so lnome also claims GNOME. On xdg-desktop-portal >= 1.17 use just "lnome" (see
+        // resources/lnome-portals.conf).
+        env::set_var("XDG_CURRENT_DESKTOP", "lnome:GNOME");
         // Ensure the session type is set to Wayland for xdg-autostart and Qt apps.
         env::set_var("XDG_SESSION_TYPE", "wayland");
     }

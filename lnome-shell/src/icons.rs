@@ -4,7 +4,6 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
-use std::sync::Arc;
 
 use resvg::usvg;
 use tiny_skia::{FilterQuality, Pixmap, PixmapPaint, Transform};
@@ -29,8 +28,6 @@ pub struct IconCache {
     /// Themes to search, in order (user theme, what it inherits, hicolor).
     chain: Vec<Theme>,
     cache: HashMap<(String, u32), Option<Pixmap>>,
-    /// System fonts, loaded only when an SVG icon contains text (rare, e.g. xterm's).
-    fonts: Option<Arc<usvg::fontdb::Database>>,
 }
 
 impl IconCache {
@@ -66,7 +63,6 @@ impl IconCache {
             bases,
             chain,
             cache: HashMap::new(),
-            fonts: None,
         }
     }
 
@@ -210,16 +206,12 @@ fn load_theme(bases: &[PathBuf], name: &str) -> Option<Theme> {
 }
 
 impl IconCache {
-    fn rasterize(&mut self, path: &Path, size: u32) -> Option<Pixmap> {
+    fn rasterize(&self, path: &Path, size: u32) -> Option<Pixmap> {
         let data = fs::read(path).ok()?;
         let mut opt = usvg::Options::default();
+        // Only icons drawn with <text> (rare, e.g. xterm's) need the font database.
         if data.windows(5).any(|w| w == b"<text") {
-            let fonts = self.fonts.get_or_insert_with(|| {
-                let mut db = usvg::fontdb::Database::new();
-                db.load_system_fonts();
-                Arc::new(db)
-            });
-            opt.fontdb = fonts.clone();
+            opt.fontdb = crate::text::fonts();
         }
         let pm = rasterize(path, &data, &opt, size)?;
         // An icon that draws nothing counts as missing, so the fallback icon is used.

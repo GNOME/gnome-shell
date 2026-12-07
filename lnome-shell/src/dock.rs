@@ -22,6 +22,14 @@ pub const PANEL_W: u32 = MAX_CELL + 2 * PANEL_PAD;
 pub const SURFACE_W: u32 = EDGE_GAP + PANEL_W;
 const RADIUS: f32 = 18.;
 
+#[derive(Debug, Clone)]
+pub enum MenuAction {
+    Focus(u64),
+    Launch(String),
+    TogglePin(String),
+    Close(Vec<u64>),
+}
+
 #[derive(Debug)]
 pub struct Item {
     /// Desktop file ID, or `app:<app_id>` / `win:<id>` for windows without a desktop entry.
@@ -200,21 +208,70 @@ impl Dock {
         ipc::action(Action::SpawnSh { command });
     }
 
-    /// Right click: pin or unpin (saved to the dock-pinned file).
-    pub fn toggle_pin(&mut self, index: usize) {
-        let Some(item) = self.items.get(index) else { return };
-        if item.key.contains(':') {
-            return; // No desktop entry, nothing to launch later.
-        }
-        if item.pinned {
-            self.pinned.retain(|p| *p != item.key);
+    /// Pins or unpins a desktop entry (saved to the dock-pinned file).
+    fn toggle_pin(&mut self, key: &str) {
+        if self.pinned.iter().any(|p| p == key) {
+            self.pinned.retain(|p| p != key);
         } else {
-            self.pinned.push(item.key.clone());
+            self.pinned.push(key.to_owned());
         }
         if let Err(err) = save_pinned(&self.pinned_path, &self.pinned) {
             warn!("could not save {:?}: {err}", self.pinned_path);
         }
         self.rebuild();
+    }
+
+    /// Right-click menu entries for an item. Each action carries what it needs, so the menu stays
+    /// valid even if windows open or close while it is shown.
+    pub fn menu_entries(&self, index: usize) -> Vec<(String, MenuAction)> {
+        let Some(item) = self.items.get(index) else { return Vec::new() };
+        let mut entries = Vec::new();
+        if item.windows.len() > 1 {
+            for &id in &item.windows {
+                let title = self.windows[&id].title.clone().unwrap_or_else(|| "Window".into());
+                let mut title: String = title.chars().take(48).collect();
+                if Some(id) == self.focused {
+                    title = format!("• {title}");
+                }
+                entries.push((title, MenuAction::Focus(id)));
+            }
+        }
+        if let Some(exec) = &item.exec {
+            entries.push(("New Window".into(), MenuAction::Launch(exec_to_shell(exec))));
+        }
+        if !item.key.contains(':') {
+            let label = if item.pinned { "Unpin from Dock" } else { "Pin to Dock" };
+            entries.push((label.into(), MenuAction::TogglePin(item.key.clone())));
+        }
+        match item.windows.len() {
+            0 => {}
+            1 => entries.push(("Close".into(), MenuAction::Close(item.windows.clone()))),
+            n => entries.push((format!("Close {n} Windows"), MenuAction::Close(item.windows.clone()))),
+        }
+        entries
+    }
+
+    pub fn perform(&mut self, action: MenuAction) {
+        match action {
+            MenuAction::Focus(id) => ipc::action(Action::FocusWindow { id }),
+            MenuAction::Launch(command) => {
+                info!("launching: {command}");
+                ipc::action(Action::SpawnSh { command });
+            }
+            MenuAction::TogglePin(key) => self.toggle_pin(&key),
+            MenuAction::Close(ids) => {
+                for id in ids {
+                    ipc::action(Action::CloseWindow { id: Some(id) });
+                }
+            }
+        }
+    }
+
+    /// Where an item's cell is, in surface coordinates (for placing its menu).
+    pub fn cell_rect(&self, surface_h: u32, index: usize) -> Rect {
+        let l = self.layout(surface_h);
+        let y = l.first_cell_y + index as f32 * l.cell;
+        Rect::from_xywh(l.panel.left(), y, l.panel.width(), l.cell).unwrap()
     }
 
     /// Draws the panel into `pm` (physical pixels), shifted left by `offset` logical pixels.
@@ -293,7 +350,7 @@ impl Dock {
     }
 }
 
-fn paint(color: Color) -> Paint<'static> {
+pub(crate) fn paint(color: Color) -> Paint<'static> {
     let mut p = Paint::default();
     p.set_color(color);
     p.anti_alias = true;
@@ -304,7 +361,7 @@ fn inset(r: Rect, d: f32) -> Rect {
     Rect::from_ltrb(r.left() + d, r.top() + d, r.right() - d, r.bottom() - d).unwrap_or(r)
 }
 
-fn rounded_rect(r: Rect, radius: f32) -> tiny_skia::Path {
+pub(crate) fn rounded_rect(r: Rect, radius: f32) -> tiny_skia::Path {
     let rad = radius.min(r.width() / 2.).min(r.height() / 2.);
     let (l, t, rt, b) = (r.left(), r.top(), r.right(), r.bottom());
     // Circle approximation constant for cubic Béziers.
@@ -366,7 +423,7 @@ fn save_pinned(path: &PathBuf, pinned: &[String]) -> std::io::Result<()> {
     }
     let mut text = String::from(
         "# lnome dock: pinned apps, top to bottom, one desktop file ID per line.\n\
-         # Right-click an app in the dock to pin or unpin it.\n",
+         # Right-click an app in the dock and choose Pin/Unpin to change it.\n",
     );
     for p in pinned {
         text.push_str(p);

@@ -1,0 +1,16 @@
+#!/bin/sh
+# lnome-wallpaper: shows the wallpaper set in GNOME (org.gnome.desktop.background) with swaybg.
+# Until lnome's settings app has its own wallpaper page, change it from GNOME Settings.
+
+key=picture-uri
+if gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | grep -q dark; then
+    key=picture-uri-dark
+fi
+uri=$(gsettings get org.gnome.desktop.background "$key" 2>/dev/null)
+# 'file:///path%20with%20spaces.jpg' -> /path with spaces.jpg
+path=$(python3 -I -c 'import sys, urllib.parse as u; print(u.unquote(u.urlparse(sys.argv[1].strip("\x27")).path))' "$uri")
+
+if [ -n "$path" ] && [ -f "$path" ]; then
+    exec swaybg --mode fill --image "$path"
+fi
+exec swaybg --color '#303030'

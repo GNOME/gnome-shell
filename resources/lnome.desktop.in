@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=lnome
+Comment=lnome desktop (niri-based Wayland session)
+Exec=@HOME@/.local/lnome/bin/lnome-session
+Type=Application
+DesktopNames=lnome;GNOME

@@ -1,0 +1,84 @@
+#!/bin/sh
+# Builds lnome and installs it for the current user into ~/.local/lnome (no root needed),
+# plus the systemd user units that lnome-session starts.
+#
+#   scripts/install-local.sh                 build + install
+#   scripts/install-local.sh --reset-config  also move ~/.config/lnome/config.kdl aside, so the
+#                                            current default config is written on next start
+#
+# The GDM login-menu entry needs root; the command for it is printed at the end.
+set -eu
+
+REPO=$(cd "$(dirname "$0")/.." && pwd)
+PREFIX="$HOME/.local/lnome"
+BIN="$PREFIX/bin"
+UNITS="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+TARGET="${CARGO_TARGET_DIR:-$REPO/target}"
+export PATH="$HOME/.cargo/bin:$PATH"
+
+echo "==> building (dev profile, optimized; see Cargo.toml)"
+cargo build --manifest-path "$REPO/Cargo.toml" -p niri -p lnome-shell
+
+echo "==> installing to $BIN"
+mkdir -p "$BIN" "$UNITS"
+# Install via a temporary name + rename, so a running session's binaries aren't overwritten in place.
+for f in niri lnome-shell; do
+    install -m755 "$TARGET/debug/$f" "$BIN/.$f.new" && mv -f "$BIN/.$f.new" "$BIN/$f"
+done
+for f in lnome-session lnome-wallpaper; do
+    install -m755 "$REPO/resources/$f" "$BIN/$f"
+done
+
+echo "==> systemd user units in $UNITS"
+install -m644 "$REPO/resources/lnome.service" "$REPO/resources/lnome-shutdown.target" "$UNITS/"
+systemctl --user daemon-reload
+
+# Portal backends for xdg-desktop-portal >= 1.17 (Debian 12's 1.16 ignores this file).
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/xdg-desktop-portal"
+install -m644 "$REPO/resources/lnome-portals.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/xdg-desktop-portal/"
+
+# NVIDIA: without this, the driver keeps up to ~1 GB of freed VRAM per Wayland compositor
+# (see niri's wiki, "Nvidia"). Per-user profile file; only written if you have none yet.
+if [ -e /proc/driver/nvidia/version ]; then
+    NVPROF="$HOME/.nv/nvidia-application-profiles-rc"
+    if [ ! -e "$NVPROF" ]; then
+        mkdir -p "$HOME/.nv"
+        cat >"$NVPROF" <<'EOF'
+{
+    "rules": [
+        {
+            "pattern": { "feature": "procname", "matches": "niri" },
+            "profile": "Limit Free Buffer Pool On Wayland Compositors"
+        }
+    ],
+    "profiles": [
+        {
+            "name": "Limit Free Buffer Pool On Wayland Compositors",
+            "settings": [ { "key": "GLVidHeapReuseRatio", "value": 0 } ]
+        }
+    ]
+}
+EOF
+        echo "==> wrote NVIDIA profile $NVPROF"
+    elif ! grep -q GLVidHeapReuseRatio "$NVPROF"; then
+        echo "!! $NVPROF exists; add the GLVidHeapReuseRatio=0 rule for 'niri' by hand (see this script)"
+    fi
+fi
+
+CFG="${XDG_CONFIG_HOME:-$HOME/.config}/lnome/config.kdl"
+if [ "${1:-}" = "--reset-config" ] && [ -e "$CFG" ]; then
+    BAK="$CFG.bak-$(date +%Y%m%d-%H%M%S)"
+    mv "$CFG" "$BAK"
+    echo "==> moved your config to $BAK; the new default is written on next start"
+fi
+
+DESKTOP=/usr/share/wayland-sessions/lnome.desktop
+echo
+echo "Done. Start lnome:"
+echo "  - from a TTY (log out of GNOME first, Ctrl+Alt+F3, log in): lnome-session"
+echo "    (or $BIN/lnome-session if ~/.local/lnome/bin is not on your PATH)"
+if [ ! -e "$DESKTOP" ]; then
+    echo "  - from the GDM gear menu, after running once:"
+    echo "      sed \"s|@HOME@|$HOME|\" $REPO/resources/lnome.desktop.in | sudo tee $DESKTOP >/dev/null"
+    echo "    (remove it again with: sudo rm $DESKTOP)"
+fi

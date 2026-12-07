@@ -1,0 +1,43 @@
+#!/bin/sh
+# lnome-session: starts lnome as a full Wayland session (from GDM or from a TTY).
+# Based on niri's resources/niri-session; runs the compositor as the systemd user service
+# lnome.service so graphical-session.target, portals and xdg-autostart work.
+#
+# Installed to ~/.local/lnome/bin by scripts/install-local.sh.
+
+LNOME_BIN="$HOME/.local/lnome/bin"
+
+# Started by systemd as the service itself: run the compositor directly.
+if [ -n "${MANAGERPID:-}" ] && [ "${SYSTEMD_EXEC_PID:-}" = "$$" ]; then
+    exec "$LNOME_BIN/niri" --session
+fi
+
+# Get the user's login shell environment (PATH, etc.), like niri-session does.
+if [ -n "$SHELL" ] && grep -q "$SHELL" /etc/shells && ! (echo "$SHELL" | grep -q -E "false|nologin"); then
+    if [ "$1" != '-l' ]; then
+        exec bash -c "exec -l '$SHELL' -c '$0 -l $*'"
+    else
+        shift
+    fi
+fi
+
+# lnome's programs (niri, lnome-shell, lnome-wallpaper, xwayland-satellite) for the whole session.
+PATH="$LNOME_BIN:$PATH"
+export PATH
+
+if systemctl --user -q is-active graphical-session.target; then
+    echo 'Another graphical session (GNOME?) is running for this user.'
+    echo 'Log out of it first: both would share one D-Bus session and fight over apps.'
+    exit 1
+fi
+
+systemctl --user reset-failed
+systemctl --user import-environment
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+    dbus-update-activation-environment --all
+fi
+
+# Run until the compositor exits, then tear the session down.
+systemctl --user --wait start lnome.service
+systemctl --user start --job-mode=replace-irreversibly lnome-shutdown.target
+systemctl --user unset-environment WAYLAND_DISPLAY DISPLAY XDG_SESSION_TYPE XDG_CURRENT_DESKTOP NIRI_SOCKET

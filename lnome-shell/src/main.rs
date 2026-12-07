@@ -8,6 +8,8 @@ mod apps;
 mod dock;
 mod icons;
 mod ipc;
+mod menu;
+mod text;
 
 use std::time::{Duration, Instant};
 
@@ -28,17 +30,22 @@ use smithay_client_toolkit::seat::{Capability, SeatHandler, SeatState};
 use smithay_client_toolkit::shell::wlr_layer::{
     Anchor, KeyboardInteractivity, Layer, LayerShell, LayerShellHandler, LayerSurface, LayerSurfaceConfigure,
 };
+use smithay_client_toolkit::reexports::protocols::xdg::shell::client::xdg_positioner;
+use smithay_client_toolkit::shell::xdg::popup::{Popup, PopupConfigure, PopupHandler};
+use smithay_client_toolkit::shell::xdg::window::{Window, WindowConfigure, WindowHandler};
+use smithay_client_toolkit::shell::xdg::{XdgPositioner, XdgShell};
 use smithay_client_toolkit::shell::WaylandSurface;
 use smithay_client_toolkit::shm::slot::SlotPool;
 use smithay_client_toolkit::shm::{Shm, ShmHandler};
 use smithay_client_toolkit::{
     delegate_compositor, delegate_layer, delegate_output, delegate_pointer, delegate_registry, delegate_seat,
-    delegate_shm, registry_handlers,
+    delegate_shm, delegate_xdg_popup, delegate_xdg_shell, registry_handlers,
 };
 use tiny_skia::Pixmap;
 use tracing::{debug, info, warn};
 
 use crate::dock::Dock;
+use crate::menu::Menu;
 
 /// How long the slide in/out takes.
 const ANIM: Duration = Duration::from_millis(160);
@@ -60,6 +67,10 @@ struct Shell {
     layer: LayerSurface,
     pool: SlotPool,
     pointer: Option<ThemedPointer<PointerData>>,
+    wl_seat: Option<wl_seat::WlSeat>,
+    xdg_shell: XdgShell,
+    /// The open right-click menu, if any.
+    menu: Option<Menu>,
     qh: QueueHandle<Shell>,
     handle: LoopHandle<'static, Shell>,
 
@@ -137,6 +148,7 @@ fn main() -> anyhow::Result<()> {
     let compositor = CompositorState::bind(&globals, &qh)?;
     let layer_shell = LayerShell::bind(&globals, &qh)?;
     let shm = Shm::bind(&globals, &qh)?;
+    let xdg_shell = XdgShell::bind(&globals, &qh)?;
 
     let surface = compositor.create_surface(&qh);
     let layer = layer_shell.create_layer_surface(&qh, surface, Layer::Top, Some("lnome-dock"), None);
@@ -157,6 +169,9 @@ fn main() -> anyhow::Result<()> {
         layer,
         pool,
         pointer: None,
+        wl_seat: None,
+        xdg_shell,
+        menu: None,
         qh: qh.clone(),
         handle,
         configured: false,
@@ -198,7 +213,7 @@ impl Shell {
     }
 
     fn schedule_hide(&mut self) {
-        if !self.autohide {
+        if !self.autohide || self.menu.is_some() {
             return;
         }
         if let Some(token) = self.hide_timer.take() {
@@ -213,6 +228,72 @@ impl Shell {
             })
             .ok();
         self.hide_timer = token;
+    }
+
+    /// Opens the right-click menu for dock item `index` next to it, grabbing the pointer so a
+    /// click anywhere else closes it.
+    fn open_menu(&mut self, index: usize, serial: u32) {
+        self.menu = None;
+        let entries = self.dock.menu_entries(index);
+        if entries.is_empty() {
+            return;
+        }
+        let (Some(seat), Ok(positioner)) = (self.wl_seat.clone(), XdgPositioner::new(&self.xdg_shell)) else {
+            return;
+        };
+        let (rows, w, h) = menu::layout(entries, self.scale);
+        let cell = self.dock.cell_rect(self.height, index);
+        positioner.set_size(w as i32, h as i32);
+        positioner.set_anchor_rect(
+            cell.left() as i32,
+            cell.top() as i32,
+            cell.width().max(1.) as i32,
+            cell.height().max(1.) as i32,
+        );
+        positioner.set_anchor(xdg_positioner::Anchor::Right);
+        positioner.set_gravity(xdg_positioner::Gravity::Right);
+        positioner.set_offset(8, 0);
+        positioner.set_constraint_adjustment(
+            xdg_positioner::ConstraintAdjustment::SlideY | xdg_positioner::ConstraintAdjustment::FlipX,
+        );
+        let surface = self.compositor.create_surface(&self.qh);
+        let Ok(popup) = Popup::from_surface(None, &positioner, &self.qh, surface, &self.xdg_shell) else {
+            warn!("could not create the menu popup");
+            return;
+        };
+        self.layer.get_popup(popup.xdg_popup());
+        popup.xdg_popup().grab(&seat, serial);
+        popup.wl_surface().commit();
+        self.menu = Some(Menu::new(popup, rows, w, h));
+    }
+
+    fn close_menu(&mut self) {
+        if self.menu.take().is_some() && self.pointer_pos.is_none() {
+            self.schedule_hide();
+        }
+    }
+
+    fn draw_menu(&mut self) {
+        let scale = self.scale;
+        let Some(menu) = &self.menu else { return };
+        if !menu.configured {
+            return;
+        }
+        let Some(pm) = menu.draw(scale) else { return };
+        let (pw, ph) = (pm.width(), pm.height());
+        let Ok((buffer, canvas)) =
+            self.pool.create_buffer(pw as i32, ph as i32, pw as i32 * 4, wl_shm::Format::Argb8888)
+        else {
+            return;
+        };
+        for (dst, src) in canvas.chunks_exact_mut(4).zip(pm.data().chunks_exact(4)) {
+            dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
+        }
+        let surface = menu.popup.wl_surface();
+        surface.set_buffer_scale(scale as i32);
+        surface.damage_buffer(0, 0, pw as i32, ph as i32);
+        let _ = buffer.attach_to(surface);
+        surface.commit();
     }
 
     fn redraw_if_visible(&mut self) {
@@ -347,6 +428,7 @@ impl SeatHandler for Shell {
     fn new_seat(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_seat::WlSeat) {}
 
     fn new_capability(&mut self, _: &Connection, qh: &QueueHandle<Self>, seat: wl_seat::WlSeat, cap: Capability) {
+        self.wl_seat.get_or_insert_with(|| seat.clone());
         if cap == Capability::Pointer && self.pointer.is_none() {
             let surface = self.compositor.create_surface(qh);
             match self.seat.get_pointer_with_theme(qh, &seat, self.shm.wl_shm(), surface, ThemeSpec::default()) {
@@ -370,6 +452,37 @@ impl SeatHandler for Shell {
 impl PointerHandler for Shell {
     fn pointer_frame(&mut self, conn: &Connection, _: &QueueHandle<Self>, _: &wl_pointer::WlPointer, events: &[PointerEvent]) {
         for ev in events {
+            if let Some(menu) = &mut self.menu {
+                if &ev.surface == menu.popup.wl_surface() {
+                    let (x, y) = ev.position;
+                    match ev.kind {
+                        PointerEventKind::Enter { .. } | PointerEventKind::Motion { .. } => {
+                            if let Some(p) = &self.pointer {
+                                let _ = p.set_cursor(conn, CursorIcon::Default);
+                            }
+                            let hover = menu.hit(x, y);
+                            if hover != menu.hover {
+                                menu.hover = hover;
+                                self.draw_menu();
+                            }
+                        }
+                        PointerEventKind::Leave { .. } => {
+                            menu.hover = None;
+                            self.draw_menu();
+                        }
+                        PointerEventKind::Release { button: BTN_LEFT | BTN_RIGHT, .. } => {
+                            if let Some(action) = menu.hit(x, y).and_then(|row| menu.action(row)) {
+                                self.close_menu();
+                                self.dock.perform(action);
+                                self.input_is_panel = None;
+                                self.redraw_if_visible();
+                            }
+                        }
+                        _ => {}
+                    }
+                    continue;
+                }
+            }
             if &ev.surface != self.layer.wl_surface() {
                 continue;
             }
@@ -398,21 +511,40 @@ impl PointerHandler for Shell {
                         self.redraw_if_visible();
                     }
                 }
-                PointerEventKind::Press { button, .. } => {
+                PointerEventKind::Press { button, serial, .. } => {
                     let Some(i) = self.dock.hit(self.height, x, y) else { continue };
                     match button {
                         BTN_LEFT => self.dock.activate(i),
                         BTN_MIDDLE => self.dock.launch(i),
-                        BTN_RIGHT => {
-                            self.dock.toggle_pin(i);
-                            self.input_is_panel = None;
-                            self.redraw_if_visible();
-                        }
+                        BTN_RIGHT => self.open_menu(i, serial),
                         _ => {}
                     }
                 }
                 _ => {}
             }
+        }
+    }
+}
+
+// lnome-shell has no toplevel windows; sctk's xdg-shell plumbing still wants the handler.
+impl WindowHandler for Shell {
+    fn request_close(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Window) {}
+    fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &Window, _: WindowConfigure, _: u32) {}
+}
+
+impl PopupHandler for Shell {
+    fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, popup: &Popup, _: PopupConfigure) {
+        if let Some(menu) = &mut self.menu {
+            if menu.popup.wl_surface() == popup.wl_surface() {
+                menu.configured = true;
+                self.draw_menu();
+            }
+        }
+    }
+
+    fn done(&mut self, _: &Connection, _: &QueueHandle<Self>, popup: &Popup) {
+        if self.menu.as_ref().is_some_and(|m| m.popup.wl_surface() == popup.wl_surface()) {
+            self.close_menu();
         }
     }
 }
@@ -446,3 +578,5 @@ delegate_seat!(Shell);
 delegate_pointer!(Shell);
 delegate_layer!(Shell);
 delegate_registry!(Shell);
+delegate_xdg_shell!(Shell);
+delegate_xdg_popup!(Shell);

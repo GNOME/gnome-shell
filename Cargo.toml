@@ -161,10 +161,19 @@ lto = "thin"
 # knuffel with chomsky generates a metric ton of debuginfo.
 debug = false
 
+# lnome: dev builds are also what gets installed for now (one build tree: the 70 GB root
+# partition has no room for a second, release one). Optimized enough to run as the real
+# session; lnome's own crates stay quick to rebuild and debuggable.
+[profile.dev]
+opt-level = 1
+
 # lnome: no debug info for dependencies in dev builds. Full debug info for ~400 crates made
 # target/ grow past 9 GB and filled the disk; lnome's own crates keep full debug info.
+# Dependencies (smithay, the renderer, tiny-skia, …) are optimized: unoptimized they made
+# the nested compositor and the dock feel slow.
 [profile.dev.package."*"]
 debug = false
+opt-level = 2
 
 # lnome: same reason as the release setting below; this crate alone was ~900 MB of debug info.
 [profile.dev.package.niri-config]
