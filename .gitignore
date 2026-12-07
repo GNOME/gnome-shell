@@ -2,7 +2,8 @@
 *.patch
 *.sw?
 .vscode
-.idea/workspace.xml
+.idea
 settings.local.json
 /target
+/result
 /buildDir
