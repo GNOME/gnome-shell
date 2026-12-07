@@ -245,6 +245,14 @@ impl DisplayConfig {
             // 0 means "verify", so don't actually apply here
             return Ok(());
         }
+        // lnome: method 2 is "persistent" (Settings → Displays → Keep Changes). Save it in
+        // mutter's format; lnome-shell re-applies it at login and on hotplug (lnome-shell
+        // src/monitors.rs).
+        if method == 2 {
+            if let Err(err) = save_lnome_monitors_xml(&current_conf, &new_conf) {
+                warn!("error saving ~/.config/lnome/monitors.xml: {err:?}");
+            }
+        }
         if let Err(err) = self.to_niri.send(new_conf) {
             warn!("error sending message to niri: {err:?}");
             return Err(fdo::Error::Failed("internal error".to_owned()));
@@ -337,6 +345,123 @@ fn format_diagonal(diagonal_inches: f64) -> String {
     }
 }
 
+// lnome: persistence for Settings → Displays, in mutter's monitors.xml format, so the same file
+// shape works for GNOME's own ~/.config/monitors.xml. Only the fields lnome-shell reads are
+// written (monitors are matched by product + serial).
+fn xml_escape(s: &str) -> String {
+    s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
+/// Sorted "product|serial" of every monitor in one `<configuration>` block.
+fn configuration_key(conf: &str) -> Vec<String> {
+    let inner = |s: &str, tag: &str| -> String {
+        let (open, close) = (format!("<{tag}>"), format!("</{tag}>"));
+        s.find(&open)
+            .and_then(|a| {
+                let rest = &s[a + open.len()..];
+                rest.find(&close).map(|b| rest[..b].trim().to_owned())
+            })
+            .unwrap_or_default()
+    };
+    let mut key: Vec<String> = conf
+        .split("<monitorspec>")
+        .skip(1)
+        .map(|spec| format!("{}|{}", inner(spec, "product"), inner(spec, "serial")))
+        .collect();
+    key.sort();
+    key
+}
+
+fn save_lnome_monitors_xml(
+    current: &IpcOutputMap,
+    new_conf: &HashMap<String, Option<niri_config::Output>>,
+) -> anyhow::Result<()> {
+    use std::fmt::Write as _;
+
+    let mut conf = String::from("  <configuration>\n");
+    let mut enabled: Vec<_> = new_conf.values().flatten().collect();
+    enabled.sort_by_key(|o| o.position.map(|p| (p.x, p.y)));
+    for o in enabled {
+        let Some(out) = current.values().find(|c| c.name == o.name) else {
+            continue;
+        };
+        let pos = o.position.unwrap_or(niri_config::Position { x: 0, y: 0 });
+        let scale = o.scale.map_or(1., |s| s.0);
+        let _ = writeln!(conf, "    <logicalmonitor>");
+        let _ = writeln!(conf, "      <x>{}</x>\n      <y>{}</y>\n      <scale>{scale}</scale>", pos.x, pos.y);
+        let (rotation, flipped) = match o.transform {
+            niri_ipc::Transform::Normal => ("normal", false),
+            niri_ipc::Transform::_90 => ("left", false),
+            niri_ipc::Transform::_180 => ("upside_down", false),
+            niri_ipc::Transform::_270 => ("right", false),
+            niri_ipc::Transform::Flipped => ("normal", true),
+            niri_ipc::Transform::Flipped90 => ("left", true),
+            niri_ipc::Transform::Flipped180 => ("upside_down", true),
+            niri_ipc::Transform::Flipped270 => ("right", true),
+        };
+        if rotation != "normal" || flipped {
+            let _ = writeln!(
+                conf,
+                "      <transform>\n        <rotation>{rotation}</rotation>\n        <flipped>{}</flipped>\n      </transform>",
+                if flipped { "yes" } else { "no" }
+            );
+        }
+        let _ = writeln!(conf, "      <monitor>\n        <monitorspec>");
+        let _ = writeln!(conf, "          <connector>{}</connector>", xml_escape(&out.name));
+        let _ = writeln!(conf, "          <vendor>{}</vendor>", xml_escape(&out.make));
+        let _ = writeln!(conf, "          <product>{}</product>", xml_escape(&out.model));
+        let serial = out.serial.as_deref().unwrap_or("0x00000000");
+        let _ = writeln!(conf, "          <serial>{}</serial>", xml_escape(serial));
+        let _ = writeln!(conf, "        </monitorspec>");
+        if let Some(mode) = &o.mode {
+            let current_rate = out
+                .current_mode
+                .and_then(|i| out.modes.get(i))
+                .map(|m| m.refresh_rate as f64 / 1000.);
+            if let Some(rate) = mode.mode.refresh.or(current_rate) {
+                let _ = writeln!(
+                    conf,
+                    "        <mode>\n          <width>{}</width>\n          <height>{}</height>\n          <rate>{rate:.3}</rate>\n        </mode>",
+                    mode.mode.width, mode.mode.height
+                );
+            }
+        }
+        let _ = writeln!(conf, "      </monitor>\n    </logicalmonitor>");
+    }
+    conf.push_str("  </configuration>\n");
+
+    let dir = crate::utils::expand_home(std::path::Path::new("~/.config/lnome"))?
+        .unwrap_or_else(|| std::path::PathBuf::from(".config/lnome"));
+    let dir = std::env::var_os("XDG_CONFIG_HOME")
+        .filter(|v| !v.is_empty())
+        .map(|v| std::path::PathBuf::from(v).join("lnome"))
+        .unwrap_or(dir);
+    std::fs::create_dir_all(&dir)?;
+    let path = dir.join("monitors.xml");
+
+    // Keep saved configurations for other sets of monitors.
+    let key = configuration_key(&conf);
+    let old = std::fs::read_to_string(&path).unwrap_or_default();
+    let mut out = String::from("<monitors version=\"2\">\n");
+    out.push_str(&conf);
+    for block in old.split("<configuration>").skip(1) {
+        let Some(end) = block.find("</configuration>") else {
+            continue;
+        };
+        let block = &block[..end];
+        if configuration_key(block) != key {
+            let _ = write!(out, "  <configuration>{block}</configuration>\n");
+        }
+    }
+    out.push_str("</monitors>\n");
+
+    let tmp = path.with_extension("xml.tmp");
+    std::fs::write(&tmp, out)?;
+    std::fs::rename(&tmp, &path)?;
+    info!("saved the monitor layout to {path:?}");
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use insta::assert_snapshot;
@@ -350,5 +475,15 @@ mod tests {
         assert_snapshot!(format_diagonal(15.6), @"15.6″");
         assert_snapshot!(format_diagonal(23.2), @"23″");
         assert_snapshot!(format_diagonal(24.8), @"25″");
+    }
+
+    #[test]
+    fn lnome_configuration_key_ignores_order_and_connector() {
+        let a = "<monitorspec><connector>HDMI-1</connector><product>LF24T35</product><serial>H4</serial></monitorspec>\
+                 <monitorspec><connector>eDP-1</connector><product>0x0838</product><serial>0x0</serial></monitorspec>";
+        let b = "<monitorspec><connector>eDP-1</connector><product>0x0838</product><serial>0x0</serial></monitorspec>\
+                 <monitorspec><connector>HDMI-A-1</connector><product>LF24T35</product><serial>H4</serial></monitorspec>";
+        assert_eq!(super::configuration_key(a), super::configuration_key(b));
+        assert_eq!(super::configuration_key(a).len(), 2);
     }
 }

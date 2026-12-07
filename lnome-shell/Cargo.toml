@@ -17,4 +17,4 @@ tracing-subscriber.workspace = true
 # Software rendering only: no GPU context, no GTK. Fonts are loaded lazily (see icons.rs).
 resvg = { version = "0.45", default-features = false, features = ["text", "system-fonts", "memmap-fonts"] }
 tiny-skia = { version = "0.11.4", default-features = false, features = ["std", "simd", "png-format"] }
-smithay-client-toolkit = { version = "0.19.2", default-features = false, features = ["calloop"] }
+smithay-client-toolkit = { version = "0.19.2", default-features = false, features = ["calloop", "xkbcommon"] }

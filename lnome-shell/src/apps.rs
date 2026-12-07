@@ -8,7 +8,6 @@ use std::path::{Path, PathBuf};
 pub struct AppEntry {
     /// Desktop file ID, without `.desktop` (e.g. `org.gnome.Nautilus`).
     pub id: String,
-    #[allow(dead_code)] // for tooltips
     pub name: String,
     pub icon: Option<String>,
     pub exec: Option<String>,
@@ -57,6 +56,11 @@ impl AppDb {
             by_id,
             app_id_cache: HashMap::new(),
         }
+    }
+
+    /// Entries shown in app menus that have something to run.
+    pub fn launchable(&self) -> impl Iterator<Item = &AppEntry> {
+        self.entries.iter().filter(|e| !e.no_display && e.exec.is_some() && !e.name.is_empty())
     }
 
     pub fn get(&self, id: &str) -> Option<&AppEntry> {

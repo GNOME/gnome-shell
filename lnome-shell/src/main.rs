@@ -4,11 +4,13 @@
 //! rendering, no GTK), talks to the compositor over niri's IPC, and a crash here never takes
 //! the compositor down.
 
+mod appgrid;
 mod apps;
 mod dock;
 mod icons;
 mod ipc;
 mod menu;
+mod monitors;
 mod sources;
 mod status;
 mod text;
@@ -19,15 +21,17 @@ use smithay_client_toolkit::compositor::{CompositorHandler, CompositorState, Reg
 use smithay_client_toolkit::output::{OutputHandler, OutputState};
 use smithay_client_toolkit::reexports::calloop::channel::{self, Channel};
 use smithay_client_toolkit::reexports::calloop::timer::{TimeoutAction, Timer};
-use smithay_client_toolkit::reexports::calloop::{EventLoop, LoopHandle, RegistrationToken};
+use smithay_client_toolkit::reexports::calloop::generic::Generic;
+use smithay_client_toolkit::reexports::calloop::{EventLoop, Interest, LoopHandle, Mode, PostAction, RegistrationToken};
 use smithay_client_toolkit::reexports::calloop_wayland_source::WaylandSource;
 use smithay_client_toolkit::reexports::client::globals::registry_queue_init;
-use smithay_client_toolkit::reexports::client::protocol::{wl_output, wl_pointer, wl_seat, wl_shm, wl_surface};
+use smithay_client_toolkit::reexports::client::protocol::{wl_keyboard, wl_output, wl_pointer, wl_seat, wl_shm, wl_surface};
 use smithay_client_toolkit::reexports::client::{Connection, QueueHandle};
 use smithay_client_toolkit::registry::{ProvidesRegistryState, RegistryState};
 use smithay_client_toolkit::seat::pointer::{
     CursorIcon, PointerData, PointerEvent, PointerEventKind, PointerHandler, ThemeSpec, ThemedPointer,
 };
+use smithay_client_toolkit::seat::keyboard::{KeyEvent, KeyboardHandler, Keysym, Modifiers};
 use smithay_client_toolkit::seat::{Capability, SeatHandler, SeatState};
 use smithay_client_toolkit::shell::wlr_layer::{
     Anchor, KeyboardInteractivity, Layer, LayerShell, LayerShellHandler, LayerSurface, LayerSurfaceConfigure,
@@ -41,12 +45,14 @@ use smithay_client_toolkit::shm::slot::SlotPool;
 use smithay_client_toolkit::shm::{Shm, ShmHandler};
 use smithay_client_toolkit::{
     delegate_compositor, delegate_layer, delegate_output, delegate_pointer, delegate_registry, delegate_seat,
-    delegate_shm, delegate_xdg_popup, delegate_xdg_shell, registry_handlers,
+    delegate_keyboard, delegate_shm, delegate_xdg_popup, delegate_xdg_shell, registry_handlers,
 };
 use tiny_skia::Pixmap;
 use tracing::{debug, info, warn};
 
+use crate::appgrid::{AppGrid, Outcome};
 use crate::dock::Dock;
+use crate::icons::IconCache;
 use crate::menu::Menu;
 use crate::status::Status;
 
@@ -74,6 +80,15 @@ struct Shell {
     xdg_shell: XdgShell,
     /// The open right-click menu, if any.
     menu: Option<Menu>,
+
+    layer_shell: LayerShell,
+    /// Pending "apply the saved monitor layout" (debounced output hotplug).
+    monitor_timer: Option<RegistrationToken>,
+    keyboard: Option<wl_keyboard::WlKeyboard>,
+    /// The app grid while it is open.
+    app_grid: Option<AppGrid>,
+    /// Icons for the app grid, kept between openings so reopening is instant.
+    grid_icons: Option<IconCache>,
 
     // Top status widgets.
     status: Status,
@@ -117,6 +132,17 @@ fn main() -> anyhow::Result<()> {
 
     // Dev helper: `lnome-shell --icon NAME [SIZE]` resolves and renders one icon to /tmp-ish path.
     let args: Vec<String> = std::env::args().collect();
+    // `--monitor-plan`: print what the saved monitor layout would change, without applying it.
+    if args.get(1).map(String::as_str) == Some("--monitor-plan") {
+        monitors::apply_saved_layout(true);
+        return Ok(());
+    }
+    // Client mode: ask the running shell to open/close the app grid (Super+D).
+    if args.get(1).map(String::as_str) == Some("--toggle-apps") {
+        let mut sock = std::os::unix::net::UnixStream::connect(control_socket_path())?;
+        std::io::Write::write_all(&mut sock, b"toggle-apps\n")?;
+        return Ok(());
+    }
     if args.get(1).map(String::as_str) == Some("--icon") {
         let name = args.get(2).map(String::as_str).unwrap_or("application-x-executable");
         let size = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(48);
@@ -196,6 +222,11 @@ fn main() -> anyhow::Result<()> {
         wl_seat: None,
         xdg_shell,
         menu: None,
+        layer_shell,
+        monitor_timer: None,
+        keyboard: None,
+        app_grid: None,
+        grid_icons: None,
         status: Status::new(),
         status_layer,
         status_width: 0,
@@ -255,13 +286,119 @@ fn main() -> anyhow::Result<()> {
         })
         .map_err(|e| anyhow::anyhow!("{e}"))?;
 
+    // Control socket for `lnome-shell --toggle-apps`.
+    let path = control_socket_path();
+    let _ = std::fs::remove_file(&path);
+    let listener = std::os::unix::net::UnixListener::bind(&path)?;
+    listener.set_nonblocking(true)?;
+    shell
+        .handle
+        .insert_source(
+            Generic::new(listener, Interest::READ, Mode::Level),
+            |_, listener, shell: &mut Shell| {
+                while let Ok((stream, _)) = listener.accept() {
+                    let mut line = String::new();
+                    let _ = stream.set_nonblocking(false);
+                    let _ = stream.set_read_timeout(Some(Duration::from_millis(200)));
+                    let _ = std::io::BufRead::read_line(&mut std::io::BufReader::new(stream), &mut line);
+                    match line.trim() {
+                        "toggle-apps" => shell.toggle_app_grid(),
+                        other => warn!("unknown control command {other:?}"),
+                    }
+                }
+                Ok(PostAction::Continue)
+            },
+        )
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+
     info!("lnome-shell running");
     loop {
         event_loop.dispatch(None, &mut shell)?;
     }
 }
 
+/// `$XDG_RUNTIME_DIR/lnome-shell-<wayland display>.sock`
+fn control_socket_path() -> std::path::PathBuf {
+    let dir = std::env::var_os("XDG_RUNTIME_DIR").unwrap_or_else(|| "/tmp".into());
+    let display = std::env::var("WAYLAND_DISPLAY").unwrap_or_else(|_| "wayland-0".into());
+    std::path::Path::new(&dir).join(format!("lnome-shell-{display}.sock"))
+}
+
 impl Shell {
+    fn schedule_monitor_layout(&mut self) {
+        if std::env::var_os("LNOME_MONITOR_LAYOUT").is_some_and(|v| v == "0") {
+            return;
+        }
+        if let Some(t) = self.monitor_timer.take() {
+            self.handle.remove(t);
+        }
+        self.monitor_timer = self
+            .handle
+            .insert_source(Timer::from_duration(Duration::from_secs(1)), |_, _, shell: &mut Shell| {
+                shell.monitor_timer = None;
+                monitors::apply_saved_layout(false);
+                TimeoutAction::Drop
+            })
+            .ok();
+    }
+
+    fn toggle_app_grid(&mut self) {
+        if self.app_grid.take().is_some() {
+            return; // dropping it destroys the surface
+        }
+        self.menu = None;
+        let layer = self.layer_shell.create_layer_surface(
+            &self.qh,
+            self.compositor.create_surface(&self.qh),
+            Layer::Overlay,
+            Some("lnome-apps"),
+            None,
+        );
+        layer.set_anchor(Anchor::TOP | Anchor::BOTTOM | Anchor::LEFT | Anchor::RIGHT);
+        layer.set_size(0, 0);
+        layer.set_exclusive_zone(-1); // cover the whole screen, including the status strip
+        layer.set_keyboard_interactivity(KeyboardInteractivity::Exclusive);
+        layer.commit();
+        self.app_grid = Some(AppGrid::new(layer, self.dock.launchable_apps()));
+    }
+
+    fn draw_app_grid(&mut self) {
+        let scale = self.scale;
+        let icons = self.grid_icons.get_or_insert_with(IconCache::new);
+        let Some(grid) = &mut self.app_grid else { return };
+        if !grid.configured || grid.width == 0 {
+            return;
+        }
+        let Some(pm) = grid.draw(scale, icons) else { return };
+        let (pw, ph) = (pm.width(), pm.height());
+        let Ok((buffer, canvas)) =
+            self.pool.create_buffer(pw as i32, ph as i32, pw as i32 * 4, wl_shm::Format::Argb8888)
+        else {
+            return;
+        };
+        for (dst, src) in canvas.chunks_exact_mut(4).zip(pm.data().chunks_exact(4)) {
+            dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
+        }
+        let surface = grid.layer.wl_surface();
+        surface.set_buffer_scale(scale as i32);
+        surface.damage_buffer(0, 0, pw as i32, ph as i32);
+        let _ = buffer.attach_to(surface);
+        grid.layer.commit();
+    }
+
+    fn grid_outcome(&mut self, outcome: Outcome) {
+        match outcome {
+            Outcome::Nothing => {}
+            Outcome::Redraw => self.draw_app_grid(),
+            Outcome::Close => self.app_grid = None,
+            Outcome::Launch(command) => {
+                self.app_grid = None;
+                info!("launching: {command}");
+                ipc::action(niri_ipc::Action::SpawnSh { command });
+            }
+        }
+    }
+
     fn set_wanted(&mut self, show: bool) {
         if let Some(token) = self.hide_timer.take() {
             self.handle.remove(token);
@@ -494,12 +631,24 @@ impl CompositorHandler for Shell {
 }
 
 impl LayerShellHandler for Shell {
-    fn closed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &LayerSurface) {
+    fn closed(&mut self, _: &Connection, _: &QueueHandle<Self>, layer: &LayerSurface) {
+        if self.app_grid.as_ref().is_some_and(|g| g.layer.wl_surface() == layer.wl_surface()) {
+            self.app_grid = None;
+            return;
+        }
         info!("layer surface closed by the compositor");
         std::process::exit(0);
     }
 
     fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, layer: &LayerSurface, cfg: LayerSurfaceConfigure, _: u32) {
+        if let Some(grid) = &mut self.app_grid {
+            if grid.layer.wl_surface() == layer.wl_surface() {
+                (grid.width, grid.height) = cfg.new_size;
+                grid.configured = true;
+                self.draw_app_grid();
+                return;
+            }
+        }
         if layer.wl_surface() == self.status_layer.wl_surface() {
             self.status_width = cfg.new_size.0;
             self.status_configured = true;
@@ -528,6 +677,12 @@ impl SeatHandler for Shell {
 
     fn new_capability(&mut self, _: &Connection, qh: &QueueHandle<Self>, seat: wl_seat::WlSeat, cap: Capability) {
         self.wl_seat.get_or_insert_with(|| seat.clone());
+        if cap == Capability::Keyboard && self.keyboard.is_none() {
+            match self.seat.get_keyboard(qh, &seat, None) {
+                Ok(k) => self.keyboard = Some(k),
+                Err(err) => warn!("no keyboard: {err}"),
+            }
+        }
         if cap == Capability::Pointer && self.pointer.is_none() {
             let surface = self.compositor.create_surface(qh);
             match self.seat.get_pointer_with_theme(qh, &seat, self.shm.wl_shm(), surface, ThemeSpec::default()) {
@@ -538,6 +693,11 @@ impl SeatHandler for Shell {
     }
 
     fn remove_capability(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_seat::WlSeat, cap: Capability) {
+        if cap == Capability::Keyboard {
+            if let Some(k) = self.keyboard.take() {
+                k.release();
+            }
+        }
         if cap == Capability::Pointer {
             if let Some(p) = self.pointer.take() {
                 p.pointer().release();
@@ -548,9 +708,74 @@ impl SeatHandler for Shell {
     fn remove_seat(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_seat::WlSeat) {}
 }
 
+impl KeyboardHandler for Shell {
+    fn enter(
+        &mut self,
+        _: &Connection,
+        _: &QueueHandle<Self>,
+        _: &wl_keyboard::WlKeyboard,
+        _: &wl_surface::WlSurface,
+        _: u32,
+        _: &[u32],
+        _: &[Keysym],
+    ) {
+    }
+
+    fn leave(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, surface: &wl_surface::WlSurface, _: u32) {
+        // Focus moved elsewhere (e.g. another window was activated): close the grid.
+        if self.app_grid.as_ref().is_some_and(|g| g.layer.wl_surface() == surface) {
+            self.app_grid = None;
+        }
+    }
+
+    fn press_key(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, _: u32, event: KeyEvent) {
+        let Some(grid) = &mut self.app_grid else { return };
+        let outcome = grid.key(event.keysym, event.utf8.as_deref());
+        self.grid_outcome(outcome);
+    }
+
+    fn release_key(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, _: u32, _: KeyEvent) {}
+
+    fn update_modifiers(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, _: u32, _: Modifiers, _: u32) {}
+}
+
 impl PointerHandler for Shell {
     fn pointer_frame(&mut self, conn: &Connection, _: &QueueHandle<Self>, _: &wl_pointer::WlPointer, events: &[PointerEvent]) {
         for ev in events {
+            if let Some(grid) = &mut self.app_grid {
+                if &ev.surface == grid.layer.wl_surface() {
+                    let (x, y) = ev.position;
+                    let outcome = match ev.kind {
+                        PointerEventKind::Enter { .. } | PointerEventKind::Motion { .. } => {
+                            if let Some(p) = &self.pointer {
+                                let _ = p.set_cursor(conn, CursorIcon::Default);
+                            }
+                            let hover = grid.hit(x, y);
+                            if std::mem::replace(&mut grid.hover, hover) != hover {
+                                Outcome::Redraw
+                            } else {
+                                Outcome::Nothing
+                            }
+                        }
+                        PointerEventKind::Press { button: BTN_LEFT, .. } => match grid.hit(x, y) {
+                            Some(i) => grid.launch(i),
+                            None => Outcome::Close,
+                        },
+                        PointerEventKind::Axis { vertical, .. }
+                            if vertical.discrete != 0 || vertical.absolute.abs() > 0.5 =>
+                        {
+                            if grid.scroll_rows(vertical.discrete > 0 || vertical.absolute > 0.) {
+                                Outcome::Redraw
+                            } else {
+                                Outcome::Nothing
+                            }
+                        }
+                        _ => Outcome::Nothing,
+                    };
+                    self.grid_outcome(outcome);
+                    continue;
+                }
+            }
             if let Some(menu) = &mut self.menu {
                 if &ev.surface == menu.popup.wl_surface() {
                     let (x, y) = ev.position;
@@ -645,6 +870,7 @@ impl PointerHandler for Shell {
                 PointerEventKind::Press { button, serial, .. } => {
                     let Some(i) = self.dock.hit(self.height, x, y) else { continue };
                     match button {
+                        BTN_LEFT if self.dock.is_apps_button(i) => self.toggle_app_grid(),
                         BTN_LEFT => self.dock.activate(i),
                         BTN_MIDDLE => self.dock.launch(i),
                         BTN_RIGHT => self.open_menu(i, serial),
@@ -684,9 +910,15 @@ impl OutputHandler for Shell {
     fn output_state(&mut self) -> &mut OutputState {
         &mut self.outputs
     }
-    fn new_output(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {}
+    // Startup and hotplug both come through here: wait for the burst of events to settle, then
+    // apply the layout saved for this set of monitors.
+    fn new_output(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {
+        self.schedule_monitor_layout();
+    }
     fn update_output(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {}
-    fn output_destroyed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {}
+    fn output_destroyed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: wl_output::WlOutput) {
+        self.schedule_monitor_layout();
+    }
 }
 
 impl ShmHandler for Shell {
@@ -707,6 +939,7 @@ delegate_output!(Shell);
 delegate_shm!(Shell);
 delegate_seat!(Shell);
 delegate_pointer!(Shell);
+delegate_keyboard!(Shell);
 delegate_layer!(Shell);
 delegate_registry!(Shell);
 delegate_xdg_shell!(Shell);

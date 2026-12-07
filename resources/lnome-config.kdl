@@ -412,9 +412,9 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: FHI" { spawn "FHI"; }
     Ctrl+Alt+T hotkey-overlay-title=null { spawn "FHI"; }
     Mod+E hotkey-overlay-title="Open Files: FHI" { spawn "FHI"; }
-    // lnome: no launcher or screen locker yet (the app grid and lock screen are
-    // still to be written), so Mod+D opens the Overview for now.
-    Mod+D hotkey-overlay-title="Overview (app grid not written yet)" { toggle-overview; }
+    // lnome: the app grid (lnome-shell). Like GNOME's Super+A; the Overview stays on Mod+O.
+    Mod+D hotkey-overlay-title="Show Apps" { spawn "lnome-shell" "--toggle-apps"; }
+    Mod+A hotkey-overlay-title=null { spawn "lnome-shell" "--toggle-apps"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.

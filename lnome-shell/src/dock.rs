@@ -153,7 +153,8 @@ impl Dock {
     }
 
     pub fn layout(&self, surface_h: u32) -> Layout {
-        let n = self.items.len().max(1) as f32;
+        // +1: the "Show Apps" button below the apps.
+        let n = (self.items.len() + 1) as f32;
         let avail = surface_h as f32 - 2. * EDGE_GAP as f32 - 2. * PANEL_PAD as f32;
         let cell = (avail / n).min(MAX_CELL as f32).max(16.);
         let panel_h = cell * n + 2. * PANEL_PAD as f32;
@@ -173,7 +174,8 @@ impl Dock {
             return None;
         }
         let i = ((y - l.first_cell_y as f64) / l.cell as f64).floor();
-        (i >= 0. && (i as usize) < self.items.len()).then_some(i as usize)
+        // `items.len()` is the "Show Apps" button (see `is_apps_button`).
+        (i >= 0. && (i as usize) <= self.items.len()).then_some(i as usize)
     }
 
     /// Left click: launch the app, focus it, or cycle through its windows.
@@ -347,6 +349,41 @@ impl Dock {
                 }
             }
         }
+
+        // "Show Apps": a 3×3 grid of dots, like GNOME's.
+        let i = self.items.len();
+        let y = l.first_cell_y + i as f32 * l.cell;
+        let cell = Rect::from_xywh(l.panel.left() + PANEL_PAD as f32, y, l.cell, l.cell).unwrap();
+        if hover == Some(i) {
+            let bg = rounded_rect(inset(cell, 2.), cell.width() * 0.22);
+            pm.fill_path(&bg, &paint(Color::from_rgba8(255, 255, 255, 56)), FillRule::Winding, t, None);
+        }
+        let step = l.cell * 0.16;
+        let (cx, cy) = (cell.left() + l.cell / 2., cell.top() + l.cell / 2.);
+        for dx in [-1., 0., 1.] {
+            for dy in [-1., 0., 1.] {
+                if let Some(c) = PathBuilder::from_circle(cx + dx * step, cy + dy * step, l.cell * 0.045) {
+                    pm.fill_path(&c, &paint(Color::from_rgba8(235, 235, 240, 230)), FillRule::Winding, t, None);
+                }
+            }
+        }
+    }
+
+    pub fn is_apps_button(&self, index: usize) -> bool {
+        index == self.items.len()
+    }
+
+    /// Apps for the app grid: everything shown in menus that can be launched.
+    pub fn launchable_apps(&self) -> Vec<crate::appgrid::App> {
+        self.apps
+            .launchable()
+            .map(|e| crate::appgrid::App {
+                id: e.id.clone(),
+                name: e.name.clone(),
+                icon: e.icon.clone(),
+                exec: exec_to_shell(e.exec.as_deref().unwrap_or_default()),
+            })
+            .collect()
     }
 }
 

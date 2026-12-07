@@ -26,6 +26,10 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 
 ### Devices
 - [r] **Displays** — arrangement, primary, resolution, refresh rate, scale (incl. fractional), orientation, mirror/join, VRR, "keep changes?" 15s revert dialog
+  - *Status 2026-12-08:* GNOME Settings → Displays works through niri's `org.gnome.Mutter.DisplayConfig`. "Keep Changes"
+    (method 2) now saves to `~/.config/lnome/monitors.xml` (mutter format); lnome-shell applies that file, then GNOME's
+    own `~/.config/monitors.xml`, at login and on hotplug (matched by model + serial; `--monitor-plan` = dry run,
+    `LNOME_MONITOR_LAYOUT=0` = off). Still missing: mirroring, primary monitor, disabled monitors in saved layouts, night light.
 - [r] **Night Light** — on/off, sunset-sunrise or manual schedule, temperature
 - [x] **Sound** — output/input device, volume, balance, input level meter, alert sound + volume, **per-app volume**, test speakers, over-amplification
 - [x] **Power** — power profile (power-profiles-daemon), dim screen, blank screen delay, auto suspend (AC/battery), power button action, show battery %, (newer GNOME: battery charge limit)
@@ -73,6 +77,10 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
     in `~/.config/lnome/dock-pinned` (imported from GNOME favourites), running dots, click = launch/focus/cycle,
     middle = new instance, right = menu (windows, New Window, Pin/Unpin, Close), `LNOME_DOCK_AUTOHIDE=0` = always shown.
     Still to do: settings for side/size/delays, drag to reorder, tooltips with app names, glass.
+- [r] App grid ("Show Apps")
+  - *Status 2026-12-08:* v1 in `lnome-shell/src/appgrid.rs` — full-screen overlay on Super+D / Super+A and the dock's
+    ⋮⋮⋮ button (`lnome-shell --toggle-apps`), alphabetical grid of all launchable apps, type to search (name, then ID/command),
+    arrows + Enter, scroll, Esc / click outside to close. Still to do: folders (GNOME app-folders), drag to dock, pages, glass.
 - [r] Status area: which stats show (CPU, RAM, GPU, temp, net), refresh rate, position
 - [r] Theme engine: accent, radius, fonts, opacity, glass strength/blur radius/tint, per-surface glass on/off
 - [r] Animations: speed slider, per-animation off
