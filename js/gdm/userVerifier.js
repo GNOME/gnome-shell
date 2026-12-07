@@ -159,10 +159,10 @@ export class ShellUserVerifier extends Signals.EventEmitter {
         this._authServices.forEach(s => s.clear());
         this._redistributeRoles();
 
-        this._clearMessageQueue();
-
         this._cancellable?.cancel();
         this._cancellable = null;
+
+        this._clearMessageQueue();
 
         this._clearUserVerifier();
     }
@@ -496,7 +496,7 @@ export class ShellUserVerifier extends Signals.EventEmitter {
         return new Promise((resolve, reject) => {
             const signalId = this.connect('no-more-messages', () => {
                 this.disconnect(signalId);
-                if (cancellable.is_cancelled())
+                if (cancellable?.is_cancelled())
                     reject(new GLib.Error(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED, 'Operation was cancelled'));
                 else
                     resolve();
