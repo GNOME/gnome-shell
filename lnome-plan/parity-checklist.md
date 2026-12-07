@@ -1,0 +1,184 @@
+# lnome — parity checklist (don't forget anything)
+
+Everything GNOME does for you today, so lnome can decide **keep / replace / drop** for each item
+on purpose instead of by accident. Built from the GNOME Settings 43 panels installed on this machine,
+the gsettings schemas, and what gnome-shell / gnome-settings-daemon do without a settings page.
+
+Legend (as answered by the owner):
+- `[ ]` not decided yet
+- `[x]` keep / want it — use the existing GNOME or freedesktop piece where one works without mutter; where none exists, it's a feature we build
+- `[r]` reimplement in lnome
+- `[r/x]` keep vanilla, **rewrite only if** the performance gain is worth it (or small gains add up and the rewrite is easy), **or** if vanilla is hard to port to the new compositor
+- `[d]` drop on purpose
+
+See section D for the items marked `[x]` that cannot simply be kept once mutter is gone.
+
+---
+
+## A. Settings app — every GNOME Settings panel
+
+### Connectivity
+- [x] **Wi-Fi** — scan/connect, hidden networks, saved networks (forget), hotspot, QR share, per-network details (IP, DNS, MAC randomisation, metered)
+- [x] **Network** — wired, VPN (WireGuard/OpenVPN import), proxy (manual/auto/PAC)
+- [x] **Airplane mode** (rfkill: wifi + bluetooth + WWAN together)
+- [x] **Bluetooth** — on/off, pair, PIN dialog, forget, device battery levels, file send
+- [x] **Mobile broadband / WWAN** — SIM PIN, APN, data toggle (laptops with modems only)
+
+### Devices
+- [r] **Displays** — arrangement, primary, resolution, refresh rate, scale (incl. fractional), orientation, mirror/join, VRR, "keep changes?" 15s revert dialog
+- [r] **Night Light** — on/off, sunset-sunrise or manual schedule, temperature
+- [x] **Sound** — output/input device, volume, balance, input level meter, alert sound + volume, **per-app volume**, test speakers, over-amplification
+- [x] **Power** — power profile (power-profiles-daemon), dim screen, blank screen delay, auto suspend (AC/battery), power button action, show battery %, (newer GNOME: battery charge limit)
+- [r] **Mouse & Touchpad** — speed, acceleration profile, natural scroll, primary button, tap-to-click, two-finger / edge scroll, disable while typing, test area
+- [x] **Keyboard** — input sources (add/remove/order), per-window vs global layout, switch shortcut, compose key, alternate characters key, **all keyboard shortcuts + custom shortcuts**, repeat rate/delay
+- [x] **Printers** — add (CUPS, IPP everywhere), queue, default printer, options
+- [x] **Removable Media** — autorun per media type (photos, music, software…), "never prompt"
+- [x] **Color** — ICC profiles per display/printer, calibration
+- [x] **Wacom / tablets** — area mapping, pen buttons, pressure (skip unless you own one?)
+- [x] **Thunderbolt** — device authorization (boltd)
+
+### Appearance & behaviour
+- [r] **Appearance** — light/dark style, accent colour (newer GNOME), wallpaper (light + dark variants)
+- [r] **Multitasking** — hot corner, active screen edges (tiling), fixed vs dynamic workspaces + count, workspaces on primary only vs all displays, Alt+Tab current workspace only
+- [r] **Notifications** — Do Not Disturb, lock-screen notifications, per-app on/off/banners/lock-screen
+- [ ] **Search** — providers on/off and order, search locations
+- [r/x] **Applications** — per-app permissions (Flatpak: background, notifications, camera, files…), default handlers for links/file types, storage/cache clearing, "autostart" visibility
+- [r/x] **Default Apps** — web, mail, calendar, music, video, photos (**files → FHI**, **terminal → FHI**)
+
+### Privacy & security
+- [r] **Screen lock** — auto lock, lock delay, blank screen delay, show notifications on lock screen
+- [ ] **Location services** — on/off + per-app
+- [r] **Camera / Microphone** — on/off + per-app
+- [d] **File history & trash** — remember recent files + duration, auto-empty trash/temp after N days
+- [d] **Diagnostics** — problem reporting
+- [x] **Firmware / device security** — HSI report (fwupd), Secure Boot status
+- [x] **USB protection** (usbguard-ish, newer GNOME)
+
+### Accounts & sharing
+- [x] **Users** — add/remove, admin toggle, password, avatar, autologin, fingerprint enrol, parental controls
+- [d] **Online Accounts** — Google/Nextcloud/Microsoft (feeds GNOME Calendar/Files) — maybe drop
+- [ ] **Sharing** — device name, file sharing, media sharing, remote desktop (RDP), remote login (SSH)
+
+### System
+- [x] **Region & Language** — UI language, formats (date/number/currency), install languages
+- [x] **Date & Time** — auto time (NTP), auto timezone, timezone picker, 24h/AM-PM, clock shows weekday/seconds/date
+- [x] **Accessibility** — high contrast, large text, cursor size, reduce animations, screen reader (Orca), visual alerts, on-screen keyboard, repeat keys, cursor blink, sticky/slow/bounce keys, mouse keys, locate pointer (Ctrl), click assist, double-click delay, **zoom/magnifier**
+- [x] **About** — device name, hardware (CPU/GPU/RAM/disk), OS version, windowing system, system details copy
+- [x] **Usage** — disk usage / storage
+- [ ] **Software updates** — link to distro updater (GNOME Software is dropped)
+
+### lnome-only extras (the "MORE controls")
+- [r] Dock: side, size, auto-hide delay/reveal distance, pinned apps, show running indicators
+- [r] Status area: which stats show (CPU, RAM, GPU, temp, net), refresh rate, position
+- [r] Theme engine: accent, radius, fonts, opacity, glass strength/blur radius/tint, per-surface glass on/off
+- [r] Animations: speed slider, per-animation off
+- [r] Workspaces: count, wrap-around, switch animation
+- [r] Screen recorder defaults (see section C)
+- [r] Startup apps (GNOME hides this in Tweaks)
+- [ ] Window buttons (min/max/close) layout, title bar double-click action, focus mode (click/hover)
+
+---
+
+## B. Things the shell / daemons do with **no settings page** (the easy ones to forget)
+
+### Session & power
+- [x] Power menu: **shutdown, reboot, logout, lock, suspend** (+ hibernate if available) — logind D-Bus
+- [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
+- [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
+- [r] Idle handling — dim → blank → lock → suspend (idle-inhibit for video players)
+- [r] Lid close action, low battery warning, **critical battery action** (hibernate/shutdown)
+- [r] Login manager — keep GDM or swap for a lighter greeter (greetd)?
+
+### Dialogs the shell owns
+- [r/x] **polkit authentication dialog** (sudo-style GUI prompts — without it many apps silently fail)
+- [r/x]  **Wi-Fi / VPN password prompt** (NetworkManager secret agent)
+- [ ] **gnome-keyring unlock prompt**
+- [r/x] Bluetooth pairing PIN confirm
+- [x] Display "keep these settings?" revert dialog
+- [r/x] Screen-share picker (portal: which window/monitor to share in Discord/browser)
+- [r] App "not responding — force quit / wait" dialog
+- [r/x] Mounting: USB drive / phone plugged in notification, eject
+
+### Everyday plumbing
+- [r] **Notification daemon** (org.freedesktop.Notifications) + history
+- [r] **OSD popups**: volume, brightness, keyboard backlight, mic mute, caps lock
+- [x] Media keys: volume, brightness, play/pause/next (MPRIS), calculator, screenshot
+- [r/x] Media controls widget (MPRIS: now playing)
+- [r/x] Clipboard across Xwayland ↔ Wayland
+- [ ] Input methods (IBus) for CJK etc. + candidate popup
+- [d] Emoji picker (Super+. in GTK apps works on its own)
+- [x] Alt+Tab switcher, Super key behaviour, window snapping/tiling
+- [x] Display hotplug + per-monitor config persistence (monitors.xml equivalent)
+- [x] Night light colour temperature (compositor gamma)
+- [x] Cursor theme + size propagation to Xwayland
+- [ ] XDG autostart (`~/.config/autostart`)
+- [ ] xdg-desktop-portal backend: file chooser, screenshot, screencast, settings (dark mode/accent to apps), inhibit, background apps
+- [ ] `org.freedesktop.FileManager1` ("Show in folder" from browsers/apps) → **FHI must answer this**
+- [ ] `inode/directory` default handler → FHI
+- [ ] Trash (gvfs `trash://`), network shares (smb/sftp via gvfs), thumbnails — decide what FHI covers
+- [x] Housekeeping: low disk space warning, thumbnail cache cleanup
+- [x/r] Automatic timezone (geoclue)
+
+---
+
+## C. Screenshot & screen recording (replaces GNOME tool + OBS for capture)
+
+- [x/r] Screenshot: area / window / full screen, show pointer toggle, copy to clipboard + save, PrtSc shortcuts
+- [x] Recording: area / window / monitor, show pointer, pause/resume, stop from status area
+- [x] Audio: **system audio + mic**, separate tracks option, per-app audio (PipeWire)
+- [x] Webcam overlay (corner, optional)
+- [x] **Replay buffer** ("save last 30s" hotkey) — cheap with hardware encode, big OBS replacement
+- [x] Container: **MKV default** (crash-safe; remux to MP4 on stop optional), MP4, WebM
+- [x] Codec: **default = hardware H.264 (VA-API / NVENC)** → near-zero CPU; fallback x264 `ultrafast`; options HEVC, AV1, VP9, lossless
+- [x] Bitrate / quality (CQP), FPS (30/60/native), resolution scale
+- [x] Zero-copy path: compositor frame (dmabuf) → encoder directly, no CPU readback
+- [x] Portal screencast backend so OBS/Discord/browsers still work
+- [x] Out of scope (keep OBS for these): scenes, live streaming, filters
+
+---
+
+## D. Notes on the answers (2026-12-07)
+
+### `[x]` items that are tied to mutter / gnome-shell (can't keep as-is)
+These are "keep" in spirit, but the GNOME implementation lives inside mutter or gnome-shell, so the
+new compositor must either provide it or speak the D-Bus API the GNOME piece expects.
+
+| Item | Why it breaks without mutter | Plan |
+|---|---|---|
+| Keyboard panel (input sources, shortcuts) | mutter reads `org.gnome.desktop.input-sources` and `wm.keybindings` gsettings | compositor reads the **same gsettings keys** → vanilla panel keeps working |
+| Media keys | gsd-media-keys asks gnome-shell to grab keys (`org.gnome.Shell.GrabAccelerator`) | compositor implements that D-Bus API **or** handles media keys itself (simpler, faster) |
+| Accessibility | zoom, high contrast, sticky/slow/bounce keys, on-screen keyboard, locate pointer are inside shell/mutter; Orca needs AT-SPI | the panel's gsettings keep working; compositor implements zoom + key filters; on-screen keyboard is a separate client |
+| Alt+Tab, Super key, snapping/tiling | these are compositor features | rebuilt in the compositor, GNOME behaviour as the reference |
+| Display hotplug + per-monitor config | compositor feature | niri already has it; we store config in our own file |
+| Night light temperature | mutter does the gamma ramp | compositor colour transform (cheap) |
+| Cursor theme to Xwayland | compositor/Xwayland launcher | niri's Xwayland setup handles it |
+| "Keep these settings?" revert dialog | shell-drawn | small dialog in lnome-settings |
+| Power menu | shell-drawn, logind does the work | our menu → logind D-Bus |
+
+Panels that only talk to system services (Wi-Fi, Network, Bluetooth, Sound, Power, Printers, Users,
+Region, Date & Time, Color, Wacom, Thunderbolt, WWAN, Removable Media, About, Usage) work
+**without mutter**. Stage-1 plan: lnome-settings shows the `[r]` pages itself and opens
+`gnome-control-center <panel>` for the `[x]` ones (run with `XDG_CURRENT_DESKTOP=lnome:GNOME`,
+otherwise it hides panels). The RAM costs nothing until it is opened. Each one can be replaced later.
+
+### Recommendations for the `[ ]` items
+- **Search** → `[d]` for now; the launcher searches apps by name. Search providers can be added later.
+- **Location services** → `[x]` (geoclue, needed for auto timezone and night-light sunset).
+- **Sharing** → `[x]` for device name + SSH toggle; RDP/media sharing `[d]` unless you use them.
+- **Software updates** → `[d]` (show a "run your distro updater" link).
+- **Window buttons / focus mode** → `[r]`, cheap: the compositor draws nothing, GTK reads the `button-layout` gsetting.
+- **Logout inhibitor dialog** → `[r]`, small, and it keeps you from losing unsaved work.
+- **Keyring unlock prompt** → `[x]`: `gcr-prompter` (standalone GTK) works without gnome-shell.
+- **Input methods (IBus)** → `[x]` if you type CJK/emoji input; otherwise `[d]`.
+- **XDG autostart** → `[x]`: systemd's `xdg-autostart-generator` does it for free.
+- **Portal backend** → `[x]`: `xdg-desktop-portal-gnome` + `-gtk`. niri implements mutter's ScreenCast D-Bus API so the GNOME portal works for screen sharing.
+- **FileManager1 / inode/directory / Trash** → FHI, when we get there (owner's decision).
+
+---
+
+## E. Shell widgets (each one toggleable, with its cost shown)
+
+- [r] **Corner widget** — wifi, battery % + time left, audio, keyboard layout (click → layout popup), optional stats
+- [r] **Center widget** — time + day/date
+- [r] **Media widget** (optional) — MPRIS now playing, play/pause/next, album art
+- [r] **Cost view** in settings: per widget CPU time, wakeups/sec, memory; "turning this off saves ~X"
