@@ -65,6 +65,7 @@ export class ShellUserVerifier extends Signals.EventEmitter {
 
         this._beginPromise = null;
         this._redistributingRoles = false;
+        this._verificationComplete = false;
 
         this._messageQueue = [];
         this._messageQueueTimeoutId = 0;
@@ -89,6 +90,7 @@ export class ShellUserVerifier extends Signals.EventEmitter {
     async begin(userName, hold) {
         this._cancellable?.cancel();
         this._cancellable = new Gio.Cancellable();
+        this._verificationComplete = false;
 
         const {promise, resolve} = Promise.withResolvers();
         this._beginPromise = promise;
@@ -162,6 +164,8 @@ export class ShellUserVerifier extends Signals.EventEmitter {
         this._cancellable?.cancel();
         this._cancellable = null;
 
+        this._verificationComplete = false;
+
         this._clearMessageQueue();
 
         this._clearUserVerifier();
@@ -171,8 +175,32 @@ export class ShellUserVerifier extends Signals.EventEmitter {
         this._clearUserVerifier();
         this._userVerifier = userVerifier;
         this._userVerifier.get_connection().connectObject(
-            'closed', () => this._clearUserVerifier(),
+            'closed', (_connection, _remotePeerVanished, error) =>
+                this._onUserVerifierClosed(error).catch(logErrorUnlessCancelled),
             this);
+    }
+
+    async _onUserVerifierClosed(error) {
+        this._clearUserVerifier();
+
+        const cancellable = this._cancellable;
+        if (this._verificationComplete || !cancellable || cancellable.is_cancelled())
+            return;
+
+        if (error)
+            logError(error, 'User verifier connection closed unexpectedly');
+
+        this._queueMessage({
+            message: _('User verifier connection closed unexpectedly'),
+            messageType: MessageType.ERROR,
+        });
+        this._verificationFailed({canRetry: false});
+
+        await this.handlePendingMessages();
+        if (cancellable.is_cancelled())
+            return;
+
+        this.emit('reset', {});
     }
 
     _clearUserVerifier() {
@@ -413,7 +441,10 @@ export class ShellUserVerifier extends Signals.EventEmitter {
                 'wait-pending-messages', (_, args) => this._waitPendingMessages(args),
                 'filter-messages', (_, args) => this._filterServiceMessages(args),
                 'verification-failed', (_, args) => this._verificationFailed(args),
-                'verification-complete', () => this.emit('verification-complete'),
+                'verification-complete', () => {
+                    this._verificationComplete = true;
+                    this.emit('verification-complete');
+                },
                 'reset', (_, args) => this.emit('reset', args),
                 'show-choice-list', (_, args) => this.emit('show-choice-list', args),
                 'show-button', (_, args) => this.emit('show-button', args),
