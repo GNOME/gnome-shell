@@ -297,6 +297,9 @@ environment {
 spawn-at-startup "lnome-wallpaper"          // GNOME's wallpaper, via swaybg
 spawn-at-startup "mako"                     // notifications
 spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1" // password prompts
+// lnome: SSH agent (git push etc.; SSH_AUTH_SOCK already points here). gnome-session starts it in
+// GNOME; systemd's autostart skips that entry. Debian 12 workaround #9.
+spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=ssh"
 // Lock after 5 min idle, screens off after 10 min, always lock before suspend.
 spawn-sh-at-startup "swayidle -w timeout 300 'swaylock -f -c 202020' timeout 600 'niri msg action power-off-monitors' before-sleep 'swaylock -f -c 202020'"
 
