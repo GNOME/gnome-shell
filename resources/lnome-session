@@ -26,9 +26,21 @@ PATH="$LNOME_BIN:$PATH"
 export PATH
 
 if systemctl --user -q is-active graphical-session.target; then
-    echo 'Another graphical session (GNOME?) is running for this user.'
-    echo 'Log out of it first: both would share one D-Bus session and fight over apps.'
-    exit 1
+    if pgrep -u "$(id -u)" -x gnome-shell >/dev/null 2>&1; then
+        echo 'GNOME is still running for this user. Both would share one D-Bus session and fight'
+        echo 'over apps, so end it first (this closes all GNOME apps; no reboot needed):'
+        echo
+        loginctl list-sessions --no-legend | while read -r id _ user _ tty _; do
+            [ "$user" = "$(id -un)" ] && [ "$id" != "${XDG_SESSION_ID:-}" ] && \
+                echo "    loginctl terminate-session $id    # session on ${tty:-?}"
+        done
+        echo
+        echo 'then run lnome-session again. Back to GNOME later: quit lnome, Ctrl+Alt+F1.'
+        exit 1
+    fi
+    # GNOME is gone but left its target active (e.g. after a crash or a killed logout).
+    echo 'Stopping a leftover graphical-session.target from a previous session...'
+    systemctl --user stop graphical-session.target
 fi
 
 systemctl --user reset-failed
