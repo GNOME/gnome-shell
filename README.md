@@ -14,6 +14,8 @@ for everything GNOME does and what lnome keeps, rewrites or drops.
   on-screen keyboard layouts, D-Bus interface definitions, keybinding lists for GNOME Settings'
   Keyboard page, default dock apps).
 - `lnome-plan/`: planning documents.
+- `resources/lnome-config.kdl`: lnome's built-in default config, written to
+  `~/.config/lnome/config.kdl` on first start (niri's original stays in `resources/default-config.kdl`).
 - Everything else (`src/`, `niri-config/`, `niri-ipc/`, `niri-visual-tests/`, `resources/`,
   `docs/`): the niri compositor, merged with its full history from release `v26.04`. niri's own
   documentation is in `docs/wiki/` and at <https://niri-wm.github.io/niri/>.

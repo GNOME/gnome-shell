@@ -331,7 +331,8 @@ fn env_config_path() -> Option<PathBuf> {
 }
 
 fn default_config_path() -> Option<PathBuf> {
-    let Some(dirs) = ProjectDirs::from("", "", "niri") else {
+    // lnome: own config dir, so lnome and a real niri install don't share a config.
+    let Some(dirs) = ProjectDirs::from("", "", "lnome") else {
         warn!("error retrieving home directory");
         return None;
     };
@@ -342,7 +343,8 @@ fn default_config_path() -> Option<PathBuf> {
 }
 
 fn system_config_path() -> PathBuf {
-    PathBuf::from("/etc/niri/config.kdl")
+    // lnome: own system config path.
+    PathBuf::from("/etc/lnome/config.kdl")
 }
 
 fn config_path(cli_path: Option<PathBuf>) -> ConfigPath {

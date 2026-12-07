@@ -460,10 +460,11 @@ where
 }
 
 impl Config {
+    // lnome: the built-in default is resources/lnome-config.kdl, not niri's default-config.kdl.
     pub fn load_default() -> Self {
         let res = Config::parse(
-            Path::new("default-config.kdl"),
-            include_str!("../../resources/default-config.kdl"),
+            Path::new("lnome-config.kdl"),
+            include_str!("../../resources/lnome-config.kdl"),
         );
 
         // Includes in the default config can break its parsing at runtime.
@@ -618,7 +619,7 @@ impl ConfigPath {
 
         *created_at = Some(path);
 
-        let default = include_bytes!("../../resources/default-config.kdl");
+        let default = include_bytes!("../../resources/lnome-config.kdl");
 
         new_file
             .write_all(default)
@@ -2439,23 +2440,16 @@ mod tests {
                 &format!("{default_config:#?}")
             ),
             @r#"
+        -                layout: "",
+        -                variant: "",
+        +                layout: "ro,us,gb",
+        +                variant: ",,pl",
+
         -            numlock: false,
         +            numlock: true,
 
-        -            tap: false,
-        +            tap: true,
-
         -            natural_scroll: false,
         +            natural_scroll: true,
-
-        -    spawn_at_startup: [],
-        +    spawn_at_startup: [
-        +        SpawnAtStartup {
-        +            command: [
-        +                "waybar",
-        +            ],
-        +        },
-        +    ],
 
         -                0.3333333333333333,
         +                0.33333,
