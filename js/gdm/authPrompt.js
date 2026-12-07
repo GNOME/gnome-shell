@@ -280,6 +280,7 @@ export const AuthPrompt = GObject.registerClass({
     }
 
     _onDestroy() {
+        this._pendingCallback = null;
         this._inactiveEntry.destroy();
         this._inactiveEntry = null;
         this._userVerifier.disconnectObject(this);
@@ -543,14 +544,18 @@ export const AuthPrompt = GObject.registerClass({
     }
 
     _completePendingCallback(...args) {
-        if (!this._pendingCallback)
-            throw new Error('No pending request to complete');
-
         const callback = this._pendingCallback;
-        this._pendingCallback = null;
+        if (!callback)
+            return;
 
         this._userVerifier.handlePendingMessages()
-            .then(() => callback(...args))
+            .then(() => {
+                if (this._pendingCallback !== callback)
+                    return;
+
+                this._pendingCallback = null;
+                callback(...args);
+            })
             .catch(logErrorUnlessCancelled);
     }
 
@@ -662,12 +667,16 @@ export const AuthPrompt = GObject.registerClass({
         if (wasQueryingService)
             this._queryingService = null;
 
+        this._pendingCallback = null;
+
         // Only allow instant retrying with password authentication.
         // The rest of authentications will retry through the reset flow.
         if (canRetry && this._userVerifier.selectedMechanism?.preemptiveInput) {
             this.verificationStatus = AuthPromptStatus.VERIFYING;
             this._entry.text = '';
             this.startPreemptiveInput();
+        } else {
+            this.updateSensitivity({sensitive: false});
         }
         this.stopSpinning();
 
@@ -679,6 +688,7 @@ export const AuthPrompt = GObject.registerClass({
     }
 
     _onVerificationComplete() {
+        this._pendingCallback = null;
         this.stopSpinning({animate: true});
         this.verificationStatus = AuthPromptStatus.VERIFICATION_SUCCEEDED;
 
