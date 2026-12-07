@@ -69,6 +69,10 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 
 ### lnome-only extras (the "MORE controls")
 - [r] Dock: side, size, auto-hide delay/reveal distance, pinned apps, show running indicators
+  - *Status 2026-12-08:* v1 in `lnome-shell/` — left side, auto-hide (2 px edge strip, 350 ms hide delay), pinned apps
+    in `~/.config/lnome/dock-pinned` (imported from GNOME favourites), running dots, click = launch/focus/cycle,
+    middle = new instance, right = pin/unpin, `LNOME_DOCK_AUTOHIDE=0` = always shown.
+    Still to do: settings for side/size/delays, drag to reorder, tooltips with app names, right-click menu, glass.
 - [r] Status area: which stats show (CPU, RAM, GPU, temp, net), refresh rate, position
 - [r] Theme engine: accent, radius, fonts, opacity, glass strength/blur radius/tint, per-surface glass on/off
 - [r] Animations: speed slider, per-animation off

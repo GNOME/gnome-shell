@@ -279,6 +279,10 @@ layout {
 
 // lnome: no waybar. lnome replaces the bar with floating widgets (not written yet).
 
+// lnome: the shell (auto-hiding side dock on the left edge; widgets later).
+// Pinned apps: ~/.config/lnome/dock-pinned (imported from GNOME's favourites on first start).
+spawn-at-startup "lnome-shell"
+
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
 

@@ -3,6 +3,7 @@ members = [
     "niri-config",
     "niri-ipc",
     "niri-visual-tests",
+    "lnome-shell",
 ]
 
 [workspace.package]

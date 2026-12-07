@@ -62,6 +62,16 @@ pub fn restore_nofile_rlimit() {
     unsafe { setrlimit(RLIMIT_NOFILE, &rlim) };
 }
 
+/// lnome: path of an `lnome-*` helper that sits next to the running compositor binary.
+fn lnome_sibling(command: &OsStr) -> Option<std::path::PathBuf> {
+    let name = command.to_str()?;
+    if !name.starts_with("lnome-") || name.contains('/') {
+        return None;
+    }
+    let path = std::env::current_exe().ok()?.parent()?.join(name);
+    path.is_file().then_some(path)
+}
+
 /// Spawns the command to run independently of the compositor.
 pub fn spawn<T: AsRef<OsStr> + Send + 'static>(command: Vec<T>, token: Option<XdgActivationToken>) {
     let _span = tracy_client::span!();
@@ -110,6 +120,13 @@ fn spawn_sync(
         Err(err) => {
             warn!("error expanding ~: {err:?}");
         }
+    }
+
+    // lnome: lnome's own helpers (lnome-shell, …) are found next to the compositor binary
+    // first, so a dev build in target/ and an installed lnome both work without PATH changes.
+    let sibling = lnome_sibling(command);
+    if let Some(sibling) = &sibling {
+        command = sibling.as_ref();
     }
 
     let mut process = Command::new(command);
