@@ -294,6 +294,15 @@ hotkey-overlay {
 // After enabling or disabling this, you need to restart the apps for this to take effect.
 // prefer-no-csd
 
+// lnome: runs X11 apps through xwayland-satellite (started on demand, sets $DISPLAY).
+// Debian 12 workaround (see lnome-plan/debian12-workarounds.md): Debian 12 has no
+// xwayland-satellite package and its Xwayland (22.1) is too old, so both are built into
+// ~/.local/lnome and this wrapper makes satellite use that Xwayland.
+// On a newer distro: install the xwayland-satellite package and delete this block.
+xwayland-satellite {
+    path "~/.local/lnome/bin/xwayland-satellite"
+}
+
 // You can change the path where screenshots are saved.
 // A ~ at the front will be expanded to the home directory.
 // The path is formatted with strftime(3) to give you the screenshot date and time.
