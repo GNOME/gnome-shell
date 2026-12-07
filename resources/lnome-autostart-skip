@@ -1,0 +1,16 @@
+# GNOME autostart entries (/etc/xdg/autostart/<id>.desktop) that lnome does not start.
+# scripts/install-local.sh copies each into ~/.config/autostart/ with "NotShowIn=lnome;" added,
+# so GNOME itself still starts them. One desktop file ID per line.
+#
+# Why they show up at all: lnome's session says XDG_CURRENT_DESKTOP=lnome:GNOME (Debian 12 portal
+# workaround #7), so "OnlyShowIn=GNOME" entries match; and systemd's autostart generator ignores
+# GNOME's AutostartCondition, which is what normally keeps Orca off.
+
+# Screen reader: started unconditionally otherwise (its AutostartCondition is ignored).
+orca-autostart
+# GNOME Software's background updater (~100 MB RAM).
+org.gnome.Software
+# Evolution's calendar reminders.
+org.gnome.Evolution-alarm-notify
+# GNOME's disk-health notifier.
+org.gnome.SettingsDaemon.DiskUtilityNotify

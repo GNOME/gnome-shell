@@ -65,6 +65,25 @@ EOF
     fi
 fi
 
+# GNOME autostart entries lnome shouldn't start (see resources/lnome-autostart-skip).
+AUTOSTART="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
+mkdir -p "$AUTOSTART"
+grep -v -E '^\s*(#|$)' "$REPO/resources/lnome-autostart-skip" | while read -r id; do
+    src="/etc/xdg/autostart/$id.desktop"
+    dst="$AUTOSTART/$id.desktop"
+    [ -e "$src" ] || continue
+    if [ -e "$dst" ] && ! grep -q 'lnome' "$dst"; then
+        echo "!! $dst exists (your own override); add NotShowIn=lnome; to it by hand"
+        continue
+    fi
+    if grep -q '^NotShowIn=' "$src"; then
+        sed 's/^NotShowIn=\(.*\)$/NotShowIn=\1;lnome;/; s/;;/;/g' "$src" >"$dst"
+    else
+        sed '/^\[Desktop Entry\]/a NotShowIn=lnome;' "$src" >"$dst"
+    fi
+done
+echo "==> autostart: lnome skips $(grep -l 'NotShowIn=.*lnome' "$AUTOSTART"/*.desktop 2>/dev/null | wc -l) GNOME entries"
+
 CFG="${XDG_CONFIG_HOME:-$HOME/.config}/lnome/config.kdl"
 if [ "${1:-}" = "--reset-config" ] && [ -e "$CFG" ]; then
     BAK="$CFG.bak-$(date +%Y%m%d-%H%M%S)"
