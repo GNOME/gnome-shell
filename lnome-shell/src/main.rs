@@ -9,6 +9,8 @@ mod dock;
 mod icons;
 mod ipc;
 mod menu;
+mod sources;
+mod status;
 mod text;
 
 use std::time::{Duration, Instant};
@@ -46,6 +48,7 @@ use tracing::{debug, info, warn};
 
 use crate::dock::Dock;
 use crate::menu::Menu;
+use crate::status::Status;
 
 /// How long the slide in/out takes.
 const ANIM: Duration = Duration::from_millis(160);
@@ -71,6 +74,12 @@ struct Shell {
     xdg_shell: XdgShell,
     /// The open right-click menu, if any.
     menu: Option<Menu>,
+
+    // Top status widgets.
+    status: Status,
+    status_layer: LayerSurface,
+    status_width: u32,
+    status_configured: bool,
     qh: QueueHandle<Shell>,
     handle: LoopHandle<'static, Shell>,
 
@@ -96,6 +105,9 @@ struct Shell {
 }
 
 fn main() -> anyhow::Result<()> {
+    // Before any thread exists: setlocale isn't thread-safe.
+    sources::init_time_locale();
+
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
@@ -136,6 +148,9 @@ fn main() -> anyhow::Result<()> {
     handle
         .insert_source(rx, |event, _, shell: &mut Shell| {
             if let channel::Event::Msg(ev) = event {
+                if shell.status.on_event(&ev) {
+                    shell.draw_status();
+                }
                 if shell.dock.on_event(ev) {
                     shell.hover = shell.pointer_pos.and_then(|(x, y)| shell.dock.hit(shell.height, x, y));
                     shell.input_is_panel = None; // panel height may have changed
@@ -158,6 +173,15 @@ fn main() -> anyhow::Result<()> {
     layer.set_keyboard_interactivity(KeyboardInteractivity::None);
     layer.commit();
 
+    let status_layer =
+        layer_shell.create_layer_surface(&qh, compositor.create_surface(&qh), Layer::Top, Some("lnome-status"), None);
+    status_layer.set_anchor(Anchor::TOP | Anchor::LEFT | Anchor::RIGHT);
+    status_layer.set_size(0, status::STRIP_H);
+    let reserve = std::env::var("LNOME_WIDGETS_RESERVE").map_or(true, |v| v != "0");
+    status_layer.set_exclusive_zone(if reserve { status::STRIP_H as i32 } else { 0 });
+    status_layer.set_keyboard_interactivity(KeyboardInteractivity::None);
+    status_layer.commit();
+
     let pool = SlotPool::new((dock::SURFACE_W * 1080 * 4) as usize, &shm)?;
 
     let mut shell = Shell {
@@ -172,6 +196,10 @@ fn main() -> anyhow::Result<()> {
         wl_seat: None,
         xdg_shell,
         menu: None,
+        status: Status::new(),
+        status_layer,
+        status_width: 0,
+        status_configured: false,
         qh: qh.clone(),
         handle,
         configured: false,
@@ -193,6 +221,39 @@ fn main() -> anyhow::Result<()> {
         shell.want_shown = true;
         shell.shown = 1.;
     }
+
+    // Status widget data: volume and network watchers, battery and clock timers.
+    let (utx, urx) = channel::channel();
+    sources::spawn_volume_watcher(utx.clone());
+    sources::spawn_network_watcher(utx);
+    shell
+        .handle
+        .insert_source(urx, |event, _, shell: &mut Shell| {
+            if let channel::Event::Msg(update) = event {
+                if shell.status.on_update(update) {
+                    shell.draw_status();
+                }
+            }
+        })
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    let (_, secs) = sources::local_time("%S");
+    shell
+        .handle
+        .insert_source(Timer::from_duration(Duration::from_secs(secs as u64)), |_, _, shell: &mut Shell| {
+            shell.draw_status();
+            let (_, secs) = sources::local_time("%S");
+            TimeoutAction::ToDuration(Duration::from_secs(secs as u64))
+        })
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    shell
+        .handle
+        .insert_source(Timer::from_duration(Duration::from_secs(30)), |_, _, shell: &mut Shell| {
+            if shell.status.refresh_battery() {
+                shell.draw_status();
+            }
+            TimeoutAction::ToDuration(Duration::from_secs(30))
+        })
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
 
     info!("lnome-shell running");
     loop {
@@ -296,6 +357,37 @@ impl Shell {
         surface.commit();
     }
 
+    fn draw_status(&mut self) {
+        if !self.status_configured || self.status_width == 0 {
+            return;
+        }
+        let s = self.scale;
+        let (w, h) = (self.status_width, status::STRIP_H);
+        let Some(mut pm) = Pixmap::new(w * s, h * s) else { return };
+        self.status.draw(&mut pm, s, w);
+        let (pw, ph) = (pm.width(), pm.height());
+        let Ok((buffer, canvas)) =
+            self.pool.create_buffer(pw as i32, ph as i32, pw as i32 * 4, wl_shm::Format::Argb8888)
+        else {
+            return;
+        };
+        for (dst, src) in canvas.chunks_exact_mut(4).zip(pm.data().chunks_exact(4)) {
+            dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
+        }
+        let surface = self.status_layer.wl_surface();
+        // Only the pills take input; clicks elsewhere on the strip go through.
+        if let Ok(region) = Region::new(&self.compositor) {
+            for r in self.status.pill_rects() {
+                region.add(r.left() as i32, r.top() as i32, r.width().ceil() as i32, r.height().ceil() as i32);
+            }
+            surface.set_input_region(Some(region.wl_region()));
+        }
+        surface.set_buffer_scale(s as i32);
+        surface.damage_buffer(0, 0, pw as i32, ph as i32);
+        let _ = buffer.attach_to(surface);
+        self.status_layer.commit();
+    }
+
     fn redraw_if_visible(&mut self) {
         if self.shown > 0. && !self.frame_pending {
             self.draw();
@@ -386,6 +478,7 @@ impl CompositorHandler for Shell {
     fn scale_factor_changed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, factor: i32) {
         self.scale = factor.max(1) as u32;
         self.draw();
+        self.draw_status();
     }
 
     fn transform_changed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: wl_output::Transform) {}
@@ -406,7 +499,13 @@ impl LayerShellHandler for Shell {
         std::process::exit(0);
     }
 
-    fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &LayerSurface, cfg: LayerSurfaceConfigure, _: u32) {
+    fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, layer: &LayerSurface, cfg: LayerSurfaceConfigure, _: u32) {
+        if layer.wl_surface() == self.status_layer.wl_surface() {
+            self.status_width = cfg.new_size.0;
+            self.status_configured = true;
+            self.draw_status();
+            return;
+        }
         let (w, h) = cfg.new_size;
         if w > 0 {
             self.width = w;
@@ -482,6 +581,38 @@ impl PointerHandler for Shell {
                     }
                     continue;
                 }
+            }
+            if &ev.surface == self.status_layer.wl_surface() {
+                let (x, y) = ev.position;
+                let hover = match ev.kind {
+                    PointerEventKind::Leave { .. } => None,
+                    _ => self.status.hit(x, y),
+                };
+                match ev.kind {
+                    PointerEventKind::Enter { .. } => {
+                        if let Some(p) = &self.pointer {
+                            let _ = p.set_cursor(conn, CursorIcon::Default);
+                        }
+                    }
+                    PointerEventKind::Press { button, .. } => {
+                        if let Some(seg) = hover {
+                            self.status.click(seg, button);
+                        }
+                    }
+                    PointerEventKind::Axis { vertical, .. } => {
+                        if let Some(seg) = hover {
+                            if vertical.discrete != 0 || vertical.absolute.abs() > 0.5 {
+                                self.status.scroll(seg, vertical.discrete < 0 || vertical.absolute < 0.);
+                            }
+                        }
+                    }
+                    _ => {}
+                }
+                if hover != self.status.hover {
+                    self.status.hover = hover;
+                    self.draw_status();
+                }
+                continue;
             }
             if &ev.surface != self.layer.wl_surface() {
                 continue;

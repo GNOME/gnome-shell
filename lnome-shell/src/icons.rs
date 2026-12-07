@@ -66,6 +66,25 @@ impl IconCache {
         }
     }
 
+    /// A symbolic icon (`*-symbolic`) recoloured to white, for drawing on dark backgrounds.
+    pub fn get_symbolic(&mut self, name: &str, size: u32) -> Option<&Pixmap> {
+        let key = (format!("{name}#white"), size);
+        if !self.cache.contains_key(&key) {
+            let tinted = self.get(name, size).cloned().map(|mut pm| {
+                for px in pm.data_mut().chunks_exact_mut(4) {
+                    // Premultiplied white keeps the shape (alpha) and drops the theme's colour.
+                    let a = px[3];
+                    px[0] = a;
+                    px[1] = a;
+                    px[2] = a;
+                }
+                pm
+            });
+            self.cache.insert(key.clone(), tinted);
+        }
+        self.cache.get(&key).and_then(Option::as_ref)
+    }
+
     /// Returns the icon rendered as a `size`×`size` pixmap, or `None` if it can't be found.
     pub fn get(&mut self, name: &str, size: u32) -> Option<&Pixmap> {
         let key = (name.to_owned(), size);

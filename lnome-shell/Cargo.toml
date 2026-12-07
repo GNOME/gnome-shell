@@ -9,6 +9,7 @@ rust-version.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+libc = "0.2.185" # local time + strftime for the clock (no chrono/time crate)
 niri-ipc = { path = "../niri-ipc" }
 serde_json.workspace = true
 tracing.workspace = true

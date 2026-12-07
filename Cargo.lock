@@ -2192,6 +2192,7 @@ name = "lnome-shell"
 version = "26.4.0"
 dependencies = [
  "anyhow",
+ "libc",
  "niri-ipc",
  "resvg",
  "serde_json",
