@@ -293,6 +293,9 @@ environment {
     // Password prompts for ssh / ssh-add / git (instead of /usr/bin/ssh-askpass, which on Debian
     // is often KDE's ksshaskpass + KDE Wallet).
     SSH_ASKPASS "lnome-askpass"
+    // Not a terminal: never pass a TERM (e.g. "linux" from the TTY lnome was started on) to apps;
+    // VTE terminals like FHI would keep it for their shells (8 colours, no highlighting).
+    TERM null
 }
 
 // lnome: what gnome-shell used to provide, by small standalone programs (Debian packages

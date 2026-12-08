@@ -44,6 +44,19 @@ pub fn data_dirs() -> Vec<PathBuf> {
         .filter(|v| !v.is_empty())
         .unwrap_or_else(|| "/usr/local/share:/usr/share".into());
     dirs.extend(sys.split(':').filter(|s| !s.is_empty()).map(PathBuf::from));
+    // Flatpak's exported apps even if XDG_DATA_DIRS lacks them: it's fixed when the session
+    // starts, so an app installed with `flatpak --user` for the first time afterwards (or a
+    // session started without /etc/profile.d/flatpak.sh) would never show up otherwise.
+    let mut flatpak = Vec::new();
+    if let Some(home) = std::env::var_os("HOME") {
+        flatpak.push(Path::new(&home).join(".local/share/flatpak/exports/share"));
+    }
+    flatpak.push(PathBuf::from("/var/lib/flatpak/exports/share"));
+    for d in flatpak {
+        if !dirs.contains(&d) && d.is_dir() {
+            dirs.push(d);
+        }
+    }
     dirs
 }
 

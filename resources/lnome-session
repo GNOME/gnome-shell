@@ -44,7 +44,18 @@ if systemctl --user -q is-active graphical-session.target; then
 fi
 
 systemctl --user reset-failed
+# Not a terminal: a TERM from the TTY or login shell would reach every app, and VTE terminals
+# (FHI, GNOME Terminal) keep it for their shells — TERM=linux means 8 colours and no syntax
+# highlighting. Unset, as in GNOME, they pick xterm-256color themselves.
+unset TERM
+# Flatpak apps (including `flatpak --user` ones): GNOME gets this from /etc/profile.d/flatpak.sh,
+# which a zsh login shell doesn't read.
+if command -v flatpak >/dev/null 2>&1; then
+    dirs=$(GIO_USE_VFS=local flatpak --print-updated-env 2>/dev/null | sed -n 's/^XDG_DATA_DIRS=//p')
+    [ -n "$dirs" ] && export XDG_DATA_DIRS="$dirs"
+fi
 systemctl --user import-environment
+systemctl --user unset-environment TERM
 if command -v dbus-update-activation-environment >/dev/null 2>&1; then
     dbus-update-activation-environment --all
 fi
