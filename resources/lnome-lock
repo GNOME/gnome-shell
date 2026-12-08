@@ -1,0 +1,19 @@
+#!/bin/sh
+# lnome-lock: locks the screen with swaylock, showing GNOME's wallpaper. A stand-in until lnome
+# has its own lock screen. Unlock by typing your password and pressing Enter.
+# -K hides the keyboard layout name ("Romanian", …) that swaylock otherwise shows while typing.
+
+key=picture-uri
+if gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | grep -q dark; then
+    key=picture-uri-dark
+fi
+uri=$(gsettings get org.gnome.desktop.background "$key" 2>/dev/null)
+path=$(python3 -I -c 'import sys, urllib.parse as u; print(u.unquote(u.urlparse(sys.argv[1].strip("\x27")).path))' "$uri")
+
+set -- -f -K -c 202020 --indicator-radius 70 --indicator-thickness 8 \
+    --inside-color 00000088 --ring-color ffffffaa --key-hl-color 3584e4ff \
+    --line-color 00000000 --separator-color 00000000 --text-color ffffffff
+if [ -n "$path" ] && [ -f "$path" ]; then
+    set -- "$@" -s fill -i "$path"
+fi
+exec swaylock "$@"

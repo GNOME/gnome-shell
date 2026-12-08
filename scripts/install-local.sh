@@ -25,7 +25,7 @@ mkdir -p "$BIN" "$UNITS"
 for f in niri lnome-shell; do
     install -m755 "$TARGET/debug/$f" "$BIN/.$f.new" && mv -f "$BIN/.$f.new" "$BIN/$f"
 done
-for f in lnome-session lnome-wallpaper; do
+for f in lnome-session lnome-wallpaper lnome-lock; do
     install -m755 "$REPO/resources/$f" "$BIN/$f"
 done
 
