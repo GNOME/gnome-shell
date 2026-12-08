@@ -218,7 +218,10 @@ registry_event_global_remove (void     *data,
     }
 
   if (proxy_to_remove)
-    g_ptr_array_remove (monitor->node_list, proxy_to_remove);
+    {
+      g_ptr_array_remove (monitor->node_list, proxy_to_remove);
+      shell_camera_monitor_update_state (monitor);
+    }
 }
 
 static const struct pw_registry_events registry_events = {
