@@ -105,8 +105,14 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
 - [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
   - Owner wants (2026-12-08): profile picture (AccountsService icon, as GNOME), one dot per typed character
-    (character count), wallpaper behind, no keyboard-layout name. Stand-in until then: `resources/lnome-lock`
-    (swaylock with the wallpaper, layout name hidden).
+    (character count), wallpaper behind, no keyboard-layout name.
+  - *Status 2026-12-08:* v1 = `lnome-shell --lock` (`lnome-shell/src/lock.rs`, `pam.rs`), started by
+    `resources/lnome-lock` (Super+L, swayidle; swaylock fallback if it can't start). ext-session-lock-v1, own
+    process (a shell crash can't unlock), all monitors incl. hotplugged ones. Blurred+dimmed wallpaper, clock/date,
+    AccountsService avatar (else ~/.face) cropped round, full name, field with one dot per character + the count,
+    "Checking…", "Wrong password", Caps Lock warning. PAM via dlopen(libpam.so.0), service `lnome-lock` →
+    `swaylock` → `login`. `--check-password` = dev check. `LNOME_LOCK_DEMO=<n>` / `LNOME_LOCK_SNAPSHOT=<png>` for tests.
+    Still to do: fingerprint (fprintd), notifications on the lock screen, unlock animation, key repeat for Backspace.
 - [r] Idle handling — dim → blank → lock → suspend (idle-inhibit for video players)
 - [r] Lid close action, low battery warning, **critical battery action** (hibernate/shutdown)
 - [r] Login manager — keep GDM or swap for a lighter greeter (greetd)?

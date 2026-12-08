@@ -1,7 +1,20 @@
 #!/bin/sh
-# lnome-lock: locks the screen with swaylock, showing GNOME's wallpaper. A stand-in until lnome
-# has its own lock screen. Unlock by typing your password and pressing Enter.
-# -K hides the keyboard layout name ("Romanian", …) that swaylock otherwise shows while typing.
+# lnome-lock: locks the screen with lnome's lock screen (`lnome-shell --lock`): blurred
+# wallpaper, clock, profile picture, one dot per typed character. Returns once the screen is
+# locked (swayidle's before-sleep relies on that).
+#
+# If it can't start, falls back to swaylock (wallpaper, keyboard layout name hidden).
+#
+# Stuck on a red/black screen (the lock screen crashed; the session stays locked on purpose):
+# switch to a TTY (Ctrl+Alt+F3), log in and run
+#     WAYLAND_DISPLAY=wayland-1 ~/.local/lnome/bin/lnome-lock
+# then switch back (Ctrl+Alt+F2 or the VT lnome runs on) and unlock.
+
+dir=$(dirname "$(readlink -f "$0")")
+if "$dir/lnome-shell" --lock -f; then
+    exit 0
+fi
+echo "lnome-lock: lnome-shell --lock failed, using swaylock" >&2
 
 key=picture-uri
 if gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | grep -q dark; then

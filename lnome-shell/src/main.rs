@@ -9,8 +9,10 @@ mod apps;
 mod dock;
 mod icons;
 mod ipc;
+mod lock;
 mod menu;
 mod monitors;
+mod pam;
 mod sources;
 mod status;
 mod text;
@@ -140,6 +142,38 @@ fn main() -> anyhow::Result<()> {
     // `--monitor-plan`: print what the saved monitor layout would change, without applying it.
     if args.get(1).map(String::as_str) == Some("--monitor-plan") {
         monitors::apply_saved_layout(true);
+        return Ok(());
+    }
+    // The lock screen, as its own process (`lnome-lock` runs `lnome-shell --lock -f`).
+    if args.get(1).map(String::as_str) == Some("--lock") {
+        let daemonize = args.iter().any(|a| a == "-f" || a == "--daemonize");
+        return lock::run(daemonize);
+    }
+    // Dev check of the PAM setup: reads a password from stdin, prints whether it's right.
+    if args.get(1).map(String::as_str) == Some("--check-password") {
+        let mut pw = String::new();
+        // Don't echo the password on a terminal.
+        // SAFETY: termios calls on stdin; the old settings are restored right after.
+        let old = unsafe {
+            let mut t: libc::termios = std::mem::zeroed();
+            (libc::tcgetattr(0, &mut t) == 0).then(|| {
+                let mut quiet = t;
+                quiet.c_lflag &= !libc::ECHO;
+                libc::tcsetattr(0, libc::TCSANOW, &quiet);
+                eprint!("Password: ");
+                t
+            })
+        };
+        std::io::stdin().read_line(&mut pw)?;
+        if let Some(t) = old {
+            unsafe { libc::tcsetattr(0, libc::TCSANOW, &t) };
+            eprintln!();
+        }
+        let pw = pw.trim_end_matches('\n').as_bytes().to_vec();
+        match pam::authenticate(pw) {
+            Ok(()) => println!("ok (PAM service {})", pam::service()),
+            Err(e) => println!("rejected: {e} (PAM service {})", pam::service()),
+        }
         return Ok(());
     }
     // Client mode: ask the running shell to open/close the app grid (Super+D).
