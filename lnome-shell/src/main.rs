@@ -246,7 +246,14 @@ fn main() -> anyhow::Result<()> {
     // On whichever output niri picks for now; moved to the main display once the outputs are
     // known (see `place_on`).
     let layer = dock_layer(&layer_shell, &compositor, &qh, None);
-    let initial = settings::Settings::load();
+    // LNOME_SHELL_SAFE=1 (set by lnome-shell-run after a crash): start with the default settings,
+    // in case one of them caused it. The next change in lnome Settings loads settings.ini again.
+    let initial = if std::env::var("LNOME_SHELL_SAFE").is_ok_and(|v| v == "1") {
+        info!("started after a crash: using default settings until settings.ini changes");
+        settings::Settings::parse("")
+    } else {
+        settings::Settings::load()
+    };
     // Quick settings: state reads and changes run on a worker thread.
     let (quick_tx, quick_rx) = channel::channel::<quick::Reply>();
     handle
@@ -642,7 +649,8 @@ impl Shell {
         let Ok((buffer, canvas)) = self.pool.create_buffer(pw, ph, pw * 4, wl_shm::Format::Abgr8888) else {
             return;
         };
-        canvas.copy_from_slice(pm.data());
+        // The pool rounds buffers up (to 64 bytes), so the canvas can be longer than the image.
+        canvas[..pm.data().len()].copy_from_slice(pm.data());
         let surface = grid.layer.wl_surface().clone();
         surface.set_buffer_scale(scale as i32);
         for r in grid.take_damage() {
@@ -849,7 +857,8 @@ impl Shell {
         let Ok((buffer, canvas)) = self.pool.create_buffer(pw, ph, pw * 4, wl_shm::Format::Abgr8888) else {
             return;
         };
-        canvas.copy_from_slice(pm.data());
+        // The pool rounds buffers up (to 64 bytes), so the canvas can be longer than the image.
+        canvas[..pm.data().len()].copy_from_slice(pm.data());
         let Some(open) = &mut self.quick.open else { return };
         let surface = open.popup.wl_surface().clone();
         // Clicks outside the visible panel fall through (and close it, through the grab).

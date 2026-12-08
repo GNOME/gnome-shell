@@ -281,7 +281,8 @@ layout {
 
 // lnome: the shell (auto-hiding side dock on the left edge; widgets later).
 // Pinned apps: ~/.config/lnome/dock-pinned (imported from GNOME's favourites on first start).
-spawn-at-startup "lnome-shell"
+// lnome-shell-run restarts the shell (with default settings) if it crashes.
+spawn-at-startup "lnome-shell-run"
 
 // lnome: run apps natively on Wayland where they support it (crisper, less latency than X11).
 environment {

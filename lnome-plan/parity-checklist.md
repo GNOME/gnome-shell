@@ -128,6 +128,11 @@ dock side/size, the cost view.
     seconds), date (on/off, 8 formats incl. numeric/ISO/US/"weekday"/"day month"), and per segment of the status
     pill: layout, volume (+%), network (+name), battery (+%, +time left), CPU %, RAM %, disk % of / (off by
     default; sampled every 2 s, disk every 30 s, fixed width so the pill doesn't jiggle).
+    Crash fix: the SHM pool rounds buffers up to 64 bytes, so copies into it now copy only the image (an odd
+    pill width crashed the shell; same latent bug fixed in the lock screen). `resources/lnome-shell-run` (started
+    by niri) restarts the shell after a crash with default settings (`LNOME_SHELL_SAFE=1`) until settings.ini
+    changes; gives up after 5 crashes a minute.
+    To do: niri sends layer-shell popups frame callbacks only ~1/s (worked around in the shell; fix in niri).
     Still to do: hidden/enterprise Wi-Fi (goes to GNOME Settings), Bluetooth pairing, hibernate,
     inhibitor dialog, keyboard navigation of the tiles, the Wi-Fi password is briefly on nmcli's command line.
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown

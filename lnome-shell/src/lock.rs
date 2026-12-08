@@ -652,7 +652,8 @@ impl Locker {
         else {
             return;
         };
-        canvas.copy_from_slice(pm.data());
+        // The pool rounds buffers up (to 64 bytes), so the canvas can be longer than the image.
+        canvas[..pm.data().len()].copy_from_slice(pm.data());
         let surf = &mut self.surfaces[i];
         let wl = surf.lock.wl_surface().clone();
         wl.set_buffer_scale(s as i32);

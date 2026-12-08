@@ -1,0 +1,43 @@
+#!/bin/sh
+# lnome-shell-run: runs lnome-shell (dock, top bar, quick settings) and starts it again if it
+# crashes. After a crash it starts with the default settings (LNOME_SHELL_SAFE=1), in case one
+# of them caused it; changing anything in lnome Settings applies settings.ini again.
+#
+# Gives up after 5 crashes within a minute. Stops when the shell quits normally, is stopped
+# (SIGTERM/SIGINT), or the Wayland session is gone.
+
+dir=$(dirname "$(readlink -f "$0")")
+sock="${XDG_RUNTIME_DIR}/${WAYLAND_DISPLAY:-wayland-0}"
+safe=
+crashes=0
+since=0
+
+notify() {
+    command -v notify-send >/dev/null 2>&1 && notify-send -a lnome -i dialog-warning "$1" "$2" &
+}
+
+while :; do
+    LNOME_SHELL_SAFE=$safe "$dir/lnome-shell" "$@"
+    code=$?
+    case $code in
+        0 | 130 | 143) exit "$code" ;;
+    esac
+    [ -S "$sock" ] || exit "$code"
+
+    now=$(date +%s)
+    if [ $((now - since)) -gt 60 ]; then
+        since=$now
+        crashes=0
+    fi
+    crashes=$((crashes + 1))
+    if [ "$crashes" -gt 5 ]; then
+        echo "lnome-shell-run: lnome-shell crashed $crashes times in a minute, giving up" >&2
+        notify "The top bar keeps crashing" "Start it again with: lnome-shell-run"
+        exit "$code"
+    fi
+
+    echo "lnome-shell-run: lnome-shell exited with $code, restarting with default settings" >&2
+    notify "The top bar crashed" "It was restarted with default settings. Yours come back when you change anything in lnome Settings."
+    safe=1
+    sleep 1
+done
