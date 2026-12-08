@@ -494,12 +494,32 @@ static void add_page(GtkStack *stack, GtkWidget *page, const char *name, const c
 	gtk_stack_add_titled(stack, page, name, title);
 }
 
-static void activate(GtkApplication *gapp, gpointer _) {
-	GtkWindow *existing = gtk_application_get_active_window(gapp);
-	if (existing) {
-		gtk_window_present(existing);
-		return;
-	}
+// --service: started at login, keeps the (hidden, already realized) window, so opening lnome
+// Settings later is only a D-Bus activate + map instead of a cold GTK start.
+static gboolean service_mode;
+static gint64 t0;
+
+// LNOME_SETTINGS_TRACE=1: startup timings on stderr.
+static void trace(const char *what) {
+	if (g_getenv("LNOME_SETTINGS_TRACE"))
+		g_printerr("lnome-settings: %6.1f ms (wall %lld ms) %s\n", (g_get_monotonic_time() - t0) / 1000.0,
+			(long long)(g_get_real_time() / 1000), what);
+}
+
+static void on_painted(GdkFrameClock *clock, gpointer _) {
+	trace("frame painted");
+	g_signal_handlers_disconnect_by_func(clock, on_painted, NULL);
+}
+
+static void on_map(GtkWidget *w, gpointer _) {
+	trace("window mapped");
+	GdkFrameClock *clock = gtk_widget_get_frame_clock(w);
+	if (clock && g_getenv("LNOME_SETTINGS_TRACE"))
+		g_signal_connect(clock, "after-paint", G_CALLBACK(on_painted), NULL);
+}
+
+static void build_window(GtkApplication *gapp) {
+	trace("building window");
 	GtkCssProvider *css = gtk_css_provider_new();
 	gtk_css_provider_load_from_data(css, CSS, -1);
 	gtk_style_context_add_provider_for_display(gdk_display_get_default(), GTK_STYLE_PROVIDER(css),
@@ -557,7 +577,27 @@ static void activate(GtkApplication *gapp, gpointer _) {
 		gtk_stack_set_visible_child_name(GTK_STACK(stack), page);
 
 	check_include();
-	gtk_window_present(GTK_WINDOW(win));
+	g_signal_connect(win, "map", G_CALLBACK(on_map), NULL);
+	trace("window built");
+	if (service_mode) {
+		gtk_window_set_hide_on_close(GTK_WINDOW(win), TRUE);
+		gtk_widget_realize(win);
+	}
+}
+
+static void activate(GtkApplication *gapp, gpointer _) {
+	trace("activate");
+	if (!app.window)
+		build_window(gapp);
+	gtk_window_present(app.window);
+}
+
+static void startup(GtkApplication *gapp, gpointer _) {
+	trace("startup");
+	if (service_mode) {
+		g_application_hold(G_APPLICATION(gapp));
+		build_window(gapp);
+	}
 }
 
 int main(int argc, char **argv) {
@@ -584,9 +624,24 @@ int main(int argc, char **argv) {
 		return 1;
 	}
 
+	t0 = g_get_monotonic_time();
+	// GTK's GL renderer on NVIDIA costs ~300 ms more at startup, and a hidden window (--service)
+	// can block the main loop for seconds in eglSwapBuffers. Software rendering is plenty here.
+	g_setenv("GSK_RENDERER", "cairo", FALSE);
+	GApplicationFlags flags = G_APPLICATION_DEFAULT_FLAGS;
+	if (argc > 1 && !strcmp(argv[1], "--service")) {
+		service_mode = TRUE;
+		flags |= G_APPLICATION_IS_SERVICE;
+		argc = 1; // nothing else for GApplication to parse
+	}
+	if (g_getenv("LNOME_SETTINGS_NON_UNIQUE")) // tests: don't hand over to a running instance
+		flags |= G_APPLICATION_NON_UNIQUE;
+
 	app.kf = settings_load();
 	app.dependents = g_ptr_array_new_with_free_func(g_free);
-	GtkApplication *gapp = gtk_application_new(APP_ID, G_APPLICATION_DEFAULT_FLAGS);
+	const char *id = g_getenv("LNOME_SETTINGS_APP_ID"); // tests: run beside the real one
+	GtkApplication *gapp = gtk_application_new(id ? id : APP_ID, flags);
+	g_signal_connect(gapp, "startup", G_CALLBACK(startup), NULL);
 	g_signal_connect(gapp, "activate", G_CALLBACK(activate), NULL);
 	int status = g_application_run(G_APPLICATION(gapp), argc, argv);
 	if (app.save_id) { // flush a pending change

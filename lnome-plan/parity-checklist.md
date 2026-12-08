@@ -24,7 +24,7 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 ring, border, colours, **fill behind transparent windows — off by default, fixes FHI transparency**, corner radius,
 shadows, gaps, focus-follows-mouse), Animations (on/off, speed), Dock, Top Bar, Lock & Idle (swayidle is started as
 `lnome-settings --run-idle` with these times), and links to GNOME Settings panels. lnome-shell reads the dock/top-bar
-keys and reloads on change (`lnome-shell/src/settings.rs`). Still to do: per-app rules, keyboard shortcuts page,
+keys and reloads on change (`lnome-shell/src/settings.rs`). Runs resident (`--service`, started at login, window hidden on close; cairo renderer — GL on NVIDIA stalls hidden windows) so it opens in ~0.1 s. Still to do: per-app rules, keyboard shortcuts page,
 dock side/size, the cost view.
 
 ### Connectivity
@@ -112,13 +112,17 @@ dock side/size, the cost view.
 
 ### Session & power
 - [x] Power menu: **shutdown, reboot, logout, lock, suspend** (+ hibernate if available) — logind D-Bus
-  - *Status 2026-12-08:* **Quick settings** (`lnome-shell/src/quick.rs`): click volume/network/battery in the
-    top-right pill (or `lnome-shell --toggle-quick`). Volume + brightness sliders (drag/scroll), tiles for Wi-Fi,
-    Bluetooth, Airplane, Dark Style, Power Mode (cycles power-profiles-daemon), Do Not Disturb (mako mode
-    `do-not-disturb` — needs a `[mode=do-not-disturb] invisible=1` section in mako's config), battery line,
-    Settings / Lock / Power. Power → Suspend, Restart…, Power Off…, Log Out… (second click within 6 s confirms).
-    Uses systemctl/nmcli/bluetoothctl/brightnessctl CLIs, not D-Bus yet. Still to do: Wi-Fi/Bluetooth submenus,
-    hibernate, inhibitor dialog, keyboard navigation.
+  - *Status 2026-12-08 (v2):* **Quick settings** (`lnome-shell/src/quick.rs`): clicking the top-right pill grows
+    it into the panel (the pill stays as the header, so nothing is shown twice; clicking the header closes it,
+    the layout segment still switches layouts). Animated open/close, hover, toggles, submenus, sliders.
+    Volume slider (continuous, mute button, sound-output submenu when there are several sinks) and brightness;
+    tiles Wi-Fi (network list + password entry), Bluetooth (paired devices, connect/disconnect), Airplane, Dark
+    Style, Power Mode (submenu), Do Not Disturb (mako mode); Settings / Lock / Power (submenu: Suspend,
+    Restart…, Power Off…, Log Out…, second click within 6 s confirms). State comes from D-Bus/sysfs on a
+    worker thread (≈50 ms), cached, so opening is instant; slider commands are coalesced.
+    `lnome-shell --toggle-quick [wifi|bluetooth|output|profile|power]` for tests.
+    Still to do: hidden/enterprise Wi-Fi (goes to GNOME Settings), Bluetooth pairing, hibernate,
+    inhibitor dialog, keyboard navigation of the tiles, the Wi-Fi password is briefly on nmcli's command line.
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
 - [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
   - Owner wants (2026-12-08): profile picture (AccountsService icon, as GNOME), one dot per typed character

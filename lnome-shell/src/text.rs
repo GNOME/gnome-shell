@@ -80,3 +80,28 @@ pub fn render(text: &str, size: f32, rgba: [u8; 4], bold: bool, scale: f32) -> O
     resvg::render(&tree, Transform::from_scale(scale, scale), &mut pixmap.as_mut());
     Some(Line { pixmap, width, height })
 }
+
+type Key = (String, u32, [u8; 4], bool, u32);
+
+thread_local! {
+    static CACHE: std::cell::RefCell<std::collections::HashMap<Key, Option<std::rc::Rc<Line>>>> =
+        Default::default();
+}
+
+/// Like [`render`], but remembers the result: laying out text costs about a millisecond per
+/// line, too much to redo on every frame of an animation or slider drag.
+pub fn cached(text: &str, size: f32, rgba: [u8; 4], bold: bool, scale: f32) -> Option<std::rc::Rc<Line>> {
+    let key = (text.to_owned(), size.to_bits(), rgba, bold, scale.to_bits());
+    CACHE.with(|c| {
+        let mut c = c.borrow_mut();
+        if let Some(hit) = c.get(&key) {
+            return hit.clone();
+        }
+        if c.len() > 1500 {
+            c.clear(); // clocks and percentages keep producing new strings
+        }
+        let line = render(text, size, rgba, bold, scale).map(std::rc::Rc::new);
+        c.insert(key, line.clone());
+        line
+    })
+}

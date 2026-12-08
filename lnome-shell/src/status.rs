@@ -3,6 +3,8 @@
 //! strip; by default the strip's height is reserved so maximized windows (and their close
 //! buttons) are not covered. `LNOME_WIDGETS_RESERVE=0` lets windows go under them instead.
 
+use std::rc::Rc;
+
 use niri_ipc::{Action, Event, LayoutSwitchTarget};
 use tiny_skia::{Color, FillRule, Pixmap, PixmapPaint, Rect, Transform};
 
@@ -21,7 +23,7 @@ const SEG_GAP: f32 = 14.;
 const ICON: f32 = 16.;
 const FONT: f32 = 13.;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Seg {
     Clock,
     Layout,
@@ -39,6 +41,7 @@ pub struct Status {
     /// Clickable areas from the last draw, in surface coordinates.
     segs: Vec<(Rect, Seg)>,
     pub hover: Option<Seg>,
+    pill_rect: Option<Rect>,
     icons: IconCache,
     /// What to show (lnome Settings → Top Bar).
     pub cfg: crate::settings::Settings,
@@ -54,6 +57,7 @@ impl Status {
             battery: sources::read_battery(),
             segs: Vec::new(),
             hover: None,
+            pill_rect: None,
             icons: IconCache::new(),
             cfg: crate::settings::Settings::default(),
         }
@@ -89,23 +93,9 @@ impl Status {
         self.volume
     }
 
-    pub fn battery(&self) -> Option<Battery> {
-        self.battery
-    }
-
-    /// Connected Wi-Fi network, if any.
-    pub fn wifi_name(&self) -> Option<String> {
-        match &self.net {
-            Net::Wifi { ssid, .. } => Some(ssid.clone()),
-            _ => None,
-        }
-    }
-
-    /// The status pill (right corner) outline, where quick settings hang from.
+    /// The status pill's (right corner) outline from the last draw: quick settings grow out of it.
     pub fn status_pill(&self) -> Option<Rect> {
-        let segs: Vec<&Rect> = self.segs.iter().filter(|(_, s)| *s != Seg::Clock).map(|(r, _)| r).collect();
-        let (first, last) = (segs.first()?, segs.last()?);
-        Rect::from_ltrb(first.left(), first.top(), last.right(), last.bottom())
+        self.pill_rect
     }
 
     pub fn refresh_battery(&mut self) -> bool {
@@ -165,6 +155,7 @@ impl Status {
         let s = scale as f32;
         let t = Transform::from_scale(s, s);
         self.segs.clear();
+        self.pill_rect = None;
         if !self.cfg.topbar {
             return;
         }
@@ -187,6 +178,23 @@ impl Status {
         }
 
         // Right corner: segments laid out right to left.
+        let segs = self.right_segments(s);
+        if segs.is_empty() {
+            return;
+        }
+        let total = right_width(&segs);
+        let x0 = width as f32 - MARGIN_R - total;
+        let pill = Rect::from_xywh(x0, PILL_Y, total, PILL_H).unwrap();
+        self.pill_rect = Some(pill);
+        self.pill(pm, t, pill, false);
+        let hover = self.hover;
+        let placed = self.draw_segments(pm, s, &segs, x0, PILL_Y, hover);
+        self.segs.extend(placed);
+    }
+
+    /// The status pill's segments (icon name, rendered label), left to right.
+    fn right_segments(&mut self, s: f32) -> Vec<(Seg, String, Rc<text::Line>)> {
+        let white = [240, 240, 245, 255];
         let mut parts: Vec<(Seg, String, String)> = Vec::new();
         if let Some(name) = self.layouts.get(self.layout_idx).filter(|_| self.cfg.layout) {
             parts.push((Seg::Layout, "input-keyboard-symbolic".into(), short_layout(name)));
@@ -234,37 +242,55 @@ impl Status {
             parts.push((Seg::Battery, icon, label));
         }
 
-        let rendered: Vec<_> = parts
+        parts
             .into_iter()
-            .filter_map(|(seg, icon, label)| text::render(&label, FONT, white, false, s).map(|l| (seg, icon, l)))
-            .collect();
-        if rendered.is_empty() {
-            return;
-        }
-        let seg_w = |l: &text::Line| ICON + 6. + l.width;
-        let total = PILL_PAD * 2.
-            + rendered.iter().map(|(_, _, l)| seg_w(l)).sum::<f32>()
-            + SEG_GAP * (rendered.len() - 1) as f32;
-        let x0 = width as f32 - MARGIN_R - total;
-        let pill = Rect::from_xywh(x0, PILL_Y, total, PILL_H).unwrap();
-        self.pill(pm, t, pill, false);
+            .filter_map(|(seg, icon, label)| text::cached(&label, FONT, white, false, s).map(|l| (seg, icon, l)))
+            .collect()
+    }
 
+    /// Draws the segments with the pill's left edge at `x0`; returns their hit rects.
+    fn draw_segments(
+        &mut self,
+        pm: &mut Pixmap,
+        s: f32,
+        segs: &[(Seg, String, Rc<text::Line>)],
+        x0: f32,
+        y: f32,
+        hover: Option<Seg>,
+    ) -> Vec<(Rect, Seg)> {
+        let t = Transform::from_scale(s, s);
+        let mut out = Vec::new();
         let mut x = x0 + PILL_PAD;
         let icon_px = (ICON * s).round() as u32;
-        for (seg, icon, line) in rendered {
-            let w = seg_w(&line);
-            let r = Rect::from_xywh(x - SEG_GAP / 2., PILL_Y, w + SEG_GAP, PILL_H).unwrap();
-            if self.hover == Some(seg) {
-                let hr = Rect::from_xywh(x - 6., PILL_Y + 3., w + 12., PILL_H - 6.).unwrap();
+        for (seg, icon, line) in segs {
+            let w = ICON + 6. + line.width;
+            let r = Rect::from_xywh(x - SEG_GAP / 2., y, w + SEG_GAP, PILL_H).unwrap();
+            if hover == Some(*seg) {
+                let hr = Rect::from_xywh(x - 6., y + 3., w + 12., PILL_H - 6.).unwrap();
                 pm.fill_path(&rounded_rect(hr, 9.), &paint(Color::from_rgba8(255, 255, 255, 40)), FillRule::Winding, t, None);
             }
-            if let Some(ic) = self.icons.get_symbolic(&icon, icon_px) {
-                blit(pm, ic, x, PILL_Y + (PILL_H - ICON) / 2., s);
+            if let Some(ic) = self.icons.get_symbolic(icon, icon_px) {
+                blit(pm, ic, x, y + (PILL_H - ICON) / 2., s);
             }
-            blit(pm, &line.pixmap, x + ICON + 6., PILL_Y + (PILL_H - line.height) / 2., s);
-            self.segs.push((r, seg));
+            blit(pm, &line.pixmap, x + ICON + 6., y + (PILL_H - line.height) / 2., s);
+            out.push((r, *seg));
             x += w + SEG_GAP;
         }
+        out
+    }
+
+    /// The status pill's contents without its background, for quick settings' header (the pill
+    /// grows into the panel). Returns the pixmap and the segments' rects inside it.
+    pub fn render_header(&mut self, scale: u32, hover: Option<Seg>) -> Option<(Pixmap, Vec<(Rect, Seg)>)> {
+        let s = scale as f32;
+        let segs = self.right_segments(s);
+        if segs.is_empty() {
+            return None;
+        }
+        let w = right_width(&segs);
+        let mut pm = Pixmap::new((w * s).ceil() as u32, (PILL_H * s).ceil() as u32)?;
+        let placed = self.draw_segments(&mut pm, s, &segs, 0., 0., hover);
+        Some((pm, placed))
     }
 
     fn pill(&self, pm: &mut Pixmap, t: Transform, r: Rect, hover: bool) {
@@ -272,6 +298,10 @@ impl Status {
         let a = if hover { 225 } else { 200 };
         pm.fill_path(&path, &paint(Color::from_rgba8(24, 24, 28, a)), FillRule::Winding, t, None);
     }
+}
+
+fn right_width(segs: &[(Seg, String, Rc<text::Line>)]) -> f32 {
+    PILL_PAD * 2. + segs.iter().map(|(_, _, l)| ICON + 6. + l.width).sum::<f32>() + SEG_GAP * (segs.len() - 1) as f32
 }
 
 fn blit(pm: &mut Pixmap, src: &Pixmap, x: f32, y: f32, s: f32) {

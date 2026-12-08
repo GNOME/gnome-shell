@@ -302,6 +302,8 @@ spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=ssh"
 // Lock / screens off when idle (swayidle), with the times from lnome Settings → Lock & Idle.
 spawn-at-startup "lnome-settings" "--run-idle"
+// lnome Settings stays loaded (window hidden) so opening it is instant (~0.1 s instead of ~0.5 s).
+spawn-at-startup "lnome-settings" "--service"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"

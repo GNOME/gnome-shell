@@ -128,8 +128,7 @@ struct Shell {
     /// ~/.config/lnome/settings.ini, reloaded when it changes.
     settings: settings::Settings,
     /// Quick settings / power menu (from the status pill).
-    quick: Option<quick::Quick>,
-    quick_tx: channel::Sender<quick::QState>,
+    quick: quick::Quick,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -184,9 +183,11 @@ fn main() -> anyhow::Result<()> {
     }
     // Client mode: ask the running shell to open/close the app grid (Super+D).
     // Client mode: open/close quick settings (keyboard shortcuts, tests).
+    // `--toggle-quick wifi|bluetooth|output|profile|power` also opens that submenu (tests).
     if args.get(1).map(String::as_str) == Some("--toggle-quick") {
         let mut sock = std::os::unix::net::UnixStream::connect(control_socket_path())?;
-        std::io::Write::write_all(&mut sock, b"toggle-quick\n")?;
+        let sub = args.get(2).map_or(String::new(), |s| format!(" {s}"));
+        std::io::Write::write_all(&mut sock, format!("toggle-quick{sub}\n").as_bytes())?;
         return Ok(());
     }
     if args.get(1).map(String::as_str) == Some("--toggle-apps") {
@@ -246,15 +247,18 @@ fn main() -> anyhow::Result<()> {
     // known (see `place_on`).
     let layer = dock_layer(&layer_shell, &compositor, &qh, None);
     let initial = settings::Settings::load();
-    let (quick_tx, quick_rx) = channel::channel::<quick::QState>();
+    // Quick settings: state reads and changes run on a worker thread.
+    let (quick_tx, quick_rx) = channel::channel::<quick::Reply>();
     handle
         .insert_source(quick_rx, |event, _, shell: &mut Shell| {
-            if let (channel::Event::Msg(st), Some(q)) = (event, &mut shell.quick) {
-                q.state = st;
-                shell.draw_quick();
+            if let channel::Event::Msg(reply) = event {
+                if shell.quick.on_reply(reply) {
+                    shell.draw_quick();
+                }
             }
         })
         .map_err(|e| anyhow::anyhow!("{e}"))?;
+    let quick = quick::Quick::new(quick::spawn_worker(quick_tx));
     let status_layer = status_layer(&layer_shell, &compositor, &qh, None, reserve_top(&initial));
 
     let pool = SlotPool::new((dock::SURFACE_W * 1080 * 4) as usize, &shm)?;
@@ -328,8 +332,7 @@ fn main() -> anyhow::Result<()> {
         input_is_panel: None,
         autohide: dock_autohide(&initial),
         settings: initial.clone(),
-        quick: None,
-        quick_tx,
+        quick,
     };
     shell.dock.show_dots = initial.dock_running_dots;
     shell.status.cfg = initial;
@@ -348,11 +351,8 @@ fn main() -> anyhow::Result<()> {
             if let channel::Event::Msg(update) = event {
                 if shell.status.on_update(update) {
                     shell.draw_status();
-                    if let Some(q) = &mut shell.quick {
-                        q.volume = shell.status.volume();
-                        q.wifi_name = shell.status.wifi_name();
-                        shell.draw_quick();
-                    }
+                    shell.quick.set_volume(shell.status.volume());
+                    shell.draw_quick();
                 }
             }
         })
@@ -395,6 +395,13 @@ fn main() -> anyhow::Result<()> {
                     match line.trim() {
                         "toggle-apps" => shell.toggle_app_grid(),
                         "toggle-quick" => shell.toggle_quick(None),
+                        cmd if cmd.starts_with("toggle-quick ") => {
+                            if !shell.quick.is_open() {
+                                shell.toggle_quick(None);
+                            }
+                            shell.quick.open_sub(&cmd["toggle-quick ".len()..]);
+                            shell.draw_quick();
+                        }
                         other => warn!("unknown control command {other:?}"),
                     }
                 }
@@ -744,11 +751,13 @@ impl Shell {
         self.menu = Some(Menu::new(popup, rows, w, h));
     }
 
-    /// Opens (or closes) quick settings below the status pill.
+    /// Opens quick settings by growing the status pill into the panel, or closes it.
     /// `serial`: of the click that opened it, for the grab that closes it on an outside click.
     /// Without one (opened from the command line) it stays until toggled again.
     fn toggle_quick(&mut self, serial: Option<u32>) {
-        if self.quick.take().is_some() {
+        if self.quick.is_open() {
+            self.quick.close();
+            self.draw_quick();
             return;
         }
         self.menu = None;
@@ -757,14 +766,18 @@ impl Shell {
         else {
             return;
         };
-        positioner.set_size(quick::WIDTH as i32, quick::height() as i32);
-        positioner.set_anchor_rect(pill.left() as i32, pill.top() as i32, pill.width().max(1.) as i32, pill.height().max(1.) as i32);
-        positioner.set_anchor(xdg_positioner::Anchor::BottomRight);
+        self.quick.set_volume(self.status.volume());
+        let (w, h) = self.quick.popup_size(pill.width());
+        positioner.set_size(w, h);
+        // The popup's top-right corner sits on the pill's: the pill is the panel's header.
+        let (right, top) = (pill.right().round() as i32, pill.top().round() as i32);
+        positioner.set_anchor_rect(right - 1, top, 1, 1);
+        positioner.set_anchor(xdg_positioner::Anchor::TopRight);
         positioner.set_gravity(xdg_positioner::Gravity::BottomLeft);
-        positioner.set_offset(0, 6);
-        positioner.set_constraint_adjustment(
-            xdg_positioner::ConstraintAdjustment::SlideX | xdg_positioner::ConstraintAdjustment::SlideY,
-        );
+        positioner.set_constraint_adjustment(xdg_positioner::ConstraintAdjustment::SlideX);
+        // Keyboard focus for Esc and the Wi-Fi password while it's open.
+        self.status_layer.set_keyboard_interactivity(KeyboardInteractivity::OnDemand);
+        self.status_layer.commit();
         let surface = self.compositor.create_surface(&self.qh);
         let Ok(popup) = Popup::from_surface(None, &positioner, &self.qh, surface, &self.xdg_shell) else {
             warn!("could not create the quick settings popup");
@@ -775,57 +788,79 @@ impl Shell {
             popup.xdg_popup().grab(&seat, serial);
         }
         popup.wl_surface().commit();
-        let mut q = quick::Quick::new(popup);
-        q.volume = self.status.volume();
-        q.wifi_name = self.status.wifi_name();
-        q.battery = self.status.battery();
-        self.quick = Some(q);
-        self.refresh_quick(Duration::ZERO);
+        self.quick.begin(popup, pill.width());
     }
 
-    /// Re-reads the panel's state on a worker thread after `delay`.
-    fn refresh_quick(&mut self, delay: Duration) {
-        let tx = self.quick_tx.clone();
-        std::thread::spawn(move || {
-            std::thread::sleep(delay);
-            let _ = tx.send(quick::read_state());
-        });
+    /// The popup is gone (collapsed, or dismissed by the compositor).
+    fn quick_gone(&mut self) {
+        self.quick.destroyed();
+        self.status_layer.set_keyboard_interactivity(KeyboardInteractivity::None);
+        self.status_layer.commit();
+        self.draw_status();
     }
 
-    fn quick_effect(&mut self, effect: quick::Effect) {
-        match effect {
-            quick::Effect::None => {}
-            quick::Effect::Redraw => self.draw_quick(),
-            quick::Effect::Run(command) => {
-                ipc::action(niri_ipc::Action::SpawnSh { command });
+    fn quick_act(&mut self, act: quick::Act) {
+        match act {
+            quick::Act::None => {}
+            quick::Act::Redraw => self.draw_quick(),
+            quick::Act::Close => {
+                self.quick.close();
                 self.draw_quick();
-                self.refresh_quick(Duration::from_millis(700));
             }
-            quick::Effect::RunAndClose(command) => {
-                self.quick = None;
+            quick::Act::Spawn(command) => {
                 info!("quick settings: {command}");
                 ipc::action(niri_ipc::Action::SpawnSh { command });
+                self.quick.close();
+                self.draw_quick();
+            }
+            quick::Act::SwitchLayout => {
+                self.status.click(status::Seg::Layout, BTN_LEFT);
             }
         }
     }
 
     fn draw_quick(&mut self) {
         let scale = self.scale;
-        let Some(q) = &mut self.quick else { return };
-        if !q.configured {
+        let Some(open) = &self.quick.open else { return };
+        if !open.configured || open.frame_pending {
+            // Drawn on the next frame callback instead.
             return;
         }
-        let Some(pm) = q.draw(scale) else { return };
+        let header = self.status.render_header(scale, self.quick.header_hover());
+        let Some((pm, panel)) = self.quick.draw(scale, header) else { return };
         let (pw, ph) = (pm.width() as i32, pm.height() as i32);
         let Ok((buffer, canvas)) = self.pool.create_buffer(pw, ph, pw * 4, wl_shm::Format::Abgr8888) else {
             return;
         };
         canvas.copy_from_slice(pm.data());
-        let surface = q.popup.wl_surface();
+        let animating = self.quick.animating();
+        let Some(open) = &mut self.quick.open else { return };
+        let surface = open.popup.wl_surface().clone();
+        // Clicks outside the visible panel fall through (and close it, through the grab).
+        if let Ok(region) = Region::new(&self.compositor) {
+            region.add(panel.left() as i32, panel.top() as i32, panel.width().ceil() as i32, panel.height().ceil() as i32);
+            surface.set_input_region(Some(region.wl_region()));
+        }
         surface.set_buffer_scale(scale as i32);
         surface.damage_buffer(0, 0, pw, ph);
-        let _ = buffer.attach_to(surface);
+        if animating {
+            surface.frame(&self.qh, surface.clone());
+            open.frame_pending = true;
+        }
+        let _ = buffer.attach_to(&surface);
         surface.commit();
+    }
+
+    /// Frame callback for the quick settings popup: advance the animations.
+    fn quick_frame(&mut self) {
+        if let Some(open) = &mut self.quick.open {
+            open.frame_pending = false;
+        }
+        if self.quick.tick() {
+            self.quick_gone();
+        } else {
+            self.draw_quick();
+        }
     }
 
     fn close_menu(&mut self) {
@@ -984,6 +1019,10 @@ impl CompositorHandler for Shell {
     fn transform_changed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: wl_output::Transform) {}
 
     fn frame(&mut self, _: &Connection, _: &QueueHandle<Self>, surface: &wl_surface::WlSurface, _: u32) {
+        if self.quick.open.as_ref().is_some_and(|o| o.popup.wl_surface() == surface) {
+            self.quick_frame();
+            return;
+        }
         if let Some(grid) = &mut self.app_grid {
             if grid.layer.wl_surface() == surface {
                 grid.frame_pending = false;
@@ -1105,8 +1144,9 @@ impl KeyboardHandler for Shell {
     }
 
     fn press_key(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, _: u32, event: KeyEvent) {
-        if self.quick.is_some() && event.keysym == Keysym::Escape {
-            self.quick = None;
+        if self.quick.is_shown() {
+            let act = self.quick.key(event.keysym, event.utf8.as_deref());
+            self.quick_act(act);
             return;
         }
         let Some(grid) = &mut self.app_grid else { return };
@@ -1183,28 +1223,27 @@ impl PointerHandler for Shell {
                     continue;
                 }
             }
-            if let Some(q) = &mut self.quick {
-                if &ev.surface == q.popup.wl_surface() {
-                    let (x, y) = ev.position;
-                    let effect = match ev.kind {
-                        PointerEventKind::Enter { .. } => {
-                            if let Some(p) = &self.pointer {
-                                let _ = p.set_cursor(conn, CursorIcon::Default);
-                            }
-                            q.motion(x, y)
+            if self.quick.open.as_ref().is_some_and(|o| &ev.surface == o.popup.wl_surface()) {
+                let (x, y) = ev.position;
+                let q = &mut self.quick;
+                let act = match ev.kind {
+                    PointerEventKind::Enter { .. } => {
+                        if let Some(p) = &self.pointer {
+                            let _ = p.set_cursor(conn, CursorIcon::Default);
                         }
-                        PointerEventKind::Motion { .. } => q.motion(x, y),
-                        PointerEventKind::Leave { .. } => q.leave(),
-                        PointerEventKind::Press { button: BTN_LEFT, .. } => q.press(x, y),
-                        PointerEventKind::Release { button: BTN_LEFT, .. } => q.release(x, y),
-                        PointerEventKind::Axis { vertical, .. } if vertical.discrete != 0 || vertical.absolute.abs() > 0.5 => {
-                            q.scroll(x, y, vertical.discrete < 0 || vertical.absolute < 0.)
-                        }
-                        _ => quick::Effect::None,
-                    };
-                    self.quick_effect(effect);
-                    continue;
-                }
+                        q.motion(x, y)
+                    }
+                    PointerEventKind::Motion { .. } => q.motion(x, y),
+                    PointerEventKind::Leave { .. } => q.leave(),
+                    PointerEventKind::Press { button: BTN_LEFT, .. } => q.press(x, y),
+                    PointerEventKind::Release { button: BTN_LEFT, .. } => q.release(x, y),
+                    PointerEventKind::Axis { vertical, .. } if vertical.discrete != 0 || vertical.absolute != 0. => {
+                        q.scroll(x, y, vertical.discrete, vertical.absolute)
+                    }
+                    _ => quick::Act::None,
+                };
+                self.quick_act(act);
+                continue;
             }
             if &ev.surface == self.status_layer.wl_surface() {
                 let (x, y) = ev.position;
@@ -1292,9 +1331,9 @@ impl WindowHandler for Shell {
 
 impl PopupHandler for Shell {
     fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, popup: &Popup, _: PopupConfigure) {
-        if let Some(q) = &mut self.quick {
-            if q.popup.wl_surface() == popup.wl_surface() {
-                q.configured = true;
+        if let Some(open) = &mut self.quick.open {
+            if open.popup.wl_surface() == popup.wl_surface() {
+                open.configured = true;
                 self.draw_quick();
                 return;
             }
@@ -1308,8 +1347,8 @@ impl PopupHandler for Shell {
     }
 
     fn done(&mut self, _: &Connection, _: &QueueHandle<Self>, popup: &Popup) {
-        if self.quick.as_ref().is_some_and(|q| q.popup.wl_surface() == popup.wl_surface()) {
-            self.quick = None;
+        if self.quick.open.as_ref().is_some_and(|o| o.popup.wl_surface() == popup.wl_surface()) {
+            self.quick_gone();
             return;
         }
         if self.menu.as_ref().is_some_and(|m| m.popup.wl_surface() == popup.wl_surface()) {
