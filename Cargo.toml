@@ -4,6 +4,7 @@ members = [
     "niri-ipc",
     "niri-visual-tests",
     "lnome-shell",
+    "lnome-monitors",
 ]
 
 [workspace.package]
@@ -81,6 +82,8 @@ libdisplay-info = "0.3.0"
 log = { version = "0.4.29", features = ["max_level_trace", "release_max_level_debug"] }
 niri-config = { version = "26.4.0", path = "niri-config" }
 niri-ipc = { version = "26.4.0", path = "niri-ipc", features = ["clap"] }
+# lnome: monitors.xml layouts, shared with lnome-shell.
+lnome-monitors = { path = "lnome-monitors" }
 ordered-float = "5.3.0"
 pango = { version = "0.21.5", features = ["v1_44"] }
 pangocairo = "0.21.5"
@@ -182,6 +185,8 @@ debug = false
 [profile.dev.package]
 insta.opt-level = 3
 similar.opt-level = 3
+# lnome: the shell draws in software every frame; -O1 made the app grid noticeably slow.
+lnome-shell.opt-level = 2
 
 [package.metadata.generate-rpm]
 version = "26.04"

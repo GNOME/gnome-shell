@@ -29,7 +29,10 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
   - *Status 2026-12-08:* GNOME Settings → Displays works through niri's `org.gnome.Mutter.DisplayConfig`. "Keep Changes"
     (method 2) now saves to `~/.config/lnome/monitors.xml` (mutter format); lnome-shell applies that file, then GNOME's
     own `~/.config/monitors.xml`, at login and on hotplug (matched by model + serial; `--monitor-plan` = dry run,
-    `LNOME_MONITOR_LAYOUT=0` = off). Still missing: mirroring, primary monitor, disabled monitors in saved layouts, night light.
+    `LNOME_MONITOR_LAYOUT=0` = off). Main display ("primary"): from the saved layout,
+    else the laptop panel; Settings shows and changes it (saved as `<primary>`); the dock and top bar live on it and move
+    when it changes (lnome-shell watches `~/.config/lnome/`). Shared parsing: `lnome-monitors/` crate.
+    Still missing: mirroring, disabled monitors in saved layouts, night light.
 - [r] **Night Light** — on/off, sunset-sunrise or manual schedule, temperature
 - [x] **Sound** — output/input device, volume, balance, input level meter, alert sound + volume, **per-app volume**, test speakers, over-amplification
 - [x] **Power** — power profile (power-profiles-daemon), dim screen, blank screen delay, auto suspend (AC/battery), power button action, show battery %, (newer GNOME: battery charge limit)
@@ -78,9 +81,13 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
     middle = new instance, right = menu (windows, New Window, Pin/Unpin, Close), `LNOME_DOCK_AUTOHIDE=0` = always shown.
     Still to do: settings for side/size/delays, drag to reorder, tooltips with app names, glass.
 - [r] App grid ("Show Apps")
-  - *Status 2026-12-08:* v1 in `lnome-shell/src/appgrid.rs` — full-screen overlay on Super+D / Super+A and the dock's
-    ⋮⋮⋮ button (`lnome-shell --toggle-apps`), alphabetical grid of all launchable apps, type to search (name, then ID/command),
-    arrows + Enter, scroll, Esc / click outside to close. Still to do: folders (GNOME app-folders), drag to dock, pages, glass.
+  - *Status 2026-12-08:* v2 in `lnome-shell/src/appgrid.rs` — full-screen overlay on Super+D / Super+A and the dock's
+    ⋮⋮⋮ button (`lnome-shell --toggle-apps`). GNOME layout: pages of 24 with dots, page order from
+    `org.gnome.shell app-picker-layout`, folders from `org.gnome.desktop.app-folders` (3×3 preview, opens as a panel),
+    new apps appended alphabetically. Type to search, arrows/Enter/PgUp/PgDn, wheel or swipe = page, Esc. Hides what
+    GNOME hides (OnlyShowIn/NotShowIn/TryExec) and same-name duplicates (Flatpak + .deb). Icons/names prepared on a
+    worker thread; hover repaints only the changed cells (`LNOME_GRID_DEMO` for test screenshots).
+    Still to do: drag to reorder / make folders (and save back to GNOME's keys), drag to dock, page slide animation, glass.
 - [r] Status area: which stats show (CPU, RAM, GPU, temp, net), refresh rate, position
 - [r] Theme engine: accent, radius, fonts, opacity, glass strength/blur radius/tint, per-surface glass on/off
 - [r] Animations: speed slider, per-animation off
@@ -97,6 +104,9 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 - [x] Power menu: **shutdown, reboot, logout, lock, suspend** (+ hibernate if available) — logind D-Bus
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
 - [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
+  - Owner wants (2026-12-08): profile picture (AccountsService icon, as GNOME), one dot per typed character
+    (character count), wallpaper behind, no keyboard-layout name. Stand-in until then: `resources/lnome-lock`
+    (swaylock with the wallpaper, layout name hidden).
 - [r] Idle handling — dim → blank → lock → suspend (idle-inhibit for video players)
 - [r] Lid close action, low battery warning, **critical battery action** (hibernate/shutdown)
 - [r] Login manager — keep GDM or swap for a lighter greeter (greetd)?

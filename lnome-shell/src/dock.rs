@@ -372,19 +372,6 @@ impl Dock {
     pub fn is_apps_button(&self, index: usize) -> bool {
         index == self.items.len()
     }
-
-    /// Apps for the app grid: everything shown in menus that can be launched.
-    pub fn launchable_apps(&self) -> Vec<crate::appgrid::App> {
-        self.apps
-            .launchable()
-            .map(|e| crate::appgrid::App {
-                id: e.id.clone(),
-                name: e.name.clone(),
-                icon: e.icon.clone(),
-                exec: exec_to_shell(e.exec.as_deref().unwrap_or_default()),
-            })
-            .collect()
-    }
 }
 
 pub(crate) fn paint(color: Color) -> Paint<'static> {

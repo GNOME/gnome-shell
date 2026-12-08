@@ -48,6 +48,7 @@ fn escape(s: &str) -> String {
 }
 
 /// A rendered line of text.
+#[derive(Clone)]
 pub struct Line {
     pub pixmap: Pixmap,
     /// Width in logical pixels.

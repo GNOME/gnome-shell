@@ -17,6 +17,9 @@ use crate::utils::scale::supported_scales;
 pub struct DisplayConfig {
     to_niri: calloop::channel::Sender<HashMap<String, Option<niri_config::Output>>>,
     ipc_outputs: Arc<Mutex<IpcOutputMap>>,
+    /// lnome: the main display as last set from GNOME Settings (connector name). Until then it
+    /// comes from the saved layouts (see `main_display`).
+    primary: Arc<Mutex<Option<String>>>,
 }
 
 #[derive(Serialize, Type)]
@@ -55,7 +58,7 @@ pub struct LogicalMonitorConfiguration {
     y: i32,
     scale: f64,
     transform: u32,
-    _is_primary: bool,
+    is_primary: bool,
     monitors: Vec<(String, String, HashMap<String, OwnedValue>)>,
 }
 
@@ -72,6 +75,7 @@ impl DisplayConfig {
         // Construct the DBus response.
         let mut monitors = Vec::new();
         let mut logical_monitors = Vec::new();
+        let main = self.main_display();
 
         for output in self.ipc_outputs.lock().unwrap().values() {
             // Loosely matches the check in Mutter.
@@ -150,7 +154,7 @@ impl DisplayConfig {
                     y: logical.y,
                     scale: logical.scale,
                     transform,
-                    is_primary: false,
+                    is_primary: main.as_deref() == Some(c.as_str()),
                     monitors: vec![names.clone()],
                     properties: HashMap::new(),
                 });
@@ -180,7 +184,11 @@ impl DisplayConfig {
     ) -> fdo::Result<()> {
         let current_conf = self.ipc_outputs.lock().unwrap();
         let mut new_conf = HashMap::new();
+        let mut primary = None;
         for requested_config in logical_monitor_configs {
+            if requested_config.is_primary {
+                primary = requested_config.monitors.first().map(|m| m.0.clone());
+            }
             if requested_config.monitors.len() > 1 {
                 return Err(zbus::fdo::Error::Failed(
                     "Mirroring is not yet supported".to_owned(),
@@ -248,8 +256,9 @@ impl DisplayConfig {
         // lnome: method 2 is "persistent" (Settings → Displays → Keep Changes). Save it in
         // mutter's format; lnome-shell re-applies it at login and on hotplug (lnome-shell
         // src/monitors.rs).
+        *self.primary.lock().unwrap() = primary.clone();
         if method == 2 {
-            if let Err(err) = save_lnome_monitors_xml(&current_conf, &new_conf) {
+            if let Err(err) = save_lnome_monitors_xml(&current_conf, &new_conf, primary.as_deref()) {
                 warn!("error saving ~/.config/lnome/monitors.xml: {err:?}");
             }
         }
@@ -297,7 +306,24 @@ impl DisplayConfig {
         Self {
             to_niri,
             ipc_outputs,
+            primary: Arc::new(Mutex::new(None)),
         }
+    }
+
+    /// lnome: the main display: as set from Settings in this session if it's still connected,
+    /// else as saved for the connected monitors (lnome's or GNOME's monitors.xml), else the
+    /// laptop panel. lnome-shell puts the dock and top bar there.
+    fn main_display(&self) -> Option<String> {
+        let outputs: HashMap<String, niri_ipc::Output> = self
+            .ipc_outputs
+            .lock()
+            .unwrap()
+            .values()
+            .map(|o| (o.name.clone(), o.clone()))
+            .collect();
+        let set = self.primary.lock().unwrap().clone();
+        set.filter(|p| outputs.contains_key(p))
+            .or_else(|| lnome_monitors::primary(&lnome_monitors::load_layouts(), &outputs))
     }
 }
 
@@ -375,6 +401,7 @@ fn configuration_key(conf: &str) -> Vec<String> {
 fn save_lnome_monitors_xml(
     current: &IpcOutputMap,
     new_conf: &HashMap<String, Option<niri_config::Output>>,
+    primary: Option<&str>,
 ) -> anyhow::Result<()> {
     use std::fmt::Write as _;
 
@@ -389,6 +416,9 @@ fn save_lnome_monitors_xml(
         let scale = o.scale.map_or(1., |s| s.0);
         let _ = writeln!(conf, "    <logicalmonitor>");
         let _ = writeln!(conf, "      <x>{}</x>\n      <y>{}</y>\n      <scale>{scale}</scale>", pos.x, pos.y);
+        if primary == Some(o.name.as_str()) {
+            let _ = writeln!(conf, "      <primary>yes</primary>");
+        }
         let (rotation, flipped) = match o.transform {
             niri_ipc::Transform::Normal => ("normal", false),
             niri_ipc::Transform::_90 => ("left", false),
@@ -430,14 +460,10 @@ fn save_lnome_monitors_xml(
     }
     conf.push_str("  </configuration>\n");
 
-    let dir = crate::utils::expand_home(std::path::Path::new("~/.config/lnome"))?
-        .unwrap_or_else(|| std::path::PathBuf::from(".config/lnome"));
-    let dir = std::env::var_os("XDG_CONFIG_HOME")
-        .filter(|v| !v.is_empty())
-        .map(|v| std::path::PathBuf::from(v).join("lnome"))
-        .unwrap_or(dir);
-    std::fs::create_dir_all(&dir)?;
-    let path = dir.join("monitors.xml");
+    let path = lnome_monitors::lnome_file();
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
 
     // Keep saved configurations for other sets of monitors.
     let key = configuration_key(&conf);

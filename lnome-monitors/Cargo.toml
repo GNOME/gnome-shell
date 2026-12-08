@@ -1,0 +1,12 @@
+[package]
+name = "lnome-monitors"
+version.workspace = true
+authors.workspace = true
+license.workspace = true
+edition.workspace = true
+repository.workspace = true
+description = "lnome: GNOME/mutter monitors.xml layouts, shared by the compositor and lnome-shell."
+publish = false
+
+[dependencies]
+niri-ipc = { path = "../niri-ipc" }

@@ -12,7 +12,13 @@ pub struct AppEntry {
     pub icon: Option<String>,
     pub exec: Option<String>,
     pub wm_class: Option<String>,
+    /// Not shown in menus: `NoDisplay`, `OnlyShowIn`/`NotShowIn` for another desktop, or a
+    /// `TryExec` that isn't installed (the same rules GNOME uses).
     pub no_display: bool,
+    /// freedesktop `Categories` (GNOME app folders can collect apps by category).
+    pub categories: Vec<String>,
+    /// Index of the data dir it came from: lower = higher priority.
+    pub rank: usize,
 }
 
 pub struct AppDb {
@@ -44,9 +50,10 @@ pub fn data_dirs() -> Vec<PathBuf> {
 impl AppDb {
     pub fn load() -> Self {
         let mut found: HashMap<String, AppEntry> = HashMap::new();
-        for dir in data_dirs() {
+        let desktops = current_desktops();
+        for (rank, dir) in data_dirs().into_iter().enumerate() {
             let apps = dir.join("applications");
-            scan(&apps, &apps, &mut found);
+            scan(&apps, &apps, rank, &desktops, &mut found);
         }
         let mut entries: Vec<_> = found.into_values().collect();
         entries.sort_by(|a, b| a.id.cmp(&b.id));
@@ -58,9 +65,23 @@ impl AppDb {
         }
     }
 
-    /// Entries shown in app menus that have something to run.
-    pub fn launchable(&self) -> impl Iterator<Item = &AppEntry> {
-        self.entries.iter().filter(|e| !e.no_display && e.exec.is_some() && !e.name.is_empty())
+    /// Entries shown in app menus that have something to run. When two have the same name (e.g.
+    /// the same app installed as a Flatpak and as a .deb), only the one from the
+    /// highest-priority data dir is listed.
+    pub fn launchable(&self) -> Vec<&AppEntry> {
+        let mut best: HashMap<String, &AppEntry> = HashMap::new();
+        for e in self.entries.iter().filter(|e| !e.no_display && e.exec.is_some() && !e.name.is_empty()) {
+            best.entry(e.name.to_lowercase())
+                .and_modify(|b| {
+                    if (e.rank, &e.id) < (b.rank, &b.id) {
+                        *b = e;
+                    }
+                })
+                .or_insert(e);
+        }
+        let mut out: Vec<_> = best.into_values().collect();
+        out.sort_by(|a, b| a.id.cmp(&b.id));
+        out
     }
 
     pub fn get(&self, id: &str) -> Option<&AppEntry> {
@@ -118,12 +139,12 @@ impl AppDb {
     }
 }
 
-fn scan(root: &Path, dir: &Path, found: &mut HashMap<String, AppEntry>) {
+fn scan(root: &Path, dir: &Path, rank: usize, desktops: &[String], found: &mut HashMap<String, AppEntry>) {
     let Ok(read) = fs::read_dir(dir) else { return };
     for item in read.flatten() {
         let path = item.path();
         if path.is_dir() {
-            scan(root, &path, found);
+            scan(root, &path, rank, desktops, found);
             continue;
         }
         if path.extension().is_none_or(|e| e != "desktop") {
@@ -135,7 +156,7 @@ fn scan(root: &Path, dir: &Path, found: &mut HashMap<String, AppEntry>) {
         if found.contains_key(&id) {
             continue;
         }
-        if let Some(entry) = parse(&path, id.clone()) {
+        if let Some(entry) = parse(&path, id.clone(), rank, desktops) {
             found.insert(id, entry);
         } else {
             found.insert(
@@ -147,13 +168,15 @@ fn scan(root: &Path, dir: &Path, found: &mut HashMap<String, AppEntry>) {
                     exec: None,
                     wm_class: None,
                     no_display: true,
+                    categories: Vec::new(),
+                    rank,
                 },
             );
         }
     }
 }
 
-fn parse(path: &Path, id: String) -> Option<AppEntry> {
+fn parse(path: &Path, id: String, rank: usize, desktops: &[String]) -> Option<AppEntry> {
     let text = fs::read_to_string(path).ok()?;
     let mut in_main = false;
     let mut kv: HashMap<&str, &str> = HashMap::new();
@@ -174,14 +197,42 @@ fn parse(path: &Path, id: String) -> Option<AppEntry> {
         return None;
     }
     let s = |k: &str| kv.get(k).filter(|v| !v.is_empty()).map(|v| v.to_string());
+    let list = |k: &str| -> Vec<String> {
+        kv.get(k).map_or_else(Vec::new, |v| v.split(';').filter(|x| !x.is_empty()).map(str::to_owned).collect())
+    };
+    let ours = |l: &[String]| l.iter().any(|d| desktops.iter().any(|c| c.eq_ignore_ascii_case(d)));
+    let only = list("OnlyShowIn");
+    let wrong_desktop = (!only.is_empty() && !ours(&only)) || ours(&list("NotShowIn"));
+    let missing = kv.get("TryExec").is_some_and(|t| !t.is_empty() && !on_path(t));
     Some(AppEntry {
         name: s("Name").unwrap_or_else(|| id.clone()),
         id,
         icon: s("Icon"),
         exec: s("Exec"),
         wm_class: s("StartupWMClass"),
-        no_display: kv.get("NoDisplay") == Some(&"true"),
+        no_display: kv.get("NoDisplay") == Some(&"true") || wrong_desktop || missing,
+        categories: list("Categories"),
+        rank,
     })
+}
+
+/// `XDG_CURRENT_DESKTOP` split on `:` (lnome runs as `lnome:GNOME`).
+fn current_desktops() -> Vec<String> {
+    std::env::var("XDG_CURRENT_DESKTOP")
+        .unwrap_or_default()
+        .split(':')
+        .filter(|s| !s.is_empty())
+        .map(str::to_owned)
+        .collect()
+}
+
+fn on_path(program: &str) -> bool {
+    use std::os::unix::fs::PermissionsExt;
+    let exe = |p: &Path| fs::metadata(p).is_ok_and(|m| m.is_file() && m.permissions().mode() & 0o111 != 0);
+    if program.contains('/') {
+        return exe(Path::new(program));
+    }
+    std::env::var_os("PATH").is_some_and(|path| std::env::split_paths(&path).any(|d| exe(&d.join(program))))
 }
 
 /// Turns a desktop entry `Exec` line into a shell command: drops field codes like `%U` and

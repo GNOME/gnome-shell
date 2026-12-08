@@ -15,6 +15,7 @@ mod sources;
 mod status;
 mod text;
 
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use smithay_client_toolkit::compositor::{CompositorHandler, CompositorState, Region};
@@ -50,7 +51,7 @@ use smithay_client_toolkit::{
 use tiny_skia::Pixmap;
 use tracing::{debug, info, warn};
 
-use crate::appgrid::{AppGrid, Outcome};
+use crate::appgrid::{AppGrid, Outcome, Prepared};
 use crate::dock::Dock;
 use crate::icons::IconCache;
 use crate::menu::Menu;
@@ -87,8 +88,10 @@ struct Shell {
     keyboard: Option<wl_keyboard::WlKeyboard>,
     /// The app grid while it is open.
     app_grid: Option<AppGrid>,
-    /// Icons for the app grid, kept between openings so reopening is instant.
-    grid_icons: Option<IconCache>,
+    /// The app grid's apps, layout, icons and names, prepared on a worker thread so opening is
+    /// instant. Refreshed in the background after each use.
+    grid_data: Option<Arc<Prepared>>,
+    grid_worker: std::sync::mpsc::Sender<u32>,
 
     // Top status widgets.
     status: Status,
@@ -112,6 +115,8 @@ struct Shell {
     hover: Option<usize>,
     /// Pointer position over the dock surface, to keep the hover right when items change.
     pointer_pos: Option<(f64, f64)>,
+    /// Connector the dock and top bar are on (the main display); `None` = niri's choice.
+    placed_on: Option<String>,
     hide_timer: Option<RegistrationToken>,
     /// Input region currently set: true = whole panel, false = edge strip.
     input_is_panel: Option<bool>,
@@ -191,24 +196,41 @@ fn main() -> anyhow::Result<()> {
     let shm = Shm::bind(&globals, &qh)?;
     let xdg_shell = XdgShell::bind(&globals, &qh)?;
 
-    let surface = compositor.create_surface(&qh);
-    let layer = layer_shell.create_layer_surface(&qh, surface, Layer::Top, Some("lnome-dock"), None);
-    layer.set_anchor(Anchor::LEFT | Anchor::TOP | Anchor::BOTTOM);
-    layer.set_size(dock::SURFACE_W, 0);
-    layer.set_exclusive_zone(0); // auto-hiding: windows go under it
-    layer.set_keyboard_interactivity(KeyboardInteractivity::None);
-    layer.commit();
-
-    let status_layer =
-        layer_shell.create_layer_surface(&qh, compositor.create_surface(&qh), Layer::Top, Some("lnome-status"), None);
-    status_layer.set_anchor(Anchor::TOP | Anchor::LEFT | Anchor::RIGHT);
-    status_layer.set_size(0, status::STRIP_H);
-    let reserve = std::env::var("LNOME_WIDGETS_RESERVE").map_or(true, |v| v != "0");
-    status_layer.set_exclusive_zone(if reserve { status::STRIP_H as i32 } else { 0 });
-    status_layer.set_keyboard_interactivity(KeyboardInteractivity::None);
-    status_layer.commit();
+    // On whichever output niri picks for now; moved to the main display once the outputs are
+    // known (see `place_on`).
+    let layer = dock_layer(&layer_shell, &compositor, &qh, None);
+    let status_layer = status_layer(&layer_shell, &compositor, &qh, None);
 
     let pool = SlotPool::new((dock::SURFACE_W * 1080 * 4) as usize, &shm)?;
+
+    // App grid worker: prepares icons and names off the main thread.
+    let (grid_worker, grid_requests) = std::sync::mpsc::channel::<u32>();
+    let (grid_tx, grid_rx) = channel::channel::<Arc<Prepared>>();
+    std::thread::Builder::new().name("app-grid".into()).spawn(move || {
+        let mut prev: Option<Arc<Prepared>> = None;
+        while let Ok(mut scale) = grid_requests.recv() {
+            // Only the latest request matters.
+            while let Ok(s) = grid_requests.try_recv() {
+                scale = s;
+            }
+            let t = Instant::now();
+            // A fresh icon cache each time: icons of known apps come from `prev`, so the cache
+            // would only keep a second copy of them.
+            let data = Arc::new(appgrid::prepare(scale, prev.as_deref(), &mut IconCache::new()));
+            debug!("app grid prepared in {:?}", t.elapsed());
+            prev = Some(data.clone());
+            if grid_tx.send(data).is_err() {
+                break;
+            }
+        }
+    })?;
+    handle
+        .insert_source(grid_rx, |event, _, shell: &mut Shell| {
+            if let channel::Event::Msg(data) = event {
+                shell.grid_data = Some(data);
+            }
+        })
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
 
     let mut shell = Shell {
         registry: RegistryState::new(&globals),
@@ -226,7 +248,8 @@ fn main() -> anyhow::Result<()> {
         monitor_timer: None,
         keyboard: None,
         app_grid: None,
-        grid_icons: None,
+        grid_data: None,
+        grid_worker,
         status: Status::new(),
         status_layer,
         status_width: 0,
@@ -244,6 +267,7 @@ fn main() -> anyhow::Result<()> {
         frame_pending: false,
         hover: None,
         pointer_pos: None,
+        placed_on: None,
         hide_timer: None,
         input_is_panel: None,
         autohide: std::env::var("LNOME_DOCK_AUTOHIDE").map_or(true, |v| v != "0"),
@@ -311,10 +335,96 @@ fn main() -> anyhow::Result<()> {
         )
         .map_err(|e| anyhow::anyhow!("{e}"))?;
 
+    // GNOME Settings → Displays saves ~/.config/lnome/monitors.xml (via the compositor); a new
+    // main display there moves the dock and top bar.
+    if let Some(dir) = lnome_monitors::lnome_file().parent() {
+        let _ = std::fs::create_dir_all(dir);
+        match watch_dir(dir) {
+            Ok(file) => {
+                let _ = shell.handle.insert_source(
+                    Generic::new(file, Interest::READ, Mode::Level),
+                    |_, file, shell: &mut Shell| {
+                        let mut buf = [0u8; 4096];
+                        let mut hit = false;
+                        while let Ok(n) = std::io::Read::read(&mut &**file, &mut buf) {
+                            if n == 0 {
+                                break;
+                            }
+                            hit |= buf[..n].windows(12).any(|w| w == b"monitors.xml");
+                        }
+                        if hit {
+                            shell.schedule_monitor_layout();
+                        }
+                        Ok(PostAction::Continue)
+                    },
+                );
+            }
+            Err(err) => warn!("cannot watch {dir:?}: {err}"),
+        }
+    }
+
+    // Prepare the app grid a little after login, so the first Super+D is instant too.
+    let _ = shell.handle.insert_source(Timer::from_duration(Duration::from_secs(3)), |_, _, shell: &mut Shell| {
+        let _ = shell.grid_worker.send(shell.scale);
+        TimeoutAction::Drop
+    });
+
     info!("lnome-shell running");
     loop {
         event_loop.dispatch(None, &mut shell)?;
     }
+}
+
+/// inotify on `dir` for files written or renamed into it.
+fn watch_dir(dir: &std::path::Path) -> std::io::Result<std::fs::File> {
+    use std::os::fd::FromRawFd;
+    use std::os::unix::ffi::OsStrExt;
+    let path = std::ffi::CString::new(dir.as_os_str().as_bytes())?;
+    // SAFETY: plain syscalls; the fd is owned by the returned File.
+    unsafe {
+        let fd = libc::inotify_init1(libc::IN_NONBLOCK | libc::IN_CLOEXEC);
+        if fd < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        let file = std::fs::File::from_raw_fd(fd);
+        if libc::inotify_add_watch(fd, path.as_ptr(), libc::IN_CLOSE_WRITE | libc::IN_MOVED_TO) < 0 {
+            return Err(std::io::Error::last_os_error());
+        }
+        Ok(file)
+    }
+}
+
+fn dock_layer(
+    layer_shell: &LayerShell,
+    compositor: &CompositorState,
+    qh: &QueueHandle<Shell>,
+    output: Option<&wl_output::WlOutput>,
+) -> LayerSurface {
+    let surface = compositor.create_surface(qh);
+    let layer = layer_shell.create_layer_surface(qh, surface, Layer::Top, Some("lnome-dock"), output);
+    layer.set_anchor(Anchor::LEFT | Anchor::TOP | Anchor::BOTTOM);
+    layer.set_size(dock::SURFACE_W, 0);
+    layer.set_exclusive_zone(0); // auto-hiding: windows go under it
+    layer.set_keyboard_interactivity(KeyboardInteractivity::None);
+    layer.commit();
+    layer
+}
+
+fn status_layer(
+    layer_shell: &LayerShell,
+    compositor: &CompositorState,
+    qh: &QueueHandle<Shell>,
+    output: Option<&wl_output::WlOutput>,
+) -> LayerSurface {
+    let surface = compositor.create_surface(qh);
+    let layer = layer_shell.create_layer_surface(qh, surface, Layer::Top, Some("lnome-status"), output);
+    layer.set_anchor(Anchor::TOP | Anchor::LEFT | Anchor::RIGHT);
+    layer.set_size(0, status::STRIP_H);
+    let reserve = std::env::var("LNOME_WIDGETS_RESERVE").map_or(true, |v| v != "0");
+    layer.set_exclusive_zone(if reserve { status::STRIP_H as i32 } else { 0 });
+    layer.set_keyboard_interactivity(KeyboardInteractivity::None);
+    layer.commit();
+    layer
 }
 
 /// `$XDG_RUNTIME_DIR/lnome-shell-<wayland display>.sock`
@@ -336,15 +446,50 @@ impl Shell {
             .handle
             .insert_source(Timer::from_duration(Duration::from_secs(1)), |_, _, shell: &mut Shell| {
                 shell.monitor_timer = None;
-                monitors::apply_saved_layout(false);
+                let main = monitors::apply_saved_layout(false);
+                shell.place_on(main, false);
                 TimeoutAction::Drop
             })
             .ok();
     }
 
+    /// Puts the dock and top bar on the output named `name` (like GNOME, they live on the main
+    /// display only), re-creating them if they're elsewhere. `None`: let niri choose.
+    fn place_on(&mut self, name: Option<String>, force: bool) {
+        if name == self.placed_on && !force {
+            return;
+        }
+        let output = match &name {
+            Some(n) => {
+                let found = self
+                    .outputs
+                    .outputs()
+                    .find(|o| self.outputs.info(o).and_then(|i| i.name).as_deref() == Some(n.as_str()));
+                if found.is_none() {
+                    debug!("main display {n} not announced yet");
+                    return; // try again on the next output event
+                }
+                found
+            }
+            None => None,
+        };
+        info!("dock and top bar on {}", name.as_deref().unwrap_or("niri's choice"));
+        self.menu = None;
+        self.layer = dock_layer(&self.layer_shell, &self.compositor, &self.qh, output.as_ref());
+        self.status_layer = status_layer(&self.layer_shell, &self.compositor, &self.qh, output.as_ref());
+        self.configured = false;
+        self.status_configured = false;
+        self.input_is_panel = None;
+        self.frame_pending = false;
+        self.hover = None;
+        self.pointer_pos = None;
+        self.placed_on = name;
+    }
+
     fn toggle_app_grid(&mut self) {
-        if self.app_grid.take().is_some() {
-            return; // dropping it destroys the surface
+        if self.app_grid.is_some() {
+            self.close_app_grid(); // dropping it destroys the surface
+            return;
         }
         self.menu = None;
         let layer = self.layer_shell.create_layer_surface(
@@ -359,40 +504,62 @@ impl Shell {
         layer.set_exclusive_zone(-1); // cover the whole screen, including the status strip
         layer.set_keyboard_interactivity(KeyboardInteractivity::Exclusive);
         layer.commit();
-        self.app_grid = Some(AppGrid::new(layer, self.dock.launchable_apps()));
+        let data = match &self.grid_data {
+            Some(d) if d.scale == self.scale => d.clone(),
+            // Not prepared yet (just after login): do it here, once.
+            _ => {
+                let d = Arc::new(appgrid::prepare(self.scale, None, &mut IconCache::new()));
+                self.grid_data = Some(d.clone());
+                d
+            }
+        };
+        self.app_grid = Some(AppGrid::new(layer, data));
     }
 
-    fn draw_app_grid(&mut self) {
-        let scale = self.scale;
-        let icons = self.grid_icons.get_or_insert_with(IconCache::new);
+    /// Closes the grid and refreshes its data in the background (new apps, changed layout).
+    fn close_app_grid(&mut self) {
+        if self.app_grid.take().is_some() {
+            let _ = self.grid_worker.send(self.scale);
+        }
+    }
+
+    /// Sends the grid's frame to the compositor, at most once per display refresh.
+    fn present_app_grid(&mut self) {
         let Some(grid) = &mut self.app_grid else { return };
-        if !grid.configured || grid.width == 0 {
+        if !grid.configured {
             return;
         }
-        let Some(pm) = grid.draw(scale, icons) else { return };
-        let (pw, ph) = (pm.width(), pm.height());
-        let Ok((buffer, canvas)) =
-            self.pool.create_buffer(pw as i32, ph as i32, pw as i32 * 4, wl_shm::Format::Argb8888)
-        else {
+        if grid.frame_pending {
+            grid.needs_present = true;
+            return;
+        }
+        grid.needs_present = false;
+        let scale = grid.scale();
+        let Some(pm) = grid.frame() else { return };
+        let (pw, ph) = (pm.width() as i32, pm.height() as i32);
+        // ABGR8888 is tiny-skia's RGBA byte order: a plain copy.
+        let Ok((buffer, canvas)) = self.pool.create_buffer(pw, ph, pw * 4, wl_shm::Format::Abgr8888) else {
             return;
         };
-        for (dst, src) in canvas.chunks_exact_mut(4).zip(pm.data().chunks_exact(4)) {
-            dst.copy_from_slice(&[src[2], src[1], src[0], src[3]]);
-        }
-        let surface = grid.layer.wl_surface();
+        canvas.copy_from_slice(pm.data());
+        let surface = grid.layer.wl_surface().clone();
         surface.set_buffer_scale(scale as i32);
-        surface.damage_buffer(0, 0, pw as i32, ph as i32);
-        let _ = buffer.attach_to(surface);
+        for r in grid.take_damage() {
+            surface.damage_buffer(r.x(), r.y(), r.width() as i32, r.height() as i32);
+        }
+        let _ = buffer.attach_to(&surface);
+        surface.frame(&self.qh, surface.clone());
+        grid.frame_pending = true;
         grid.layer.commit();
     }
 
     fn grid_outcome(&mut self, outcome: Outcome) {
         match outcome {
             Outcome::Nothing => {}
-            Outcome::Redraw => self.draw_app_grid(),
-            Outcome::Close => self.app_grid = None,
+            Outcome::Redraw => self.present_app_grid(),
+            Outcome::Close => self.close_app_grid(),
             Outcome::Launch(command) => {
-                self.app_grid = None;
+                self.close_app_grid();
                 info!("launching: {command}");
                 ipc::action(niri_ipc::Action::SpawnSh { command });
             }
@@ -620,7 +787,16 @@ impl CompositorHandler for Shell {
 
     fn transform_changed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: wl_output::Transform) {}
 
-    fn frame(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: u32) {
+    fn frame(&mut self, _: &Connection, _: &QueueHandle<Self>, surface: &wl_surface::WlSurface, _: u32) {
+        if let Some(grid) = &mut self.app_grid {
+            if grid.layer.wl_surface() == surface {
+                grid.frame_pending = false;
+                if grid.needs_present {
+                    self.present_app_grid();
+                }
+                return;
+            }
+        }
         self.frame_pending = false;
         self.draw();
     }
@@ -633,11 +809,14 @@ impl CompositorHandler for Shell {
 impl LayerShellHandler for Shell {
     fn closed(&mut self, _: &Connection, _: &QueueHandle<Self>, layer: &LayerSurface) {
         if self.app_grid.as_ref().is_some_and(|g| g.layer.wl_surface() == layer.wl_surface()) {
-            self.app_grid = None;
+            self.close_app_grid();
             return;
         }
-        info!("layer surface closed by the compositor");
-        std::process::exit(0);
+        // The dock or top bar's output went away: put them back right away (niri's choice) and
+        // on the main display once the new layout is applied.
+        info!("layer surface closed by the compositor; re-creating");
+        self.place_on(None, true);
+        self.schedule_monitor_layout();
     }
 
     fn configure(&mut self, _: &Connection, _: &QueueHandle<Self>, layer: &LayerSurface, cfg: LayerSurfaceConfigure, _: u32) {
@@ -645,7 +824,8 @@ impl LayerShellHandler for Shell {
             if grid.layer.wl_surface() == layer.wl_surface() {
                 (grid.width, grid.height) = cfg.new_size;
                 grid.configured = true;
-                self.draw_app_grid();
+                grid.full();
+                self.present_app_grid();
                 return;
             }
         }
@@ -724,7 +904,7 @@ impl KeyboardHandler for Shell {
     fn leave(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_keyboard::WlKeyboard, surface: &wl_surface::WlSurface, _: u32) {
         // Focus moved elsewhere (e.g. another window was activated): close the grid.
         if self.app_grid.as_ref().is_some_and(|g| g.layer.wl_surface() == surface) {
-            self.app_grid = None;
+            self.close_app_grid();
         }
     }
 
@@ -746,26 +926,22 @@ impl PointerHandler for Shell {
                 if &ev.surface == grid.layer.wl_surface() {
                     let (x, y) = ev.position;
                     let outcome = match ev.kind {
-                        PointerEventKind::Enter { .. } | PointerEventKind::Motion { .. } => {
+                        PointerEventKind::Enter { .. } => {
                             if let Some(p) = &self.pointer {
                                 let _ = p.set_cursor(conn, CursorIcon::Default);
                             }
-                            let hover = grid.hit(x, y);
-                            if std::mem::replace(&mut grid.hover, hover) != hover {
-                                Outcome::Redraw
-                            } else {
-                                Outcome::Nothing
-                            }
+                            grid.pointer_motion(x, y)
                         }
-                        PointerEventKind::Press { button: BTN_LEFT, .. } => match grid.hit(x, y) {
-                            Some(i) => grid.launch(i),
-                            None => Outcome::Close,
-                        },
-                        PointerEventKind::Axis { vertical, .. }
-                            if vertical.discrete != 0 || vertical.absolute.abs() > 0.5 =>
-                        {
-                            if grid.scroll_rows(vertical.discrete > 0 || vertical.absolute > 0.) {
-                                Outcome::Redraw
+                        PointerEventKind::Motion { .. } => grid.pointer_motion(x, y),
+                        PointerEventKind::Press { button: BTN_LEFT, .. } => grid.click(x, y),
+                        PointerEventKind::Axis { vertical, horizontal, .. } => {
+                            // Either direction turns pages; wheels report notches.
+                            let (v, h) = (vertical, horizontal);
+                            let a = if v.absolute.abs() >= h.absolute.abs() { v } else { h };
+                            if a.discrete != 0 {
+                                grid.scroll(a.absolute.signum() * 1., true)
+                            } else if a.absolute != 0. {
+                                grid.scroll(a.absolute, false)
                             } else {
                                 Outcome::Nothing
                             }
