@@ -859,11 +859,17 @@ impl Shell {
         };
         // The pool rounds buffers up (to 64 bytes), so the canvas can be longer than the image.
         canvas[..pm.data().len()].copy_from_slice(pm.data());
+        let dragging = self.quick.dragging();
         let Some(open) = &mut self.quick.open else { return };
         let surface = open.popup.wl_surface().clone();
         // Clicks outside the visible panel fall through (and close it, through the grab).
         if let Ok(region) = Region::new(&self.compositor) {
-            region.add(panel.left() as i32, panel.top() as i32, panel.width().ceil() as i32, panel.height().ceil() as i32);
+            if dragging {
+                // Dragging a slider: keep the pointer even when it overshoots the panel.
+                region.add(0, 0, (pw as u32).div_ceil(scale) as i32, (ph as u32).div_ceil(scale) as i32);
+            } else {
+                region.add(panel.left() as i32, panel.top() as i32, panel.width().ceil() as i32, panel.height().ceil() as i32);
+            }
             surface.set_input_region(Some(region.wl_region()));
         }
         surface.set_buffer_scale(scale as i32);
@@ -1273,6 +1279,10 @@ impl PointerHandler for Shell {
                 };
                 self.quick_act(act);
                 continue;
+            }
+            if matches!(ev.kind, PointerEventKind::Release { button: BTN_LEFT, .. }) && self.quick.end_drag() {
+                // A slider drag that ended outside the panel.
+                self.draw_quick();
             }
             if &ev.surface == self.status_layer.wl_surface() {
                 let (x, y) = ev.position;

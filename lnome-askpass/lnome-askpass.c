@@ -12,6 +12,8 @@
 #include <gtk/gtk.h>
 #include <string.h>
 
+#include "../lnome-common/dialog-style.h"
+
 typedef enum { K_SECRET, K_TEXT, K_YESNO, K_CONFIRM, K_NOTICE } Kind;
 
 typedef struct {
@@ -211,29 +213,11 @@ static GtkWidget *label(const char *text, const char *css, gboolean wrap) {
 	return l;
 }
 
-static const char CSS[] =
-	"window.lnome-askpass { background: #242428; color: #f0f0f5; border-radius: 18px; }"
-	".lnome-askpass .card { padding: 26px 24px 20px 24px; }"
-	".lnome-askpass .icon { color: #f0f0f5; margin-bottom: 4px; }"
-	".lnome-askpass .title { font-size: 17px; font-weight: 700; }"
-	".lnome-askpass .body { color: alpha(#f0f0f5, 0.85); }"
-	".lnome-askpass .detail { color: alpha(#f0f0f5, 0.55); font-size: 12px; font-family: monospace; }"
-	".lnome-askpass .error { color: #ff7b63; font-weight: 600; }"
-	".lnome-askpass entry, .lnome-askpass passwordentry { background: alpha(white, 0.08); color: #f0f0f5;"
-	"  border: none; border-radius: 10px; min-height: 40px; padding: 0 12px; box-shadow: none; outline: none; }"
-	".lnome-askpass entry:focus-within, .lnome-askpass passwordentry:focus-within {"
-	"  box-shadow: inset 0 0 0 2px #3584e4; }"
-	".lnome-askpass button { background: alpha(white, 0.10); color: #f0f0f5; border: none; border-radius: 999px;"
-	"  min-height: 40px; font-weight: 600; box-shadow: none; outline: none; }"
-	".lnome-askpass button:hover { background: alpha(white, 0.16); }"
-	".lnome-askpass button:focus-visible { box-shadow: inset 0 0 0 2px alpha(#3584e4, 0.8); }"
-	".lnome-askpass button.suggested-action { background: #3584e4; color: white; }"
-	".lnome-askpass button.suggested-action:hover { background: #4a92e8; }";
 
 static void activate(GtkApplication *gapp, gpointer _) {
 	g_object_set(gtk_settings_get_default(), "gtk-application-prefer-dark-theme", TRUE, NULL);
 	GtkCssProvider *css = gtk_css_provider_new();
-	gtk_css_provider_load_from_data(css, CSS, -1);
+	gtk_css_provider_load_from_data(css, LNOME_DIALOG_CSS, -1);
 	gtk_style_context_add_provider_for_display(gdk_display_get_default(), GTK_STYLE_PROVIDER(css),
 		GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 	g_object_unref(css);
@@ -244,7 +228,7 @@ static void activate(GtkApplication *gapp, gpointer _) {
 	gtk_window_set_decorated(GTK_WINDOW(win), FALSE);
 	gtk_window_set_resizable(GTK_WINDOW(win), FALSE);
 	gtk_window_set_default_size(GTK_WINDOW(win), 400, -1);
-	gtk_widget_add_css_class(win, "lnome-askpass");
+	gtk_widget_add_css_class(win, "lnome-dialog");
 
 	GtkWidget *card = gtk_box_new(GTK_ORIENTATION_VERTICAL, 10);
 	gtk_widget_add_css_class(card, "card");

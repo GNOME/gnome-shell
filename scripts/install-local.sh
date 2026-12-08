@@ -44,6 +44,11 @@ cmake -S "$REPO/lnome-askpass" -B "$TARGET/lnome-askpass" -G Ninja >/dev/null
 ninja -C "$TARGET/lnome-askpass"
 install -m755 "$TARGET/lnome-askpass/lnome-askpass" "$BIN/.lnome-askpass.new" && mv -f "$BIN/.lnome-askpass.new" "$BIN/lnome-askpass"
 
+echo "==> lnome-dialogs (C/GTK4): polkit agent, logout inhibitors, Log Out / Power Off dialog"
+cmake -S "$REPO/lnome-dialogs" -B "$TARGET/lnome-dialogs" -G Ninja >/dev/null
+ninja -C "$TARGET/lnome-dialogs"
+install -m755 "$TARGET/lnome-dialogs/lnome-dialogs" "$BIN/.lnome-dialogs.new" && mv -f "$BIN/.lnome-dialogs.new" "$BIN/lnome-dialogs"
+
 # Do Not Disturb (quick settings) = mako's "do-not-disturb" mode. Only written if you have no mako config.
 MAKO="${XDG_CONFIG_HOME:-$HOME/.config}/mako/config"
 if [ ! -e "$MAKO" ]; then

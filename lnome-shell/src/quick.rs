@@ -5,8 +5,8 @@
 //! - Volume (with an output-device submenu) and brightness sliders, continuous while dragging.
 //! - Tiles: Wi-Fi (network list, password entry), Bluetooth (paired devices), Airplane Mode,
 //!   Dark Style, Power Mode (profiles), Do Not Disturb.
-//! - Settings, Lock, and Power (Suspend, Restart…, Power Off…, Log Out… — the last three ask for
-//!   a second click).
+//! - Settings, Lock, and Power (Suspend, Restart…, Power Off…, Log Out… — the last three open
+//!   lnome-dialogs' End Session dialog).
 //!
 //! Everything slow happens on worker threads: the state is read over D-Bus/sysfs (a few ms per
 //! source) when the shell starts and whenever the panel opens, and the last known state is shown
@@ -281,7 +281,6 @@ pub struct Quick {
     bt_busy: Option<String>,
     sub_error: Option<String>,
     entry: Option<Entry>,
-    confirm: Option<(usize, Instant)>,
 
     // Animation.
     open_p: f32,
@@ -327,7 +326,6 @@ impl Quick {
             bt_busy: None,
             sub_error: None,
             entry: None,
-            confirm: None,
             open_p: 0.,
             open_target: 0.,
             sub: None,
@@ -380,7 +378,6 @@ impl Quick {
         self.sub_h = 0.;
         self.entry = None;
         self.sub_error = None;
-        self.confirm = None;
         self.hover = None;
         self.hover_amt.clear();
         self.drag = None;
@@ -586,10 +583,24 @@ impl Quick {
     }
 
     pub fn leave(&mut self) -> Act {
-        if self.drag.is_none() && self.hover.take().is_some() {
+        // The button release may never reach us once the pointer is elsewhere: end a drag here
+        // (the slider keeps its last value) instead of sticking to the pointer afterwards.
+        let ended = self.end_drag();
+        if self.hover.take().is_some() || ended {
             return Act::Redraw;
         }
         Act::None
+    }
+
+    /// Whether a slider is being dragged (the whole popup then takes pointer input).
+    pub fn dragging(&self) -> bool {
+        self.drag.is_some()
+    }
+
+    /// Ends a slider drag without moving it (button released outside the panel).
+    pub fn end_drag(&mut self) -> bool {
+        self.pressed = None;
+        self.drag.take().is_some()
     }
 
     pub fn press(&mut self, x: f64, y: f64) -> Act {
@@ -719,7 +730,6 @@ impl Quick {
 
     fn toggle_sub(&mut self, sub: Sub) -> Act {
         self.sub_error = None;
-        self.confirm = None;
         if self.sub == Some(sub) {
             self.sub = None;
         } else {
@@ -831,18 +841,14 @@ impl Quick {
                 Act::Redraw
             }
             Sub::Power => {
-                // Suspend at once; the others want a second click within 6 s.
-                let confirmed = self.confirm.is_some_and(|(r, t)| r == i && t.elapsed() < Duration::from_secs(6));
-                if i != 0 && !confirmed {
-                    self.confirm = Some((i, Instant::now()));
-                    return Act::Redraw;
-                }
+                // Suspend at once; the others open lnome-dialogs' End Session dialog (60 s
+                // countdown, apps with unsaved work).
                 Act::Spawn(
                     match i {
                         0 => "systemctl suspend",
-                        1 => "systemctl reboot",
-                        2 => "systemctl poweroff",
-                        _ => "niri msg action quit --skip-confirmation",
+                        1 => "lnome-dialogs --end-session restart",
+                        2 => "lnome-dialogs --end-session power-off",
+                        _ => "lnome-dialogs --end-session log-out",
                     }
                     .into(),
                 )
@@ -1036,21 +1042,20 @@ impl Quick {
             }
             Sub::Power => {
                 let items = [
-                    ("media-playback-pause-symbolic", "Suspend", ""),
-                    ("system-reboot-symbolic", "Restart…", "Click again to restart"),
-                    ("system-shutdown-symbolic", "Power Off…", "Click again to power off"),
-                    ("system-log-out-symbolic", "Log Out…", "Click again to log out"),
+                    ("media-playback-pause-symbolic", "Suspend"),
+                    ("system-reboot-symbolic", "Restart…"),
+                    ("system-shutdown-symbolic", "Power Off…"),
+                    ("system-log-out-symbolic", "Log Out…"),
                 ];
-                for (i, (icon, label, confirm)) in items.into_iter().enumerate() {
-                    let asking = self.confirm.is_some_and(|(r, t)| r == i && t.elapsed() < Duration::from_secs(6));
+                for (i, (icon, label)) in items.into_iter().enumerate() {
                     rows.push(Row::Item {
                         icon: icon.into(),
-                        label: if asking { confirm } else { label }.into(),
+                        label: label.into(),
                         check: false,
                         lock: false,
                         right: None,
                         hit: Hit::Row(sub, i),
-                        danger: asking,
+                        danger: false,
                     });
                 }
                 ("Power Off / Log Out", "system-shutdown-symbolic".into(), rows)

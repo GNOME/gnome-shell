@@ -300,7 +300,9 @@ environment {
 // lnome-shell part over time; until then, comment out any you don't want.
 spawn-at-startup "lnome-wallpaper"          // GNOME's wallpaper, via swaybg
 spawn-at-startup "mako"                     // notifications
-spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1" // password prompts
+// Admin password prompts (polkit agent), apps' "unsaved work" logout inhibitors and the
+// Log Out / Restart / Power Off dialog. Replaces polkit-gnome-authentication-agent-1.
+spawn-at-startup "lnome-dialogs" "--service"
 // lnome: SSH agent (git push etc.; SSH_AUTH_SOCK already points here). gnome-session starts it in
 // GNOME; systemd's autostart skips that entry. Debian 12 workaround #9.
 spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=ssh"
@@ -373,10 +375,10 @@ window-rule {
     open-floating true
 }
 
-// lnome: the ssh/git password prompt (lnome-askpass): centred, rounded, never in screenshots or
-// screencasts.
+// lnome: system dialogs (lnome-askpass, lnome-dialogs: passwords, Log Out / Power Off): centred,
+// rounded, never in screenshots or screencasts.
 window-rule {
-    match app-id=r#"^dev\.lnome\.Askpass$"#
+    match app-id=r#"^dev\.lnome\.(Askpass|Dialogs)"#
     open-floating true
     open-focused true
     geometry-corner-radius 18

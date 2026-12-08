@@ -135,7 +135,13 @@ dock side/size, the cost view.
     To do: niri sends layer-shell popups frame callbacks only ~1/s (worked around in the shell; fix in niri).
     Still to do: hidden/enterprise Wi-Fi (goes to GNOME Settings), Bluetooth pairing, hibernate,
     inhibitor dialog, keyboard navigation of the tiles, the Wi-Fi password is briefly on nmcli's command line.
-- [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
+- [x] "Apps are blocking logout" inhibitor dialog + 60s countdown — *2026-12-08:* `lnome-dialogs` owns
+  `org.gnome.SessionManager` (Inhibit/Uninhibit/IsInhibited/GetInhibitors, inhibitor objects, RegisterClient stub,
+  Logout/Reboot/Shutdown, so GTK apps, the portals and `gnome-session-quit` work). Log Out / Restart / Power Off
+  (quick settings → Power, `lnome-dialogs --end-session …`): 60 s countdown; while apps hold logout inhibitors
+  (and, for Restart/Power Off, logind "block" shutdown inhibitors) it lists them (icon, name, reason), stops the
+  countdown and offers "… Anyway"; the countdown resumes when they finish. Inhibitors vanish with their app.
+  To do: idle (8) / suspend (4) inhibitors aren't passed on to swayidle yet.
 - [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
   - Owner wants (2026-12-08): profile picture (AccountsService icon, as GNOME), one dot per typed character
     (character count), wallpaper behind, no keyboard-layout name.
@@ -151,14 +157,20 @@ dock side/size, the cost view.
 - [r] Login manager — keep GDM or swap for a lighter greeter (greetd)?
 
 ### Dialogs the shell owns
-- [r/x] **polkit authentication dialog** (sudo-style GUI prompts — without it many apps silently fail)
+- [x] **polkit authentication dialog** (sudo-style GUI prompts — without it many apps silently fail) —
+  *2026-12-08:* `lnome-dialogs` is the polkit agent (replaces polkit-gnome): registers for the session over the
+  system bus, runs polkit's setuid `polkit-agent-helper-1` (PAM; the password goes straight to its stdin), only
+  accepts calls from polkitd. Avatar + name, admin picker when several users may authenticate, PAM info/error
+  text (fingerprint prompts), retry on a wrong password.
 - [r/x]  **Wi-Fi / VPN password prompt** (NetworkManager secret agent)
-- [ ] **gnome-keyring unlock prompt**
+- [ ] **gnome-keyring unlock prompt** — still gcr-prompter (GTK3). lnome version needs `libgcr-3-dev`
+  (the prompter protocol encrypts the secret; not worth re-implementing).
 - [x] **SSH / git password prompt** (ssh-askpass) — *2026-12-08:* `lnome-askpass` (C/GTK4), set as
   `SSH_ASKPASS` in config.kdl (Debian's `/usr/bin/ssh-askpass` was KDE's ksshaskpass, which starts KDE Wallet
   and looks foreign). Plain-language prompts for key passphrases (+ "wrong passphrase"), login passwords, unknown
   host keys (fingerprint shown), agent confirm, security-key touch/PIN, git https username/password. Floating,
-  centred, lnome look, blocked out of screenshots/screencasts. To do: same look for the polkit prompt (polkit-gnome, GTK3).
+  centred, lnome look, blocked out of screenshots/screencasts. Shares its style with lnome-dialogs
+  (`lnome-common/dialog-style.h`).
 - [r/x] Bluetooth pairing PIN confirm
 - [x] Display "keep these settings?" revert dialog
 - [r/x] Screen-share picker (portal: which window/monitor to share in Discord/browser)
