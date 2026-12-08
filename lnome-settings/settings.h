@@ -17,7 +17,8 @@ typedef enum {
 	OPT_BOOL,
 	OPT_INT,
 	OPT_DOUBLE,
-	OPT_COLOR, // "#rrggbb" or "#rrggbbaa"
+	OPT_COLOR,  // "#rrggbb" or "#rrggbbaa"
+	OPT_CHOICE, // one of `choices`
 } OptType;
 
 typedef struct {
@@ -31,7 +32,13 @@ typedef struct {
 	const char *unit;     // shown after numbers, may be NULL
 	const char *section;  // heading of the box it's shown in
 	const char *depends;  // "group.key" of a bool that must be on for this row to be usable
+	// OPT_CHOICE: "id=Label|id=Label|…". A label with a '%' is a strftime format, shown
+	// formatted with the current time (date formats show today's date).
+	const char *choices;
 } Option;
+
+// OPT_CHOICE: the ids and labels (g_strfreev both).
+void settings_choices(const Option *o, char ***ids, char ***labels);
 
 extern const Option OPTIONS[];
 extern const size_t N_OPTIONS;

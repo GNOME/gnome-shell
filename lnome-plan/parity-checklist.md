@@ -121,6 +121,13 @@ dock side/size, the cost view.
     Restart…, Power Off…, Log Out…, second click within 6 s confirms). State comes from D-Bus/sysfs on a
     worker thread (≈50 ms), cached, so opening is instant; slider commands are coalesced.
     `lnome-shell --toggle-quick [wifi|bluetooth|output|profile|power]` for tests.
+    v2.1: a click only acts if press and release hit the same control (the opening click no longer closes it);
+    sliders keep the grab offset; the panel is paced by a 16 ms timer, because niri sends layer-shell popups
+    frame callbacks only about once a second.
+  - *Status 2026-12-08:* **Top bar content** is configurable in lnome Settings → Top Bar: time (24h/12h,
+    seconds), date (on/off, 8 formats incl. numeric/ISO/US/"weekday"/"day month"), and per segment of the status
+    pill: layout, volume (+%), network (+name), battery (+%, +time left), CPU %, RAM %, disk % of / (off by
+    default; sampled every 2 s, disk every 30 s, fixed width so the pill doesn't jiggle).
     Still to do: hidden/enterprise Wi-Fi (goes to GNOME Settings), Bluetooth pairing, hibernate,
     inhibitor dialog, keyboard navigation of the tiles, the Wi-Fi password is briefly on nmcli's command line.
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown

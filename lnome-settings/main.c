@@ -203,6 +203,20 @@ static void on_color(GObject *btn, GParamSpec *ps, gpointer data) {
 	changed(o);
 }
 
+static void on_choice(GObject *dd, GParamSpec *ps, gpointer data) {
+	(void)ps;
+	const Option *o = data;
+	char **ids, **labels;
+	settings_choices(o, &ids, &labels);
+	guint i = gtk_drop_down_get_selected(GTK_DROP_DOWN(dd));
+	if (i < g_strv_length(ids)) {
+		g_key_file_set_string(app.kf, o->group, o->key, ids[i]);
+		changed(o);
+	}
+	g_strfreev(ids);
+	g_strfreev(labels);
+}
+
 static GdkRGBA parse_hex(const char *hex) {
 	GdkRGBA c = {0, 0, 0, 1};
 	size_t n = strlen(hex);
@@ -266,6 +280,19 @@ static GtkWidget *option_row(const Option *o) {
 			gtk_widget_add_css_class(u, "dim-label");
 			gtk_box_append(GTK_BOX(control), u);
 		}
+		break;
+	}
+	case OPT_CHOICE: {
+		char **ids, **labels;
+		settings_choices(o, &ids, &labels);
+		control = gtk_drop_down_new_from_strings((const char *const *)labels);
+		g_autofree char *cur = settings_get_string(app.kf, o->group, o->key);
+		for (guint i = 0; ids[i]; i++)
+			if (!g_strcmp0(ids[i], cur))
+				gtk_drop_down_set_selected(GTK_DROP_DOWN(control), i);
+		g_signal_connect(control, "notify::selected", G_CALLBACK(on_choice), (gpointer)o);
+		g_strfreev(ids);
+		g_strfreev(labels);
 		break;
 	}
 	case OPT_COLOR: {

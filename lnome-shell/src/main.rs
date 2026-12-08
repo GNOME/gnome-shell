@@ -367,6 +367,17 @@ fn main() -> anyhow::Result<()> {
             TimeoutAction::ToDuration(Duration::from_secs(next as u64))
         })
         .map_err(|e| anyhow::anyhow!("{e}"))?;
+    // CPU / RAM / disk in the status pill (when turned on in lnome Settings).
+    shell
+        .handle
+        .insert_source(Timer::from_duration(Duration::from_secs(2)), |_, _, shell: &mut Shell| {
+            if shell.status.refresh_stats() {
+                shell.draw_status();
+                shell.draw_quick();
+            }
+            TimeoutAction::ToDuration(Duration::from_secs(2))
+        })
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
     shell
         .handle
         .insert_source(Timer::from_duration(Duration::from_secs(30)), |_, _, shell: &mut Shell| {
@@ -821,19 +832,24 @@ impl Shell {
 
     fn draw_quick(&mut self) {
         let scale = self.scale;
-        let Some(open) = &self.quick.open else { return };
-        if !open.configured || open.frame_pending {
-            // Drawn on the next frame callback instead.
+        let Some(open) = &mut self.quick.open else { return };
+        if !open.configured {
             return;
         }
+        if open.frame_pending {
+            // At most one draw per frame: pointer motion can come far faster than that.
+            open.dirty = true;
+            return;
+        }
+        let started = Instant::now();
         let header = self.status.render_header(scale, self.quick.header_hover());
         let Some((pm, panel)) = self.quick.draw(scale, header) else { return };
+        debug!("quick settings drawn in {:?}", started.elapsed());
         let (pw, ph) = (pm.width() as i32, pm.height() as i32);
         let Ok((buffer, canvas)) = self.pool.create_buffer(pw, ph, pw * 4, wl_shm::Format::Abgr8888) else {
             return;
         };
         canvas.copy_from_slice(pm.data());
-        let animating = self.quick.animating();
         let Some(open) = &mut self.quick.open else { return };
         let surface = open.popup.wl_surface().clone();
         // Clicks outside the visible panel fall through (and close it, through the grab).
@@ -843,22 +859,30 @@ impl Shell {
         }
         surface.set_buffer_scale(scale as i32);
         surface.damage_buffer(0, 0, pw, ph);
-        if animating {
-            surface.frame(&self.qh, surface.clone());
-            open.frame_pending = true;
-        }
+        // The next draw waits one display frame (60 Hz). Paced by a timer rather than frame
+        // callbacks: niri sends layer-shell popups frame callbacks only about once a second.
+        open.frame_pending = true;
+        open.dirty = false;
+        let epoch = self.quick.epoch();
+        let _ = self.handle.insert_source(Timer::from_duration(Duration::from_millis(16)), move |_, _, shell: &mut Shell| {
+            if shell.quick.epoch() == epoch {
+                shell.quick_frame();
+            }
+            TimeoutAction::Drop
+        });
         let _ = buffer.attach_to(&surface);
         surface.commit();
     }
 
-    /// Frame callback for the quick settings popup: advance the animations.
+    /// One display frame after a draw: advance the animations, draw again if needed.
     fn quick_frame(&mut self) {
-        if let Some(open) = &mut self.quick.open {
-            open.frame_pending = false;
-        }
-        if self.quick.tick() {
+        let Some(open) = &mut self.quick.open else { return };
+        open.frame_pending = false;
+        let dirty = open.dirty;
+        let animating = self.quick.animating();
+        if animating && self.quick.tick() {
             self.quick_gone();
-        } else {
+        } else if animating || dirty {
             self.draw_quick();
         }
     }
@@ -1019,10 +1043,6 @@ impl CompositorHandler for Shell {
     fn transform_changed(&mut self, _: &Connection, _: &QueueHandle<Self>, _: &wl_surface::WlSurface, _: wl_output::Transform) {}
 
     fn frame(&mut self, _: &Connection, _: &QueueHandle<Self>, surface: &wl_surface::WlSurface, _: u32) {
-        if self.quick.open.as_ref().is_some_and(|o| o.popup.wl_surface() == surface) {
-            self.quick_frame();
-            return;
-        }
         if let Some(grid) = &mut self.app_grid {
             if grid.layer.wl_surface() == surface {
                 grid.frame_pending = false;
@@ -1258,7 +1278,7 @@ impl PointerHandler for Shell {
                         }
                     }
                     PointerEventKind::Press { button, serial, .. } => match hover {
-                        Some(status::Seg::Volume | status::Seg::Network | status::Seg::Battery) if button == BTN_LEFT => {
+                        Some(seg) if button == BTN_LEFT && !matches!(seg, status::Seg::Layout | status::Seg::Clock) => {
                             self.toggle_quick(Some(serial));
                         }
                         Some(seg) => self.status.click(seg, button),

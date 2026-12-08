@@ -256,12 +256,15 @@ pub struct Open {
     pub popup: Popup,
     pub configured: bool,
     pub frame_pending: bool,
+    /// A redraw was asked for while waiting for the frame callback.
+    pub dirty: bool,
     /// The status pill's width (the header).
     pill_w: f32,
 }
 
 pub struct Quick {
     pub open: Option<Open>,
+    epoch: u64,
     jobs: mpsc::Sender<Job>,
     /// Bumped on every local change; older state reads are ignored.
     gen: u64,
@@ -291,6 +294,12 @@ pub struct Quick {
     hover_amt: HashMap<Hit, f32>,
     tile_on: HashMap<Tile, f32>,
     drag: Option<(Slider, Rect)>,
+    /// What the button went down on. A click counts only if it is released on the same thing:
+    /// the click on the pill that opens the panel is released over the header, which must not
+    /// close it again.
+    pressed: Option<Hit>,
+    /// Knob centre minus the pointer when the drag started on the knob.
+    drag_offset: f32,
     last_tick: Option<Instant>,
 
     hits: Vec<(Rect, Hit)>,
@@ -303,6 +312,7 @@ impl Quick {
     pub fn new(jobs: mpsc::Sender<Job>) -> Self {
         let q = Self {
             open: None,
+            epoch: 0,
             jobs,
             gen: 0,
             state: QState::default(),
@@ -327,6 +337,8 @@ impl Quick {
             hover_amt: HashMap::new(),
             tile_on: HashMap::new(),
             drag: None,
+            pressed: None,
+            drag_offset: 0.,
             last_tick: None,
             hits: Vec::new(),
             tracks: HashMap::new(),
@@ -353,8 +365,14 @@ impl Quick {
         (WIDTH.max(pill_w).ceil() as i32, (base + sub).ceil() as i32)
     }
 
+    /// Changes every time the panel opens (timers from an earlier opening are ignored).
+    pub fn epoch(&self) -> u64 {
+        self.epoch
+    }
+
     pub fn begin(&mut self, popup: Popup, pill_w: f32) {
-        self.open = Some(Open { popup, configured: false, frame_pending: false, pill_w });
+        self.epoch += 1;
+        self.open = Some(Open { popup, configured: false, frame_pending: false, dirty: false, pill_w });
         self.open_p = 0.;
         self.open_target = 1.;
         self.sub = None;
@@ -366,6 +384,7 @@ impl Quick {
         self.hover = None;
         self.hover_amt.clear();
         self.drag = None;
+        self.pressed = None;
         self.last_tick = None;
         for t in TILES {
             let on = self.tile_state(t).0;
@@ -574,7 +593,20 @@ impl Quick {
     }
 
     pub fn press(&mut self, x: f64, y: f64) -> Act {
-        if let Some((rect, Hit::Slider(s))) = self.hit(x, y) {
+        let hit = self.hit(x, y);
+        self.pressed = hit.map(|(_, h)| h);
+        if let Some((rect, Hit::Slider(s))) = hit {
+            self.drag_offset = 0.;
+            if let Some(track) = self.tracks.get(&s) {
+                let value = match s {
+                    Slider::Volume => if self.muted { 0. } else { self.vol_shown },
+                    Slider::Brightness => self.bright_shown,
+                };
+                let knob_x = track.left() + track.width() * value;
+                if (knob_x - x as f32).abs() <= 14. {
+                    self.drag_offset = knob_x - x as f32;
+                }
+            }
             self.drag = Some((s, rect));
             self.set_slider(s, rect, x);
             return Act::Redraw;
@@ -587,7 +619,11 @@ impl Quick {
             self.set_slider(slider, track, x);
             return Act::Redraw;
         }
+        let pressed = self.pressed.take();
         let Some((_, hit)) = self.hit(x, y) else { return Act::None };
+        if pressed != Some(hit) {
+            return Act::None;
+        }
         self.click(hit)
     }
 
@@ -635,7 +671,7 @@ impl Quick {
 
     fn set_slider(&mut self, slider: Slider, _grab: Rect, x: f64) {
         let Some(inner) = self.tracks.get(&slider).copied() else { return };
-        let v = ((x as f32 - inner.left()) / inner.width()).clamp(0., 1.);
+        let v = ((x as f32 + self.drag_offset - inner.left()) / inner.width()).clamp(0., 1.);
         self.apply_slider(slider, v, false);
     }
 
@@ -1040,40 +1076,55 @@ impl Quick {
         let t = Transform::from_scale(s, s);
         let e = ease_out_cubic(self.open_p);
 
-        // Body into its own pixmap, then clipped to the (growing) panel and faded in.
-        let mut body = Pixmap::new((pw * s) as u32, (ph * s) as u32)?;
-        self.hits.clear();
-        let full_h = self.draw_body(&mut body, s, pw).min(ph);
-
+        let full_h = self.body_height().min(ph);
         let pill = rect(pw - pill_w, 0., pill_w, HEADER_H);
         let full = rect(0., 0., pw, full_h);
         let panel = lerp_rect(pill, full, e);
         let radius = HEADER_H / 2. + (22. - HEADER_H / 2.) * e;
         let path = rounded_rect(panel, radius);
         pm.fill_path(&path, &paint(Color::from_rgba8(38, 38, 44, 250)), FillRule::Winding, t, None);
+        self.hits.clear();
         let alpha = ((e - 0.35) / 0.65).clamp(0., 1.);
-        if alpha > 0. {
+        if e >= 1. {
+            // Fully open: the body fits the panel, no clipping needed.
+            self.draw_body(&mut pm, s, pw);
+        } else if alpha > 0. {
+            // Growing or shrinking: body into its own pixmap, clipped to the panel, faded.
+            let mut body = Pixmap::new((pw * s) as u32, (ph * s) as u32)?;
+            self.draw_body(&mut body, s, pw);
             if let Some(mut mask) = Mask::new(pm.width(), pm.height()) {
                 mask.fill_path(&path, FillRule::Winding, true, t);
                 let dy = ((1. - e) * -10. * s).round() as i32;
                 pm.draw_pixmap(0, dy, body.as_ref(), &PixmapPaint { opacity: alpha, ..Default::default() }, Transform::identity(), Some(&mask));
             }
+        }
+        if alpha > 0. {
             let stroke = Stroke { width: 1., ..Default::default() };
             pm.stroke_path(&path, &paint(Color::from_rgba8(255, 255, 255, (18. * alpha) as u8)), &stroke, t, None);
         }
-        if alpha < 0.9 || self.open_target == 0. {
-            self.hits.clear(); // nothing clickable while it opens or closes
+        if alpha < 0.3 || self.open_target == 0. {
+            self.hits.clear(); // nothing clickable until it's visible, or once it's closing
         }
 
         // The pill's contents stay put: they are the header.
         if let Some((hpm, segs)) = header {
-            let x = pw - pill_w;
+            let x = pw - hpm.width() as f32 / s;
             blit(&mut pm, &hpm, x, 0., s, 1.);
             for (r, seg) in segs {
                 self.hits.push((rect(r.left() + x, r.top(), r.width(), r.height()), Hit::Header(seg)));
             }
         }
         Some((pm, panel))
+    }
+
+    /// The panel's height as `draw_body` lays it out.
+    fn body_height(&self) -> f32 {
+        let sliders = if self.state.brightness.is_some() { 2. } else { 1. };
+        let sub = match self.sub_shown {
+            Some(sub) if self.sub_h >= 0.5 => self.sub_h.min(self.sub_height(sub)),
+            _ => 0.,
+        };
+        TOP + sliders * SLIDER_H + 8. + 3. * TILE_H + 2. * GAP + 14. + BUTTON + sub + PAD
     }
 
     fn hov(&self, h: Hit) -> f32 {
@@ -1242,11 +1293,8 @@ impl Quick {
             // A darker shade marks the arrow as its own button (as in GNOME); clipped to the tile.
             let shade = (30. * on + 24. * ha + if open { 22. } else { 0. }) as u8;
             if shade > 0 {
-                if let Some(mut mask) = Mask::new(pm.width(), pm.height()) {
-                    mask.fill_path(&rounded_rect(r, TILE_H / 2.), FillRule::Winding, true, t);
-                    let c = if on > 0.5 { Color::from_rgba8(0, 0, 0, shade) } else { Color::from_rgba8(255, 255, 255, shade) };
-                    pm.fill_rect(arrow, &paint(c), t, Some(&mask));
-                }
+                let c = if on > 0.5 { Color::from_rgba8(0, 0, 0, shade) } else { Color::from_rgba8(255, 255, 255, shade) };
+                pm.fill_path(&right_rounded(arrow, TILE_H / 2.), &paint(c), FillRule::Winding, t, None);
             }
             icon_at(pm, &mut self.icons, if open { "go-down-symbolic" } else { "go-next-symbolic" }, arrow.left() + (ARROW_W - 16.) / 2. - 3., r.top() + (TILE_H - 16.) / 2., 16., s, 1.);
             self.hits.push((arrow, Hit::Arrow(sub)));
@@ -1426,6 +1474,22 @@ fn signal_icon(signal: u8) -> &'static str {
         60..=79 => "network-wireless-signal-good-symbolic",
         _ => "network-wireless-signal-excellent-symbolic",
     }
+}
+
+/// A rect with only its right corners rounded (the arrow half of a tile).
+fn right_rounded(r: Rect, radius: f32) -> tiny_skia::Path {
+    let rad = radius.min(r.width()).min(r.height() / 2.);
+    let k = rad * 0.552_284_8;
+    let (l, t, rt, b) = (r.left(), r.top(), r.right(), r.bottom());
+    let mut pb = tiny_skia::PathBuilder::new();
+    pb.move_to(l, t);
+    pb.line_to(rt - rad, t);
+    pb.cubic_to(rt - rad + k, t, rt, t + rad - k, rt, t + rad);
+    pb.line_to(rt, b - rad);
+    pb.cubic_to(rt, b - rad + k, rt - rad + k, b, rt - rad, b);
+    pb.line_to(l, b);
+    pb.close();
+    pb.finish().unwrap()
 }
 
 /// The draggable track of a slider row.

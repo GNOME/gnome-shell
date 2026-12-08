@@ -30,6 +30,31 @@ pub enum Seg {
     Volume,
     Network,
     Battery,
+    Cpu,
+    Ram,
+    Disk,
+}
+
+/// One segment of the status pill: an icon and/or a label.
+pub struct Part {
+    seg: Seg,
+    icon: Option<String>,
+    label: Option<Rc<text::Line>>,
+    /// Width kept for the label even when it's shorter (numbers that change every few seconds
+    /// would otherwise make the whole pill jiggle).
+    min_label_w: f32,
+}
+
+impl Part {
+    fn label_w(&self) -> f32 {
+        self.label.as_ref().map_or(0., |l| l.width).max(self.min_label_w)
+    }
+
+    fn width(&self) -> f32 {
+        let icon = if self.icon.is_some() { ICON } else { 0. };
+        let gap = if self.icon.is_some() && self.label_w() > 0. { 6. } else { 0. };
+        icon + gap + self.label_w()
+    }
 }
 
 pub struct Status {
@@ -38,6 +63,12 @@ pub struct Status {
     volume: Option<(u32, bool)>,
     net: Net,
     battery: Option<Battery>,
+    /// CPU, RAM and disk use in percent (when shown).
+    cpu: Option<u32>,
+    ram: Option<u32>,
+    disk: Option<u32>,
+    cpu_prev: Option<(u64, u64)>,
+    stats_ticks: u32,
     /// Clickable areas from the last draw, in surface coordinates.
     segs: Vec<(Rect, Seg)>,
     pub hover: Option<Seg>,
@@ -55,6 +86,11 @@ impl Status {
             volume: None,
             net: Net::Unknown,
             battery: sources::read_battery(),
+            cpu: None,
+            ram: None,
+            disk: None,
+            cpu_prev: None,
+            stats_ticks: 0,
             segs: Vec::new(),
             hover: None,
             pill_rect: None,
@@ -98,6 +134,36 @@ impl Status {
         self.pill_rect
     }
 
+    /// Samples CPU/RAM (and every 15th call the disk) if they are shown. Returns whether
+    /// anything shown changed. Called every 2 seconds.
+    pub fn refresh_stats(&mut self) -> bool {
+        let old = (self.cpu, self.ram, self.disk);
+        if self.cfg.topbar && self.cfg.cpu {
+            if let Some((idle, total)) = sources::read_cpu_times() {
+                if let Some((pi, pt)) = self.cpu_prev {
+                    let dt = total.saturating_sub(pt);
+                    if dt > 0 {
+                        let busy = dt.saturating_sub(idle.saturating_sub(pi));
+                        self.cpu = Some(((busy * 100 + dt / 2) / dt).min(100) as u32);
+                    }
+                }
+                self.cpu_prev = Some((idle, total));
+            }
+        } else {
+            (self.cpu, self.cpu_prev) = (None, None);
+        }
+        self.ram = (self.cfg.topbar && self.cfg.ram).then(sources::read_ram_percent).flatten();
+        if self.cfg.topbar && self.cfg.disk {
+            if self.disk.is_none() || self.stats_ticks % 15 == 0 {
+                self.disk = sources::read_disk_percent("/");
+            }
+        } else {
+            self.disk = None;
+        }
+        self.stats_ticks = self.stats_ticks.wrapping_add(1);
+        old != (self.cpu, self.ram, self.disk)
+    }
+
     pub fn refresh_battery(&mut self) -> bool {
         let new = sources::read_battery();
         std::mem::replace(&mut self.battery, new) != new
@@ -136,6 +202,7 @@ impl Status {
                 _ => "gnome-control-center wifi",
             }),
             (Seg::Battery, _) => spawn("gnome-control-center power"),
+            (Seg::Cpu | Seg::Ram | Seg::Disk, _) => spawn("gnome-system-monitor"),
             (Seg::Clock, _) => {}
         }
     }
@@ -162,18 +229,28 @@ impl Status {
         let white = [240, 240, 245, 255];
         let dim = [200, 200, 208, 255];
 
-        // Centre: date + time.
-        let (date, _) = sources::local_time("%a %e %b");
-        let (time, _) = sources::local_time(if self.cfg.clock_seconds { "%H:%M:%S" } else { "%H:%M" });
-        let date = text::render(date.split_whitespace().collect::<Vec<_>>().join(" ").as_str(), FONT, dim, false, s);
-        let time = text::render(&time, FONT, white, true, s);
-        if let (Some(date), Some(time), true) = (date, time, self.cfg.clock) {
-            let w = PILL_PAD * 2. + date.width + 8. + time.width;
+        // Centre: date and/or time, as set in lnome Settings → Top Bar.
+        let date = self.cfg.date.then(|| {
+            let (d, _) = sources::local_time(self.cfg.date_format);
+            d.split_whitespace().collect::<Vec<_>>().join(" ")
+        });
+        let time = self.cfg.clock.then(|| clock_text(self.cfg.clock_24h, self.cfg.clock_seconds));
+        let date = date.and_then(|d| text::cached(&d, FONT, dim, false, s));
+        let time = time.and_then(|tm| text::cached(&tm, FONT, white, true, s));
+        if date.is_some() || time.is_some() {
+            let gap = if date.is_some() && time.is_some() { 8. } else { 0. };
+            let w = PILL_PAD * 2. + date.as_ref().map_or(0., |d| d.width) + gap + time.as_ref().map_or(0., |t| t.width);
             let x = ((width as f32 - w) / 2.).round();
             let rect = Rect::from_xywh(x, PILL_Y, w, PILL_H).unwrap();
             self.pill(pm, t, rect, self.hover == Some(Seg::Clock));
-            blit(pm, &date.pixmap, x + PILL_PAD, PILL_Y + (PILL_H - date.height) / 2., s);
-            blit(pm, &time.pixmap, x + PILL_PAD + date.width + 8., PILL_Y + (PILL_H - time.height) / 2., s);
+            let mut tx = x + PILL_PAD;
+            if let Some(d) = &date {
+                blit(pm, &d.pixmap, tx, PILL_Y + (PILL_H - d.height) / 2., s);
+                tx += d.width + gap;
+            }
+            if let Some(tm) = &time {
+                blit(pm, &tm.pixmap, tx, PILL_Y + (PILL_H - tm.height) / 2., s);
+            }
             self.segs.push((rect, Seg::Clock));
         }
 
@@ -193,11 +270,24 @@ impl Status {
     }
 
     /// The status pill's segments (icon name, rendered label), left to right.
-    fn right_segments(&mut self, s: f32) -> Vec<(Seg, String, Rc<text::Line>)> {
+    fn right_segments(&mut self, s: f32) -> Vec<Part> {
         let white = [240, 240, 245, 255];
-        let mut parts: Vec<(Seg, String, String)> = Vec::new();
+        // (segment, icon, label, label kept at least as wide as this text)
+        let mut parts: Vec<(Seg, Option<String>, String, &str)> = Vec::new();
+        let cfg = &self.cfg;
+        for (seg, on, v, name) in [(Seg::Cpu, cfg.cpu, self.cpu, "CPU"), (Seg::Ram, cfg.ram, self.ram, "RAM"), (Seg::Disk, cfg.disk, self.disk, "Disk")] {
+            if on {
+                let label = v.map_or(format!("{name} …"), |v| format!("{name} {v}%"));
+                let widest = match seg {
+                    Seg::Cpu => "CPU 100%",
+                    Seg::Ram => "RAM 100%",
+                    _ => "Disk 100%",
+                };
+                parts.push((seg, None, label, widest));
+            }
+        }
         if let Some(name) = self.layouts.get(self.layout_idx).filter(|_| self.cfg.layout) {
-            parts.push((Seg::Layout, "input-keyboard-symbolic".into(), short_layout(name)));
+            parts.push((Seg::Layout, Some("input-keyboard-symbolic".into()), short_layout(name), ""));
         }
         if let Some((pct, muted)) = self.volume.filter(|_| self.cfg.volume) {
             let icon = match (muted, pct) {
@@ -206,13 +296,18 @@ impl Status {
                 (_, 34..=66) => "audio-volume-medium-symbolic",
                 _ => "audio-volume-high-symbolic",
             };
-            parts.push((Seg::Volume, icon.into(), if muted { "muted".into() } else { format!("{pct}%") }));
+            let label = match (muted, cfg.volume_percent) {
+                (true, true) => "muted".into(),
+                (false, true) => format!("{pct}%"),
+                _ => String::new(),
+            };
+            parts.push((Seg::Volume, Some(icon.into()), label, ""));
         }
         match &self.net {
             _ if !self.cfg.network => {}
             Net::Unknown => {}
-            Net::Offline => parts.push((Seg::Network, "network-offline-symbolic".into(), "Offline".into())),
-            Net::Wired => parts.push((Seg::Network, "network-wired-symbolic".into(), "Wired".into())),
+            Net::Offline => parts.push((Seg::Network, Some("network-offline-symbolic".into()), if cfg.network_name { "Offline".into() } else { String::new() }, "")),
+            Net::Wired => parts.push((Seg::Network, Some("network-wired-symbolic".into()), if cfg.network_name { "Wired".into() } else { String::new() }, "")),
             Net::Wifi { ssid, signal } => {
                 let icon = match signal.unwrap_or(70) {
                     0..=19 => "network-wireless-signal-none-symbolic",
@@ -221,8 +316,8 @@ impl Status {
                     60..=79 => "network-wireless-signal-good-symbolic",
                     _ => "network-wireless-signal-excellent-symbolic",
                 };
-                let ssid: String = ssid.chars().take(18).collect();
-                parts.push((Seg::Network, icon.into(), ssid));
+                let ssid: String = if cfg.network_name { ssid.chars().take(18).collect() } else { String::new() };
+                parts.push((Seg::Network, Some(icon.into()), ssid, ""));
             }
         }
         if let Some(b) = self.battery.filter(|_| self.cfg.battery) {
@@ -232,19 +327,24 @@ impl Status {
                 Charge::Charging => format!("battery-level-{level}-charging-symbolic"),
                 Charge::Discharging => format!("battery-level-{level}-symbolic"),
             };
-            let mut label = if self.cfg.battery_percent { format!("{}%", b.percent) } else { String::new() };
-            if let Some(m) = b.minutes_left {
+            let mut label = if cfg.battery_percent { format!("{}%", b.percent) } else { String::new() };
+            if let Some(m) = b.minutes_left.filter(|_| cfg.battery_time) {
                 if !label.is_empty() {
                     label.push_str(" · ");
                 }
                 label.push_str(&format!("{}:{:02}", m / 60, m % 60));
             }
-            parts.push((Seg::Battery, icon, label));
+            parts.push((Seg::Battery, Some(icon), label, ""));
         }
 
         parts
             .into_iter()
-            .filter_map(|(seg, icon, label)| text::cached(&label, FONT, white, false, s).map(|l| (seg, icon, l)))
+            .map(|(seg, icon, label, widest)| Part {
+                seg,
+                icon,
+                label: (!label.is_empty()).then(|| text::cached(&label, FONT, white, false, s)).flatten(),
+                min_label_w: if widest.is_empty() { 0. } else { text::cached(widest, FONT, white, false, s).map_or(0., |l| l.width) },
+            })
             .collect()
     }
 
@@ -253,7 +353,7 @@ impl Status {
         &mut self,
         pm: &mut Pixmap,
         s: f32,
-        segs: &[(Seg, String, Rc<text::Line>)],
+        segs: &[Part],
         x0: f32,
         y: f32,
         hover: Option<Seg>,
@@ -262,18 +362,24 @@ impl Status {
         let mut out = Vec::new();
         let mut x = x0 + PILL_PAD;
         let icon_px = (ICON * s).round() as u32;
-        for (seg, icon, line) in segs {
-            let w = ICON + 6. + line.width;
+        for part in segs {
+            let w = part.width();
             let r = Rect::from_xywh(x - SEG_GAP / 2., y, w + SEG_GAP, PILL_H).unwrap();
-            if hover == Some(*seg) {
+            if hover == Some(part.seg) {
                 let hr = Rect::from_xywh(x - 6., y + 3., w + 12., PILL_H - 6.).unwrap();
                 pm.fill_path(&rounded_rect(hr, 9.), &paint(Color::from_rgba8(255, 255, 255, 40)), FillRule::Winding, t, None);
             }
-            if let Some(ic) = self.icons.get_symbolic(icon, icon_px) {
-                blit(pm, ic, x, y + (PILL_H - ICON) / 2., s);
+            let mut lx = x;
+            if let Some(icon) = &part.icon {
+                if let Some(ic) = self.icons.get_symbolic(icon, icon_px) {
+                    blit(pm, ic, x, y + (PILL_H - ICON) / 2., s);
+                }
+                lx += ICON + 6.;
             }
-            blit(pm, &line.pixmap, x + ICON + 6., y + (PILL_H - line.height) / 2., s);
-            out.push((r, *seg));
+            if let Some(line) = &part.label {
+                blit(pm, &line.pixmap, lx, y + (PILL_H - line.height) / 2., s);
+            }
+            out.push((r, part.seg));
             x += w + SEG_GAP;
         }
         out
@@ -300,8 +406,18 @@ impl Status {
     }
 }
 
-fn right_width(segs: &[(Seg, String, Rc<text::Line>)]) -> f32 {
-    PILL_PAD * 2. + segs.iter().map(|(_, _, l)| ICON + 6. + l.width).sum::<f32>() + SEG_GAP * (segs.len() - 1) as f32
+fn right_width(segs: &[Part]) -> f32 {
+    PILL_PAD * 2. + segs.iter().map(Part::width).sum::<f32>() + SEG_GAP * (segs.len() - 1) as f32
+}
+
+/// The clock's text: 24-hour or 12-hour (with AM/PM even where the locale has none).
+fn clock_text(h24: bool, seconds: bool) -> String {
+    if h24 {
+        return sources::local_time(if seconds { "%H:%M:%S" } else { "%H:%M" }).0;
+    }
+    let (t, _) = sources::local_time(if seconds { "%l:%M:%S" } else { "%l:%M" });
+    let hour: u32 = sources::local_time("%H").0.trim().parse().unwrap_or(0);
+    format!("{} {}", t.trim(), if hour < 12 { "AM" } else { "PM" })
 }
 
 fn blit(pm: &mut Pixmap, src: &Pixmap, x: f32, y: f32, s: f32) {

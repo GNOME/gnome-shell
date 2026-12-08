@@ -238,3 +238,38 @@ mod tests {
         let _ = Path::new("/sys/class/power_supply");
     }
 }
+
+// ---- system load ----------------------------------------------------------------------------
+
+/// (idle, total) jiffies over all CPUs, from /proc/stat.
+pub fn read_cpu_times() -> Option<(u64, u64)> {
+    let stat = fs::read_to_string("/proc/stat").ok()?;
+    let line = stat.lines().next()?.strip_prefix("cpu ")?;
+    let v: Vec<u64> = line.split_whitespace().filter_map(|x| x.parse().ok()).collect();
+    // user nice system idle iowait irq softirq steal (guest time is already in user/nice).
+    let total: u64 = v.iter().take(8).sum();
+    let idle = v.get(3)? + v.get(4).unwrap_or(&0);
+    Some((idle, total))
+}
+
+/// RAM in use (MemTotal − MemAvailable) in percent.
+pub fn read_ram_percent() -> Option<u32> {
+    let info = fs::read_to_string("/proc/meminfo").ok()?;
+    let get = |key: &str| -> Option<u64> {
+        info.lines().find_map(|l| l.strip_prefix(key)?.trim().split_whitespace().next()?.parse().ok())
+    };
+    let (total, avail) = (get("MemTotal:")?, get("MemAvailable:")?);
+    (total > 0).then(|| ((total.saturating_sub(avail) * 100 + total / 2) / total) as u32)
+}
+
+/// Space used on the filesystem holding `path`, in percent (as `df` counts it).
+pub fn read_disk_percent(path: &str) -> Option<u32> {
+    let c = std::ffi::CString::new(path).ok()?;
+    let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
+    if unsafe { libc::statvfs(c.as_ptr(), &mut st) } != 0 {
+        return None;
+    }
+    let used = (st.f_blocks - st.f_bfree) as u64;
+    let usable = used + st.f_bavail as u64;
+    (usable > 0).then(|| ((used * 100 + usable - 1) / usable) as u32)
+}

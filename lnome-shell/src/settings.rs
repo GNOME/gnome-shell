@@ -13,13 +13,35 @@ pub struct Settings {
     pub topbar: bool,
     pub topbar_reserve: bool,
     pub clock: bool,
+    pub clock_24h: bool,
     pub clock_seconds: bool,
+    pub date: bool,
+    /// strftime format for the date (from `topbar.date-format`).
+    pub date_format: &'static str,
     pub layout: bool,
     pub volume: bool,
+    pub volume_percent: bool,
     pub network: bool,
+    pub network_name: bool,
     pub battery: bool,
     pub battery_percent: bool,
+    pub battery_time: bool,
+    pub cpu: bool,
+    pub ram: bool,
+    pub disk: bool,
 }
+
+/// `topbar.date-format` ids (lnome-settings' table) → strftime.
+const DATE_FORMATS: &[(&str, &str)] = &[
+    ("weekday-day-month", "%a %e %b"),
+    ("day-month", "%e %b"),
+    ("long", "%A %e %B"),
+    ("weekday", "%A"),
+    ("numeric", "%d/%m"),
+    ("numeric-year", "%d/%m/%Y"),
+    ("iso", "%Y-%m-%d"),
+    ("us", "%m/%d/%Y"),
+];
 
 impl Default for Settings {
     fn default() -> Self {
@@ -59,12 +81,24 @@ impl Settings {
             topbar: b("topbar.enabled", true),
             topbar_reserve: b("topbar.reserve-space", true),
             clock: b("topbar.clock", true),
+            clock_24h: b("topbar.clock-24h", true),
             clock_seconds: b("topbar.clock-seconds", false),
+            date: b("topbar.date", true),
+            date_format: kv
+                .get("topbar.date-format")
+                .and_then(|id| DATE_FORMATS.iter().find(|(i, _)| i == id))
+                .map_or(DATE_FORMATS[0].1, |(_, f)| f),
             layout: b("topbar.layout", true),
             volume: b("topbar.volume", true),
+            volume_percent: b("topbar.volume-percent", true),
             network: b("topbar.network", true),
+            network_name: b("topbar.network-name", true),
             battery: b("topbar.battery", true),
             battery_percent: b("topbar.battery-percent", true),
+            battery_time: b("topbar.battery-time", true),
+            cpu: b("topbar.cpu", false),
+            ram: b("topbar.ram", false),
+            disk: b("topbar.disk", false),
         }
     }
 }
@@ -79,6 +113,9 @@ mod tests {
         assert!(!s.dock_autohide);
         assert_eq!(s.dock_hide_delay, Duration::from_millis(350)); // out of range → default
         assert!(s.clock_seconds && s.clock && s.topbar);
+        assert_eq!(s.date_format, "%a %e %b");
+        assert_eq!(Settings::parse("[topbar]\ndate-format=iso").date_format, "%Y-%m-%d");
+        assert_eq!(Settings::parse("[topbar]\ndate-format=bogus").date_format, "%a %e %b");
         assert_eq!(Settings::default(), Settings::parse("[other]\nx=1"));
     }
 }

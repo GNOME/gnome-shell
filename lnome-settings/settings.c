@@ -4,6 +4,8 @@
 #include <stdio.h>
 #include <string.h>
 
+// Rows leave the trailing fields they don't use (choices) out.
+#pragma GCC diagnostic ignored "-Wmissing-field-initializers"
 // clang-format off
 const Option OPTIONS[] = {
 	// group, key, type, default, min, max, step, label, subtitle, unit, section, depends
@@ -45,13 +47,27 @@ const Option OPTIONS[] = {
 	{"topbar", "enabled", OPT_BOOL, "true", 0, 0, 0, "Show the top bar", "Clock and status pills", NULL, "Top bar", NULL},
 	{"topbar", "reserve-space", OPT_BOOL, "true", 0, 0, 0, "Keep windows below it",
 	 "Off: maximized windows go under the pills", NULL, "Top bar", "topbar.enabled"},
-	{"topbar", "clock", OPT_BOOL, "true", 0, 0, 0, "Clock", NULL, NULL, "Shown", "topbar.enabled"},
-	{"topbar", "clock-seconds", OPT_BOOL, "false", 0, 0, 0, "Seconds in the clock", NULL, NULL, "Shown", "topbar.clock"},
-	{"topbar", "layout", OPT_BOOL, "true", 0, 0, 0, "Keyboard layout", NULL, NULL, "Shown", "topbar.enabled"},
-	{"topbar", "volume", OPT_BOOL, "true", 0, 0, 0, "Volume", NULL, NULL, "Shown", "topbar.enabled"},
-	{"topbar", "network", OPT_BOOL, "true", 0, 0, 0, "Network", NULL, NULL, "Shown", "topbar.enabled"},
-	{"topbar", "battery", OPT_BOOL, "true", 0, 0, 0, "Battery", NULL, NULL, "Shown", "topbar.enabled"},
-	{"topbar", "battery-percent", OPT_BOOL, "true", 0, 0, 0, "Battery percentage", NULL, NULL, "Shown", "topbar.battery"},
+	{"topbar", "clock", OPT_BOOL, "true", 0, 0, 0, "Time", NULL, NULL, "Clock", "topbar.enabled"},
+	{"topbar", "clock-24h", OPT_BOOL, "true", 0, 0, 0, "24-hour time", "Off: 8:05 PM", NULL, "Clock", "topbar.clock"},
+	{"topbar", "clock-seconds", OPT_BOOL, "false", 0, 0, 0, "Seconds", NULL, NULL, "Clock", "topbar.clock"},
+	{"topbar", "date", OPT_BOOL, "true", 0, 0, 0, "Date", NULL, NULL, "Clock", "topbar.enabled"},
+	{"topbar", "date-format", OPT_CHOICE, "weekday-day-month", 0, 0, 0, "Date format", NULL, NULL, "Clock", "topbar.date",
+	 "weekday-day-month=%a %e %b|day-month=%e %b|long=%A %e %B|weekday=%A|numeric=%d/%m|numeric-year=%d/%m/%Y|iso=%Y-%m-%d|us=%m/%d/%Y"},
+	{"topbar", "layout", OPT_BOOL, "true", 0, 0, 0, "Keyboard layout", NULL, NULL, "Status pill", "topbar.enabled"},
+	{"topbar", "volume", OPT_BOOL, "true", 0, 0, 0, "Volume", NULL, NULL, "Status pill", "topbar.enabled"},
+	{"topbar", "volume-percent", OPT_BOOL, "true", 0, 0, 0, "Volume percentage", NULL, NULL, "Status pill", "topbar.volume"},
+	{"topbar", "network", OPT_BOOL, "true", 0, 0, 0, "Network", NULL, NULL, "Status pill", "topbar.enabled"},
+	{"topbar", "network-name", OPT_BOOL, "true", 0, 0, 0, "Wi-Fi network name", "Off: just the signal icon", NULL,
+	 "Status pill", "topbar.network"},
+	{"topbar", "battery", OPT_BOOL, "true", 0, 0, 0, "Battery", NULL, NULL, "Status pill", "topbar.enabled"},
+	{"topbar", "battery-percent", OPT_BOOL, "true", 0, 0, 0, "Battery percentage", NULL, NULL, "Status pill", "topbar.battery"},
+	{"topbar", "battery-time", OPT_BOOL, "true", 0, 0, 0, "Battery time left",
+	 "Hours and minutes until empty (or until full while charging)", NULL, "Status pill", "topbar.battery"},
+	{"topbar", "cpu", OPT_BOOL, "false", 0, 0, 0, "CPU usage", "All cores together, updated every 2 seconds", NULL,
+	 "Status pill", "topbar.enabled"},
+	{"topbar", "ram", OPT_BOOL, "false", 0, 0, 0, "Memory usage", "RAM in use", NULL, "Status pill", "topbar.enabled"},
+	{"topbar", "disk", OPT_BOOL, "false", 0, 0, 0, "Disk usage", "Space used on the system disk (/)", NULL, "Status pill",
+	 "topbar.enabled"},
 
 	{"idle", "lock-after", OPT_INT, "5", 0, 240, 1, "Lock the screen after",
 	 "Minutes without input; 0 = never", "min", "When idle", NULL},
@@ -105,8 +121,38 @@ GKeyFile *settings_load(void) {
 			if (d < o->min || d > o->max)
 				g_key_file_set_value(kf, o->group, o->key, o->def);
 		}
+		if (o->type == OPT_CHOICE) {
+			char **ids, **labels;
+			settings_choices(o, &ids, &labels);
+			if (!g_strv_contains((const char *const *)ids, v))
+				g_key_file_set_value(kf, o->group, o->key, o->def);
+			g_strfreev(ids);
+			g_strfreev(labels);
+		}
 	}
 	return kf;
+}
+
+void settings_choices(const Option *o, char ***ids, char ***labels) {
+	g_auto(GStrv) items = g_strsplit(o->choices ? o->choices : "", "|", -1);
+	guint n = g_strv_length(items);
+	*ids = g_new0(char *, n + 1);
+	*labels = g_new0(char *, n + 1);
+	g_autoptr(GDateTime) now = g_date_time_new_now_local();
+	for (guint i = 0; i < n; i++) {
+		char *eq = strchr(items[i], '=');
+		(*ids)[i] = eq ? g_strndup(items[i], eq - items[i]) : g_strdup(items[i]);
+		const char *label = eq ? eq + 1 : items[i];
+		char *shown = strchr(label, '%') ? g_date_time_format(now, label) : NULL;
+		if (shown) { // %e pads single-digit days with a space: "Tue  8 Dec"
+			char *w = shown;
+			for (const char *r = shown; *r; r++)
+				if (!(*r == ' ' && (w == shown || w[-1] == ' ')))
+					*w++ = *r;
+			*w = '\0';
+		}
+		(*labels)[i] = shown ? g_strstrip(shown) : g_strdup(label);
+	}
 }
 
 gboolean settings_get_bool(GKeyFile *kf, const char *group, const char *key) {
