@@ -202,8 +202,7 @@ registry_event_global_remove (void     *data,
                               uint32_t  id)
 {
   ShellCameraMonitor *monitor = SHELL_CAMERA_MONITOR (data);
-  struct pw_proxy *proxy_to_remove = NULL;
-  int i;
+  guint i;
 
   for (i = 0; i < monitor->node_list->len; i++)
     {
@@ -211,15 +210,12 @@ registry_event_global_remove (void     *data,
 
       proxy = g_ptr_array_index (monitor->node_list, i);
       if (pw_proxy_get_bound_id (proxy) == id)
-        {
-          proxy_to_remove = proxy;
-          break;
-        }
+        break;
     }
 
-  if (proxy_to_remove)
+  if (i < monitor->node_list->len)
     {
-      g_ptr_array_remove (monitor->node_list, proxy_to_remove);
+      g_ptr_array_remove_index_fast (monitor->node_list, i);
       shell_camera_monitor_update_state (monitor);
     }
 }
