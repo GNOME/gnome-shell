@@ -290,6 +290,9 @@ environment {
     MOZ_ENABLE_WAYLAND "1"              // Firefox ESR
     QT_QPA_PLATFORM "wayland;xcb"
     _JAVA_AWT_WM_NONREPARENTING "1"     // JetBrains IDEs (X11 through xwayland-satellite)
+    // Password prompts for ssh / ssh-add / git (instead of /usr/bin/ssh-askpass, which on Debian
+    // is often KDE's ksshaskpass + KDE Wallet).
+    SSH_ASKPASS "lnome-askpass"
 }
 
 // lnome: what gnome-shell used to provide, by small standalone programs (Debian packages
@@ -368,6 +371,20 @@ window-rule {
 // compositor work; delete this rule to make scrolling tiling the default.
 window-rule {
     open-floating true
+}
+
+// lnome: the ssh/git password prompt (lnome-askpass): centred, rounded, never in screenshots or
+// screencasts.
+window-rule {
+    match app-id=r#"^dev\.lnome\.Askpass$"#
+    open-floating true
+    open-focused true
+    geometry-corner-radius 18
+    clip-to-geometry true
+    block-out-from "screen-capture"
+    focus-ring { off; }
+    border { off; }
+    shadow { on; }
 }
 
 // Open the Firefox picture-in-picture player as floating by default.

@@ -154,6 +154,11 @@ dock side/size, the cost view.
 - [r/x] **polkit authentication dialog** (sudo-style GUI prompts — without it many apps silently fail)
 - [r/x]  **Wi-Fi / VPN password prompt** (NetworkManager secret agent)
 - [ ] **gnome-keyring unlock prompt**
+- [x] **SSH / git password prompt** (ssh-askpass) — *2026-12-08:* `lnome-askpass` (C/GTK4), set as
+  `SSH_ASKPASS` in config.kdl (Debian's `/usr/bin/ssh-askpass` was KDE's ksshaskpass, which starts KDE Wallet
+  and looks foreign). Plain-language prompts for key passphrases (+ "wrong passphrase"), login passwords, unknown
+  host keys (fingerprint shown), agent confirm, security-key touch/PIN, git https username/password. Floating,
+  centred, lnome look, blocked out of screenshots/screencasts. To do: same look for the polkit prompt (polkit-gnome, GTK3).
 - [r/x] Bluetooth pairing PIN confirm
 - [x] Display "keep these settings?" revert dialog
 - [r/x] Screen-share picker (portal: which window/monitor to share in Discord/browser)

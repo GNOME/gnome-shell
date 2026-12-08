@@ -39,6 +39,11 @@ install -m644 "$REPO/resources/lnome-settings.desktop" "$APPS/"
 # Writes settings.ini (defaults on first run) and the settings.kdl that config.kdl includes.
 "$BIN/lnome-settings" --apply
 
+echo "==> lnome-askpass (C/GTK4): password prompt for ssh / git (SSH_ASKPASS in config.kdl)"
+cmake -S "$REPO/lnome-askpass" -B "$TARGET/lnome-askpass" -G Ninja >/dev/null
+ninja -C "$TARGET/lnome-askpass"
+install -m755 "$TARGET/lnome-askpass/lnome-askpass" "$BIN/.lnome-askpass.new" && mv -f "$BIN/.lnome-askpass.new" "$BIN/lnome-askpass"
+
 # Do Not Disturb (quick settings) = mako's "do-not-disturb" mode. Only written if you have no mako config.
 MAKO="${XDG_CONFIG_HOME:-$HOME/.config}/mako/config"
 if [ ! -e "$MAKO" ]; then
