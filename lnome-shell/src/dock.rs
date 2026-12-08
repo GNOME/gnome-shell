@@ -50,6 +50,8 @@ pub struct Dock {
     pub items: Vec<Item>,
     apps: AppDb,
     icons: IconCache,
+    /// Dots for open windows (lnome Settings → Dock → Running indicators).
+    pub show_dots: bool,
 }
 
 /// Where the panel and its cells are, for drawing and hit-testing.
@@ -73,6 +75,7 @@ impl Dock {
             items: Vec::new(),
             apps,
             icons: IconCache::new(),
+            show_dots: true,
         };
         dock.rebuild();
         dock
@@ -334,7 +337,7 @@ impl Dock {
             }
 
             // One dot per open window (max 3), on the screen-edge side of the cell.
-            let dots = item.windows.len().min(3);
+            let dots = if self.show_dots { item.windows.len().min(3) } else { 0 };
             let dot_x = l.panel.left() + PANEL_PAD as f32 / 2.;
             let cy = y + l.cell / 2.;
             for d in 0..dots {

@@ -300,8 +300,8 @@ spawn-at-startup "/usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
 // lnome: SSH agent (git push etc.; SSH_AUTH_SOCK already points here). gnome-session starts it in
 // GNOME; systemd's autostart skips that entry. Debian 12 workaround #9.
 spawn-at-startup "/usr/bin/gnome-keyring-daemon" "--start" "--components=ssh"
-// Lock after 5 min idle, screens off after 10 min, always lock before suspend.
-spawn-sh-at-startup "swayidle -w timeout 300 'lnome-lock' timeout 600 'niri msg action power-off-monitors' before-sleep 'lnome-lock'"
+// Lock / screens off when idle (swayidle), with the times from lnome Settings → Lock & Idle.
+spawn-at-startup "lnome-settings" "--run-idle"
 
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "qs -c ~/source/qs/MyAwesomeShell"
@@ -688,3 +688,7 @@ binds {
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
 }
+
+// lnome Settings (lnome-settings) writes settings.kdl from ~/.config/lnome/settings.ini.
+// Keep this line last: included settings override everything above.
+include optional=true "settings.kdl"

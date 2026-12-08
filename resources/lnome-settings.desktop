@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=lnome Settings
+Comment=Windows, animations, dock, top bar, lock and idle
+Exec=lnome-settings
+Icon=preferences-desktop
+Categories=Settings;DesktopSettings;GTK;
+OnlyShowIn=lnome;
+StartupNotify=true

@@ -40,6 +40,8 @@ pub struct Status {
     segs: Vec<(Rect, Seg)>,
     pub hover: Option<Seg>,
     icons: IconCache,
+    /// What to show (lnome Settings → Top Bar).
+    pub cfg: crate::settings::Settings,
 }
 
 impl Status {
@@ -53,6 +55,7 @@ impl Status {
             segs: Vec::new(),
             hover: None,
             icons: IconCache::new(),
+            cfg: crate::settings::Settings::default(),
         }
     }
 
@@ -80,6 +83,29 @@ impl Status {
             }
             Update::Net(net) => std::mem::replace(&mut self.net, net.clone()) != net,
         }
+    }
+
+    pub fn volume(&self) -> Option<(u32, bool)> {
+        self.volume
+    }
+
+    pub fn battery(&self) -> Option<Battery> {
+        self.battery
+    }
+
+    /// Connected Wi-Fi network, if any.
+    pub fn wifi_name(&self) -> Option<String> {
+        match &self.net {
+            Net::Wifi { ssid, .. } => Some(ssid.clone()),
+            _ => None,
+        }
+    }
+
+    /// The status pill (right corner) outline, where quick settings hang from.
+    pub fn status_pill(&self) -> Option<Rect> {
+        let segs: Vec<&Rect> = self.segs.iter().filter(|(_, s)| *s != Seg::Clock).map(|(r, _)| r).collect();
+        let (first, last) = (segs.first()?, segs.last()?);
+        Rect::from_ltrb(first.left(), first.top(), last.right(), last.bottom())
     }
 
     pub fn refresh_battery(&mut self) -> bool {
@@ -139,15 +165,18 @@ impl Status {
         let s = scale as f32;
         let t = Transform::from_scale(s, s);
         self.segs.clear();
+        if !self.cfg.topbar {
+            return;
+        }
         let white = [240, 240, 245, 255];
         let dim = [200, 200, 208, 255];
 
         // Centre: date + time.
         let (date, _) = sources::local_time("%a %e %b");
-        let (time, _) = sources::local_time("%H:%M");
+        let (time, _) = sources::local_time(if self.cfg.clock_seconds { "%H:%M:%S" } else { "%H:%M" });
         let date = text::render(date.split_whitespace().collect::<Vec<_>>().join(" ").as_str(), FONT, dim, false, s);
         let time = text::render(&time, FONT, white, true, s);
-        if let (Some(date), Some(time)) = (date, time) {
+        if let (Some(date), Some(time), true) = (date, time, self.cfg.clock) {
             let w = PILL_PAD * 2. + date.width + 8. + time.width;
             let x = ((width as f32 - w) / 2.).round();
             let rect = Rect::from_xywh(x, PILL_Y, w, PILL_H).unwrap();
@@ -159,10 +188,10 @@ impl Status {
 
         // Right corner: segments laid out right to left.
         let mut parts: Vec<(Seg, String, String)> = Vec::new();
-        if let Some(name) = self.layouts.get(self.layout_idx) {
+        if let Some(name) = self.layouts.get(self.layout_idx).filter(|_| self.cfg.layout) {
             parts.push((Seg::Layout, "input-keyboard-symbolic".into(), short_layout(name)));
         }
-        if let Some((pct, muted)) = self.volume {
+        if let Some((pct, muted)) = self.volume.filter(|_| self.cfg.volume) {
             let icon = match (muted, pct) {
                 (true, _) | (_, 0) => "audio-volume-muted-symbolic",
                 (_, 1..=33) => "audio-volume-low-symbolic",
@@ -172,6 +201,7 @@ impl Status {
             parts.push((Seg::Volume, icon.into(), if muted { "muted".into() } else { format!("{pct}%") }));
         }
         match &self.net {
+            _ if !self.cfg.network => {}
             Net::Unknown => {}
             Net::Offline => parts.push((Seg::Network, "network-offline-symbolic".into(), "Offline".into())),
             Net::Wired => parts.push((Seg::Network, "network-wired-symbolic".into(), "Wired".into())),
@@ -187,16 +217,19 @@ impl Status {
                 parts.push((Seg::Network, icon.into(), ssid));
             }
         }
-        if let Some(b) = self.battery {
+        if let Some(b) = self.battery.filter(|_| self.cfg.battery) {
             let level = ((b.percent + 5) / 10 * 10).min(100);
             let icon = match b.charge {
                 Charge::Full => "battery-level-100-charged-symbolic".to_owned(),
                 Charge::Charging => format!("battery-level-{level}-charging-symbolic"),
                 Charge::Discharging => format!("battery-level-{level}-symbolic"),
             };
-            let mut label = format!("{}%", b.percent);
+            let mut label = if self.cfg.battery_percent { format!("{}%", b.percent) } else { String::new() };
             if let Some(m) = b.minutes_left {
-                label.push_str(&format!(" · {}:{:02}", m / 60, m % 60));
+                if !label.is_empty() {
+                    label.push_str(" · ");
+                }
+                label.push_str(&format!("{}:{:02}", m / 60, m % 60));
             }
             parts.push((Seg::Battery, icon, label));
         }

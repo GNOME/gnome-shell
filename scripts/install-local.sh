@@ -29,6 +29,24 @@ for f in lnome-session lnome-wallpaper lnome-lock; do
     install -m755 "$REPO/resources/$f" "$BIN/$f"
 done
 
+echo "==> lnome Settings (C/GTK4)"
+cmake -S "$REPO/lnome-settings" -B "$TARGET/lnome-settings" -G Ninja >/dev/null
+ninja -C "$TARGET/lnome-settings"
+install -m755 "$TARGET/lnome-settings/lnome-settings" "$BIN/.lnome-settings.new" && mv -f "$BIN/.lnome-settings.new" "$BIN/lnome-settings"
+APPS="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$APPS"
+install -m644 "$REPO/resources/lnome-settings.desktop" "$APPS/"
+# Writes settings.ini (defaults on first run) and the settings.kdl that config.kdl includes.
+"$BIN/lnome-settings" --apply
+
+# Do Not Disturb (quick settings) = mako's "do-not-disturb" mode. Only written if you have no mako config.
+MAKO="${XDG_CONFIG_HOME:-$HOME/.config}/mako/config"
+if [ ! -e "$MAKO" ]; then
+    mkdir -p "$(dirname "$MAKO")"
+    printf '# Written by lnome install-local.sh\n[mode=do-not-disturb]\ninvisible=1\n' >"$MAKO"
+    makoctl reload 2>/dev/null || true
+fi
+
 echo "==> systemd user units in $UNITS"
 install -m644 "$REPO/resources/lnome.service" "$REPO/resources/lnome-shutdown.target" "$UNITS/"
 systemctl --user daemon-reload

@@ -17,6 +17,16 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 
 ## A. Settings app — every GNOME Settings panel
 
+*Status 2026-12-08:* **lnome Settings** v1 = `lnome-settings/` (C23 + GTK4, no Rust/Python). Source of truth
+`~/.config/lnome/settings.ini`; it generates `~/.config/lnome/settings.kdl`, which config.kdl includes **last**
+(`include optional=true "settings.kdl"`), and checks it with `niri validate` (banner on errors). One options table
+(`settings.c`) drives both the rows and the KDL. Pages: Appearance (dark style, text size, wallpaper), Windows (focus
+ring, border, colours, **fill behind transparent windows — off by default, fixes FHI transparency**, corner radius,
+shadows, gaps, focus-follows-mouse), Animations (on/off, speed), Dock, Top Bar, Lock & Idle (swayidle is started as
+`lnome-settings --run-idle` with these times), and links to GNOME Settings panels. lnome-shell reads the dock/top-bar
+keys and reloads on change (`lnome-shell/src/settings.rs`). Still to do: per-app rules, keyboard shortcuts page,
+dock side/size, the cost view.
+
 ### Connectivity
 - [x] **Wi-Fi** — scan/connect, hidden networks, saved networks (forget), hotspot, QR share, per-network details (IP, DNS, MAC randomisation, metered)
 - [x] **Network** — wired, VPN (WireGuard/OpenVPN import), proxy (manual/auto/PAC)
@@ -102,6 +112,13 @@ See section D for the items marked `[x]` that cannot simply be kept once mutter 
 
 ### Session & power
 - [x] Power menu: **shutdown, reboot, logout, lock, suspend** (+ hibernate if available) — logind D-Bus
+  - *Status 2026-12-08:* **Quick settings** (`lnome-shell/src/quick.rs`): click volume/network/battery in the
+    top-right pill (or `lnome-shell --toggle-quick`). Volume + brightness sliders (drag/scroll), tiles for Wi-Fi,
+    Bluetooth, Airplane, Dark Style, Power Mode (cycles power-profiles-daemon), Do Not Disturb (mako mode
+    `do-not-disturb` — needs a `[mode=do-not-disturb] invisible=1` section in mako's config), battery line,
+    Settings / Lock / Power. Power → Suspend, Restart…, Power Off…, Log Out… (second click within 6 s confirms).
+    Uses systemctl/nmcli/bluetoothctl/brightnessctl CLIs, not D-Bus yet. Still to do: Wi-Fi/Bluetooth submenus,
+    hibernate, inhibitor dialog, keyboard navigation.
 - [ ] "Apps are blocking logout" inhibitor dialog + 60s countdown
 - [r] **Lock screen** — `ext-session-lock-v1`, password + fingerprint, survives shell crash, shows on all monitors
   - Owner wants (2026-12-08): profile picture (AccountsService icon, as GNOME), one dot per typed character
