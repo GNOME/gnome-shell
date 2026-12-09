@@ -88,47 +88,7 @@ export const BrightnessManager = GObject.registerClass({
 
         this._abTarget = -1.0;
 
-        Main.wm.addKeybinding(
-            'screen-brightness-up',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessUp.bind(this));
-
-        Main.wm.addKeybinding(
-            'screen-brightness-up-monitor',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessUpCurrentMonitor.bind(this));
-
-        Main.wm.addKeybinding(
-            'screen-brightness-down',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessDown.bind(this));
-
-        Main.wm.addKeybinding(
-            'screen-brightness-down-monitor',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessDownCurrentMonitor.bind(this));
-
-        Main.wm.addKeybinding(
-            'screen-brightness-cycle',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessCycle.bind(this));
-
-        Main.wm.addKeybinding(
-            'screen-brightness-cycle-monitor',
-            new Gio.Settings({schema_id: KEYBINDING_SCHEMA}),
-            Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            this._screenBrightnessCycleCurrentMonitor.bind(this));
+        this._setupKeybindings();
 
         const monitorManager = global.backend.get_monitor_manager();
         monitorManager.connectObject('monitors-changed',
@@ -162,31 +122,28 @@ export const BrightnessManager = GObject.registerClass({
         return [...this._monitorScales.values()];
     }
 
-    _screenBrightnessUp() {
-        this._globalScale?.stepUp();
+    _setupKeybindings() {
+        const settings = new Gio.Settings({schema_id: KEYBINDING_SCHEMA});
+
+        const bindings = [
+            ['screen-brightness-up', () => this._globalScale?.stepUp()],
+            ['screen-brightness-up-monitor', () => this._currentMonitorScale()?.stepUp()],
+            ['screen-brightness-down', () => this._globalScale?.stepDown()],
+            ['screen-brightness-down-monitor', () => this._currentMonitorScale()?.stepDown()],
+            ['screen-brightness-cycle', () => this._globalScale?.cycleUp()],
+            ['screen-brightness-cycle-monitor', () => this._currentMonitorScale()?.cycleUp()],
+        ];
+
+        for (const [name, handler] of bindings) {
+            Main.wm.addKeybinding(name, settings,
+                Meta.KeyBindingFlags.NONE, Shell.ActionMode.ALL,
+                () => handler());
+        }
     }
 
-    _screenBrightnessUpCurrentMonitor() {
+    _currentMonitorScale() {
         const monitor = global.backend.get_current_logical_monitor();
-        this._monitorScales.get(monitor)?.stepUp();
-    }
-
-    _screenBrightnessDown() {
-        this._globalScale?.stepDown();
-    }
-
-    _screenBrightnessDownCurrentMonitor() {
-        const monitor = global.backend.get_current_logical_monitor();
-        this._monitorScales.get(monitor)?.stepDown();
-    }
-
-    _screenBrightnessCycle() {
-        this._globalScale?.cycleUp();
-    }
-
-    _screenBrightnessCycleCurrentMonitor() {
-        const monitor = global.backend.get_current_logical_monitor();
-        this._monitorScales.get(monitor)?.cycleUp();
+        return this._monitorScales.get(monitor);
     }
 
     _loadBrightnesses() {
