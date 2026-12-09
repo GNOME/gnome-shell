@@ -7,8 +7,7 @@ import Shell from 'gi://Shell';
 import * as Main from '../ui/main.js';
 import * as SignalTracker from '../misc/signalTracker.js';
 
-const SCALE_VALUE_N_STEPS = 20;
-const SCALE_VALUE_CHANGE_EPSILON = 0.001;
+const SCALE_N_STEPS = 20;
 
 const KEYBINDING_SCHEMA = 'org.gnome.shell.keybindings';
 const POWER_SCHEMA = 'org.gnome.settings-daemon.plugins.power';
@@ -76,24 +75,24 @@ export const BrightnessManager = GObject.registerClass({
         super();
 
         this._globalScale = null;
+        this._globalScaleNotifyId = 0;
         this._monitorScales = new Map();
+        this._updating = false;
+        this._saveBrightnessId = 0;
 
-        // This is still being used in the power plugin for the keyboard backlight
-        // so we just use that setting here
+        // The power plugin uses idle-brightness for the keyboard backlight
+        // too, so reuse that setting as the dimming target here
         const powerSettings = new Gio.Settings({schema_id: POWER_SCHEMA});
         this._dimmingTarget = powerSettings.get_int('idle-brightness') / 100;
         this._dimmingEnabled = false;
-
-        this._loadBrightnesses();
-
         this._abTarget = -1.0;
 
         this._setupKeybindings();
 
         const monitorManager = global.backend.get_monitor_manager();
         monitorManager.connectObject('monitors-changed',
-            this._monitorsChanged.bind(this), this);
-        this._monitorsChanged();
+            () => this._onMonitorsChanged(), this);
+        this._onMonitorsChanged();
     }
 
     get dimming() {
@@ -101,8 +100,10 @@ export const BrightnessManager = GObject.registerClass({
     }
 
     set dimming(enable) {
+        if (this._dimmingEnabled === enable)
+            return;
         this._dimmingEnabled = enable;
-        this._sync();
+        this._applyToBacklights();
     }
 
     get autoBrightnessTarget() {
@@ -110,8 +111,10 @@ export const BrightnessManager = GObject.registerClass({
     }
 
     set autoBrightnessTarget(target) {
+        if (this._abTarget === target)
+            return;
         this._abTarget = target;
-        this._sync();
+        this._applyToBacklights();
     }
 
     get globalScale() {
@@ -146,12 +149,144 @@ export const BrightnessManager = GObject.registerClass({
         return this._monitorScales.get(monitor);
     }
 
-    _loadBrightnesses() {
-        const monitors = [...this._monitorScales.values()].map(s => s.monitor);
-        const brightnesses = this._getSavedBrightnesses(monitors);
+    _onMonitorsChanged() {
+        this._updating = true;
+
+        this._monitorScales.values().forEach(scale => scale.destroy());
+        this._monitorScales.clear();
+
+        const monitors = global.backend
+            .get_monitor_manager()
+            .get_logical_monitors()
+            .filter(lm => {
+                return lm.get_monitors()
+                    .some(m => m.get_backlight() && m.is_active());
+            });
+        const savedBrightnesses = this._getSavedBrightnesses(monitors);
+
+        for (const monitor of monitors) {
+            const scale = new MonitorBrightnessScale(monitor);
+            const saved = savedBrightnesses.get(monitor);
+
+            if (saved >= 0)
+                scale.value = saved;
+            else
+                scale.readFromBacklight();
+
+            scale.connectObject(
+                'backlight-changed', () => this._onBacklightChanged(scale),
+                'notify::value', () => this._onMonitorScaleChanged(scale),
+                this);
+
+            this._monitorScales.set(monitor, scale);
+        }
+
+        if (this._globalScale) {
+            this._globalScale.disconnect(this._globalScaleNotifyId);
+            this._globalScale = null;
+            this._globalScaleNotifyId = 0;
+        }
+
+        if (monitors.length > 0) {
+            // Cap the step count so key-based adjustment stays usable
+            // even when hardware supports many fine-grained steps
+            const maxSteps = Math.max(
+                ...[...this._monitorScales.values()].map(s => s.nSteps));
+            const nSteps = Math.min(maxSteps, SCALE_N_STEPS);
+
+            this._globalScale = new BrightnessScale(_('Brightness'), 1.0, nSteps);
+            this._globalScaleNotifyId = this._globalScale.connect(
+                'notify::value', () => this._onGlobalScaleChanged());
+        }
+
+        this._syncGlobalFromMonitors();
+        this._applyToBacklights();
+        this._saveBrightnesses();
+
+        this._updating = false;
+        this.emit('changed');
+    }
+
+    _onBacklightChanged(scale) {
+        if (this._updating)
+            return;
+
+        this._updating = true;
+
+        scale.readFromBacklight();
+        // Disable dimming on any system-initiated backlight change
+        this._dimmingEnabled = false;
+        this._syncGlobalFromMonitors();
+        this._applyToBacklights();
+        this._saveBrightnesses();
+
+        this._updating = false;
+    }
+
+    _onMonitorScaleChanged(scale) {
+        if (this._updating)
+            return;
+
+        this._updating = true;
+
+        this._syncGlobalFromMonitors();
+        this._applyToBacklights();
+        this._saveBrightnesses();
+        this._showOSD([scale]);
+
+        this._updating = false;
+        this.emit('user-update');
+    }
+
+    _onGlobalScaleChanged() {
+        if (this._updating)
+            return;
+
+        this._updating = true;
 
         for (const scale of this._monitorScales.values())
-            scale.value = brightnesses.get(scale.monitor);
+            scale.value = this._globalScale.value * scale.scaleFactor;
+
+        this._applyToBacklights();
+        this._saveBrightnesses();
+        this._showOSD(this._monitorScales.values());
+
+        this._updating = false;
+        this.emit('user-update');
+    }
+
+    _syncGlobalFromMonitors() {
+        if (!this._globalScale)
+            return;
+
+        // The global scale tracks the maximum of all monitor scales. Each
+        // monitor's scaleFactor records its ratio to the maximum, so that
+        // adjusting the global scale preserves the relative brightness
+        // between monitors.
+        const max = Math.max(
+            ...[...this._monitorScales.values()].map(s => s.value));
+
+        // Near zero we can't deduce meaningful ratios
+        if (max > 0.01) {
+            for (const scale of this._monitorScales.values())
+                scale.scaleFactor = scale.value / max;
+        }
+
+        this._globalScale.value = max;
+    }
+
+    _applyToBacklights() {
+        for (const scale of this._monitorScales.values()) {
+            // When auto-brightness is active, the scale acts as a bias
+            // around the sensor target rather than an absolute brightness
+            const target = this._abTarget >= 0.0
+                ? Math.clamp(this._abTarget + scale.value - 0.5, 0.0, 1.0)
+                : scale.value;
+            const max = this._dimmingEnabled ? this._dimmingTarget : 1.0;
+            const brightness = Math.min(max, target);
+
+            scale.writeToBacklight(brightness);
+        }
     }
 
     _getState() {
@@ -192,160 +327,20 @@ export const BrightnessManager = GObject.registerClass({
             this._saveBrightnessId = 0;
         }
 
-        this._saveBrightnessId = GLib.timeout_add_once(GLib.PRIORITY_DEFAULT, 300, () => {
-            this._saveBrightnessId = 0;
+        this._saveBrightnessId = GLib.timeout_add_once(
+            GLib.PRIORITY_DEFAULT, 300, () => {
+                this._saveBrightnessId = 0;
 
-            let values = this._getState();
+                let values = this._getState();
 
-            for (const scale of this._monitorScales.values()) {
-                const mId = MonitorId.fromMonitor(scale.monitor);
+                for (const scale of this._monitorScales.values()) {
+                    const mId = MonitorId.fromMonitor(scale.monitor);
+                    values = values.filter(v => !v.id.equalsExact(mId));
+                    values.push({id: mId, brightness: scale.value});
+                }
 
-                values = values.filter(v => !v.id.equalsExact(mId));
-                values.push({id: mId, brightness: scale.value});
-            }
-
-            this._setState(values);
-        });
-    }
-
-    _monitorsChanged() {
-        const monitors = global.backend
-            .get_monitor_manager()
-            .get_logical_monitors()
-            .filter(lm => {
-                return lm.get_monitors()
-                    .some(m => m.get_backlight() && m.is_active());
+                this._setState(values);
             });
-
-        this._monitorScales.values().forEach(scale => scale.destroy());
-        this._monitorScales.clear();
-
-        const brightnesses = this._getSavedBrightnesses(monitors);
-
-        for (const monitor of monitors) {
-            const initialValue = brightnesses.get(monitor);
-            const scale = new MonitorBrightnessScale(monitor, initialValue);
-            scale._scaleChanged = true;
-
-            scale.connectObject(
-                'backlights-changed', () => this._sync(),
-                'notify::value',  () => {
-                    if (this._inhibitUpdates)
-                        return;
-                    scale._scaleChanged = true;
-                    this._sync();
-                    this.emit('user-update');
-                }, this);
-
-            this._monitorScales.set(monitor, scale);
-        }
-
-        if (monitors.length === 0) {
-            this._globalScale = null;
-        } else if (!this._globalScale) {
-            // Handle scales with just a few steps
-            const maxSteps = Math.max(...[...this._monitorScales.values()]
-                .map(s => s.nSteps));
-            const nSteps = Math.min(maxSteps, SCALE_VALUE_N_STEPS);
-
-            this._globalScale = new BrightnessScale(_('Brightness'), 1.0, nSteps);
-            this._globalScale.connect('notify::value', () => {
-                if (this._inhibitUpdates)
-                    return;
-                this._globalScaleChanged = true;
-                this._sync();
-                this.emit('user-update');
-            });
-        }
-
-        this._sync({showOSD: false});
-
-        this.emit('changed');
-    }
-
-    _sync({showOSD = true} = {}) {
-        if (!this._globalScale)
-            return;
-        if (this._inhibitUpdates)
-            return;
-        this._inhibitUpdates = true;
-
-        // Handle changed backlights
-        for (const scale of this._monitorScales.values()) {
-            if (scale.syncWithBacklight()) {
-                // disable dimming for all if we have a single system initiated
-                // backlight change
-                this._dimmingEnabled = false;
-            }
-        }
-
-        // Find scales which have been changed (and reset _scaleChanged)
-        const changedScales = [...this._monitorScales.values()].filter(s => {
-            const c = s._scaleChanged;
-            s._scaleChanged = false;
-            return c;
-        });
-
-        let scalesUpdated = true;
-
-        if (changedScales.length > 0) {
-            // update the factors of all the scales when a scale changes
-
-            // normalize everything to the maximum of all scales
-            const max = Math.max(...[...this._monitorScales.values()]
-                .map(s => s.value));
-
-            // if max is 0 we can't deduce any ratios, so don't try
-            if (max > 0.01) {
-                for (const scale of this._monitorScales.values())
-                    scale.updateScaleFactor(max);
-            }
-
-            // the global scale always follows the maximum, because one monitor
-            // scale is at the maximum and we want the global scale to be a
-            // factor we apply on the ratio of the monitor scales.
-            this._globalScale.value = max;
-
-            if (showOSD)
-                this._showOSD(changedScales);
-        } else if (this._globalScaleChanged) {
-            // if the global scale changed, update the monitor scales according
-            // to their scaleFactor and the global scale.
-
-            this._globalScaleChanged = false;
-
-            for (const scale of this._monitorScales.values())
-                scale.syncWithScale(this._globalScale);
-
-            if (showOSD)
-                this._showOSD(this._monitorScales.values());
-        } else {
-            scalesUpdated = false;
-        }
-
-        // Update the actual backlight according to the new monitor brightnesses
-        // and other factors, such as dimming.
-        for (const scale of this._monitorScales.values()) {
-            // If auto brightness is active (_abTarget >= 0) we use the scale
-            // as a bias for the auto brightness target to determine the target
-            // brightness.
-            // Otherwise the target brightness just comes from the scale.
-            const target = this._abTarget >= 0.0
-                ? Math.clamp(this._abTarget + scale.value - 0.5, 0.0, 1.0)
-                : scale.value;
-
-            // the actual brightness is then determined by clipping to the
-            // dimming target, if dimming is enabled
-            const max = this._dimmingEnabled ? this._dimmingTarget : 1.0;
-            const brightness = Math.min(max, target);
-
-            scale.setBacklight(brightness);
-        }
-
-        if (scalesUpdated)
-            this._saveBrightnesses();
-
-        this._inhibitUpdates = false;
     }
 
     _showOSD(monitorScales) {
@@ -374,7 +369,7 @@ export const BrightnessScale = GObject.registerClass({
         'destroy': {},
     },
 }, class BrightnessScale extends GObject.Object {
-    constructor(name, value = 1.0, nSteps = SCALE_VALUE_N_STEPS) {
+    constructor(name, value = 1.0, nSteps = SCALE_N_STEPS) {
         super();
 
         this._name = name;
@@ -391,7 +386,11 @@ export const BrightnessScale = GObject.registerClass({
     }
 
     set value(value) {
-        this._setValue(value);
+        value = Math.clamp(value, 0.0, 1.0);
+        if (this._value === value)
+            return;
+        this._value = value;
+        this.notify('value');
     }
 
     get nSteps() {
@@ -399,23 +398,18 @@ export const BrightnessScale = GObject.registerClass({
     }
 
     stepUp() {
-        this._setValue(Math.min(1.0, this._value + (1.0 / this._nSteps)));
+        this.value = this._value + (1.0 / this._nSteps);
     }
 
     stepDown() {
-        this._setValue(Math.max(0.0, this._value - (1.0 / this._nSteps)));
+        this.value = this._value - (1.0 / this._nSteps);
     }
 
     cycleUp() {
-        if (Math.abs(1.0 - this._value) < SCALE_VALUE_CHANGE_EPSILON)
-            this._setValue(0.0);
+        if (this._value >= 1.0)
+            this.value = 0.0;
         else
             this.stepUp();
-    }
-
-    _setValue(value) {
-        this._value = Math.clamp(value, 0.0, 1.0);
-        this.notify('value');
     }
 
     destroy() {
@@ -426,35 +420,35 @@ SignalTracker.registerDestroyableType(BrightnessScale);
 
 const MonitorBrightnessScale = GObject.registerClass({
     Signals: {
-        'backlights-changed': {},
+        'backlight-changed': {},
     },
 }, class MonitorBrightnessScale extends BrightnessScale {
-    constructor(monitor, initialValue = -1.0) {
+    constructor(monitor) {
         const name = monitor.get_monitors()[0].get_display_name();
 
-        // Handle backlights with just a few steps
+        // Cap step count for backlights with many fine-grained steps
         const maxSteps = Math.max(...monitor.get_monitors()
             .filter(m => m.get_backlight() && m.is_active())
             .map(m => {
                 const b = m.get_backlight();
                 return b.brightnessMax - b.brightnessMin;
             }));
-        const nSteps = Math.min(maxSteps, SCALE_VALUE_N_STEPS);
+        const nSteps = Math.min(maxSteps, SCALE_N_STEPS);
 
-        super(name, initialValue >= 0 ? initialValue : 1.0, nSteps);
+        super(name, 1.0, nSteps);
 
         this._monitor = monitor;
-        this._currentBacklightBrightness = -1;
         this._scaleFactor = 1.0;
+        this._writingBacklight = false;
 
-        if (initialValue >= 0)
-            this.setBacklight(initialValue);
-        else
-            this.syncWithBacklight();
+        this._backlights = this._monitor.get_monitors()
+            .filter(m => m.get_backlight() && m.is_active())
+            .map(m => m.get_backlight());
 
-        for (const backlight of this._getBacklights()) {
+        for (const backlight of this._backlights) {
             backlight.connectObject('notify::brightness', () => {
-                this.emit('backlights-changed');
+                if (!this._writingBacklight)
+                    this.emit('backlight-changed');
             }, this);
         }
     }
@@ -463,46 +457,46 @@ const MonitorBrightnessScale = GObject.registerClass({
         return this._monitor;
     }
 
-    _getBacklights() {
-        return this._monitor.get_monitors()
-            .filter(m => m.get_backlight() && m.is_active())
-            .map(m => m.get_backlight());
+    get scaleFactor() {
+        return this._scaleFactor;
     }
 
-    _getRelativeBrightness(backlight) {
+    set scaleFactor(factor) {
+        this._scaleFactor = factor;
+    }
+
+    _getBacklights() {
+        return this._backlights;
+    }
+
+    _getCurrentRelativeBrightness() {
+        const [backlight] = this._getBacklights();
+        if (!backlight)
+            return -1;
+
         const {brightness, brightnessMin: min, brightnessMax: max} = backlight;
+        if (max <= min)
+            return -1;
+
         return (brightness - min) / (max - min);
     }
 
-    _setRelativeBrightness(backlight, brightness) {
-        const {brightnessMin: min, brightnessMax: max} = backlight;
-        backlight.brightness = min + ((max - min) * brightness);
+    readFromBacklight() {
+        const rel = this._getCurrentRelativeBrightness();
+        if (rel >= 0)
+            this.value = rel;
     }
 
-    syncWithBacklight() {
-        const [backlight] = this._getBacklights();
-
-        if (backlight.brightness === this._currentBacklightBrightness)
-            return false;
-        this._currentBacklightBrightness = backlight.brightness;
-
-        this.value = this._getRelativeBrightness(backlight);
-        return true;
+    writeToBacklight(brightness) {
+        this._writeRaw(brightness);
     }
 
-    syncWithScale(globalScale) {
-        this.value = globalScale.value * this._scaleFactor;
-    }
-
-    setBacklight(brightness) {
-        const backlights = this._getBacklights();
-        for (const backlight of backlights)
-            this._setRelativeBrightness(backlight, brightness);
-
-        this._currentBacklightBrightness = backlights[0].brightness;
-    }
-
-    updateScaleFactor(max) {
-        this._scaleFactor = this.value / max;
+    _writeRaw(brightness) {
+        this._writingBacklight = true;
+        for (const backlight of this._getBacklights()) {
+            const {brightnessMin: min, brightnessMax: max} = backlight;
+            backlight.brightness = min + ((max - min) * brightness);
+        }
+        this._writingBacklight = false;
     }
 });
