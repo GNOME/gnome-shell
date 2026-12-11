@@ -352,10 +352,10 @@ export class Overview extends Signals.EventEmitter {
     }
 
     _gestureUpdate(tracker, progress) {
-        if (progress === 0)
-            return;
-
         if (!this._shown) {
+            if (progress === 0)
+                return;
+
             this._shown = true;
             this._visible = true;
             this._visibleTarget = true;
