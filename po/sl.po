@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-shell master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-08-01 18:43+0000\n"
-"PO-Revision-Date: 2026-08-01 21:36+0200\n"
+"POT-Creation-Date: 2026-12-14 09:28+0000\n"
+"PO-Revision-Date: 2026-12-14 11:14+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian GNOME Translation Team <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -99,7 +99,7 @@ msgid "Open new window of pinned app 9"
 msgstr "Odpri novo okno pripetega programa 9"
 
 #. Translators: name of the folder under ~/Pictures for screenshots.
-#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2694
+#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2692
 msgid "Screenshots"
 msgstr "Zaslonske slike"
 
@@ -124,7 +124,7 @@ msgid "Record a screencast interactively"
 msgstr "Posnemi zaslonski posnetek interaktivno"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1328
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "Sistem"
 
@@ -599,11 +599,11 @@ msgstr "Podrobnosti napake"
 msgid "Copy Error"
 msgstr "Kopiraj napako"
 
-#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1427
+#: js/gdm/authPrompt.js:63 js/misc/timeLimitsManager.js:1443
 msgid "Screen Time Limit Reached"
 msgstr "Dosežena omejitev časa pred zaslonom"
 
-#: js/gdm/authPrompt.js:67
+#: js/gdm/authPrompt.js:69
 msgid ""
 "Daily limit for screen time on this device has been reached. Resume tomorrow."
 msgstr ""
@@ -611,23 +611,23 @@ msgstr ""
 "Nadaljujte jutri."
 
 #. Translators: this is for ignoring a screen time limit for parental controls
-#: js/gdm/authPrompt.js:75
+#: js/gdm/authPrompt.js:77
 msgid "Ignore"
 msgstr "Prezri"
 
-#: js/gdm/authPrompt.js:269
+#: js/gdm/authPrompt.js:312
 msgid "Back"
 msgstr "Nazaj"
 
-#: js/gdm/authPrompt.js:366
+#: js/gdm/authPrompt.js:409
 msgid "Submit"
 msgstr "Pošlji"
 
-#: js/gdm/authPrompt.js:533 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:575 js/gdm/authServicesLegacy.js:35
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
-#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:349
+#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:347
 #: subprojects/extensions-tool/src/command-upload.c:252
 msgid "Password"
 msgstr "Geslo"
@@ -644,39 +644,39 @@ msgstr "Vstavi varnostni ključ"
 msgid "Unlock with fingerprint"
 msgstr "Odkleni s prstnim odtisom"
 
-#: js/gdm/authServicesLegacy.js:31
+#: js/gdm/authServicesLegacy.js:41
 msgid "Smartcard"
 msgstr "Pametna kartica"
 
-#: js/gdm/authServicesLegacy.js:37
+#: js/gdm/authServicesLegacy.js:47
 msgid "Fingerprint"
 msgstr "Prstni odtis"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/authServicesLegacy.js:194
+#: js/gdm/authServicesLegacy.js:219
 msgid "(or swipe finger across reader)"
 msgstr "(ali pa povlecite prst prek bralnika)"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/authServicesLegacy.js:197
+#: js/gdm/authServicesLegacy.js:222
 msgid "(or place finger on reader)"
 msgstr "(ali pa povlecite prst po bralniku)"
 
-#: js/gdm/authServicesSSSDSwitchable.js:467
+#: js/gdm/authServicesSSSDSwitchable.js:477
 msgid "Insert Smartcard"
 msgstr "Vstavi pametno kartico"
 
-#: js/gdm/authServicesSSSDSwitchable.js:468
+#: js/gdm/authServicesSSSDSwitchable.js:478
 msgid "Select Identity"
 msgstr "Izberite istovetnost"
 
-#: js/gdm/authServicesSSSDSwitchable.js:507
+#: js/gdm/authServicesSSSDSwitchable.js:517
 msgid "Organization"
 msgstr "Organizacija"
 
-#: js/gdm/authServicesSSSDSwitchable.js:534
+#: js/gdm/authServicesSSSDSwitchable.js:544
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
@@ -685,7 +685,7 @@ msgstr ""
 "Ostalo vam je še %d poskusov. Če se šifrirni ključ zaklene, ne boste več "
 "mogli dostopati do svojega računa."
 
-#: js/gdm/authServicesSSSDSwitchable.js:561 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:571 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "Končano"
 
@@ -746,11 +746,11 @@ msgstr ""
 "Z vsiljeno zaustavitvijo se zaustavijo vsi zagnani procesi in programi, kar "
 "lahko povzroči izgubo podatkov."
 
-#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:191
-#: js/ui/audioDeviceSelection.js:60 js/ui/components/networkAgent.js:114
-#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:402
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:399
-#: js/ui/shellMountOperation.js:409
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
+#: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
+#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
+#: js/ui/extensionDownloader.js:306 js/ui/shellMountOperation.js:397
+#: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -758,52 +758,56 @@ msgstr "Prekliči"
 msgid "Force Stop"
 msgstr "Vsili končanje"
 
-#: js/gdm/loginDialog.js:53 js/gdm/loginDialog.js:534 js/ui/unlockDialog.js:679
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:537 js/ui/unlockDialog.js:772
 msgid "Login Options"
 msgstr "Možnosti prijave"
 
-#: js/gdm/loginDialog.js:54
+#: js/gdm/loginDialog.js:53
 msgid "Session Type"
 msgstr "Vrsta seje"
 
-#: js/gdm/loginDialog.js:332 js/ui/status/accessibility.js:35
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
 msgstr "Dostopnost"
 
-#: js/gdm/loginDialog.js:450
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "Ali vašega uporabniškega imena ni na seznamu?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1100
+#: js/gdm/loginDialog.js:1122
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(na primer, uporabnika ali %s)"
 
-#: js/gdm/loginDialog.js:1107 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1129 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Uporabniško ime"
 
-#: js/gdm/loginDialog.js:1171
+#: js/gdm/loginDialog.js:1194
 msgid "Login Attempt Timed Out"
 msgstr "Poskus prijave je časovno potekel"
 
-#: js/gdm/loginDialog.js:1172
+#: js/gdm/loginDialog.js:1195
 msgid "Login took too long, please try again"
 msgstr "Prijava je trajala predolgo, poskusite znova"
 
-#: js/gdm/loginDialog.js:1534
+#: js/gdm/loginDialog.js:1558
 msgid "Login Window"
 msgstr "Prijavno okno"
 
-#: js/gdm/userVerifier.js:306
+#: js/gdm/userVerifier.js:194
+msgid "User verifier connection closed unexpectedly"
+msgstr "Povezava s preveriteljem uporabnikov se je nepričakovano prekinila"
+
+#: js/gdm/userVerifier.js:343
 msgid "Authentication error"
 msgstr "Napaka overitve"
 
-#: js/gdm/webLogin.js:63
+#: js/gdm/webLogin.js:104
 msgid "Login code: "
 msgstr "Koda prijave:"
 
@@ -1012,7 +1016,7 @@ msgstr[1] "Odmor čez %d sekundo"
 msgstr[2] "Odmor čez %d sekundi"
 msgstr[3] "Odmor čez %d sekunde"
 
-#: js/misc/brightnessManager.js:292 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:205 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "Svetlost"
 
@@ -1113,15 +1117,15 @@ msgctxt "search-result"
 msgid "Lock Screen Rotation"
 msgstr "Vrtenje zaklepanja zaslona"
 
-#: js/misc/timeLimitsManager.js:468
+#: js/misc/timeLimitsManager.js:473
 msgid "GNOME needs to save screen time data"
 msgstr "GNOME mora shraniti podatke o času pred zaslonom"
 
-#: js/misc/timeLimitsManager.js:1392
+#: js/misc/timeLimitsManager.js:1408
 msgid "Screen Time Limit is almost up"
 msgstr "Omejitev časa pred zaslonom se izteka"
 
-#: js/misc/timeLimitsManager.js:1394
+#: js/misc/timeLimitsManager.js:1410
 #, javascript-format
 msgid "The computer will lock in %d second."
 msgid_plural "The computer will lock in %d seconds."
@@ -1130,7 +1134,7 @@ msgstr[1] "Sistem se bo zaklenil čez %d sekundo."
 msgstr[2] "Sistem se bo zaklenil čez %d sekundi."
 msgstr[3] "Sistem se bo zaklenil čez %d sekunde."
 
-#: js/misc/timeLimitsManager.js:1402
+#: js/misc/timeLimitsManager.js:1418
 #, javascript-format
 msgid "Screen Time Limit in %d Minute"
 msgid_plural "Screen Time Limit in %d Minutes"
@@ -1139,11 +1143,11 @@ msgstr[1] "Omejitev časa pred zaslonom poteče čez %d minuto"
 msgstr[2] "Omejitev časa pred zaslonom poteče čez %d minuti"
 msgstr[3] "Omejitev časa pred zaslonom poteče čez %d minute"
 
-#: js/misc/timeLimitsManager.js:1406
+#: js/misc/timeLimitsManager.js:1422
 msgid "Your screen time limit is approaching"
 msgstr "Omejitev časa pred zaslonom se približuje"
 
-#: js/misc/timeLimitsManager.js:1428
+#: js/misc/timeLimitsManager.js:1444
 msgid "It’s time to stop using the device"
 msgstr "Čas je, da prenehate uporabljati napravo"
 
@@ -1320,15 +1324,15 @@ msgstr "Dovoli"
 msgid "App grid"
 msgstr "Mreža programov"
 
-#: js/ui/appDisplay.js:1737
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
 msgstr "Neimenovana mapa"
 
-#: js/ui/appDisplay.js:2564
+#: js/ui/appDisplay.js:2561
 msgid "Folder name"
 msgstr "Ime mape"
 
-#: js/ui/appDisplay.js:2587
+#: js/ui/appDisplay.js:2584
 msgid "Edit folder name"
 msgstr "Uredi ime mape"
 
@@ -1342,7 +1346,7 @@ msgstr "%s je dodan med pripete programe"
 msgid "%s Unpinned From Dash"
 msgstr "%s je odstranjen iz pripetih programov"
 
-#: js/ui/appFavorites.js:149 js/ui/main.js:304
+#: js/ui/appFavorites.js:149 js/ui/main.js:302
 msgid "Undo"
 msgstr "Razveljavi"
 
@@ -1379,23 +1383,23 @@ msgstr "Zaženi z uporabo vgrajene grafične kartice"
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Zaženi z uporabo samostojne grafične kartice"
 
-#: js/ui/audioDeviceSelection.js:46
+#: js/ui/audioDeviceSelection.js:47
 msgid "Select Audio Device"
 msgstr "Izbor zvokovne naprave"
 
-#: js/ui/audioDeviceSelection.js:67 js/ui/status/volume.js:81
+#: js/ui/audioDeviceSelection.js:68 js/ui/status/volume.js:81
 msgid "Sound Settings"
 msgstr "Nastavitve zvoka"
 
-#: js/ui/audioDeviceSelection.js:75
+#: js/ui/audioDeviceSelection.js:76
 msgid "Headphones"
 msgstr "Slušalke"
 
-#: js/ui/audioDeviceSelection.js:77
+#: js/ui/audioDeviceSelection.js:78
 msgid "Headset"
 msgstr "Slušalka"
 
-#: js/ui/audioDeviceSelection.js:79 js/ui/status/volume.js:372
+#: js/ui/audioDeviceSelection.js:80 js/ui/status/volume.js:372
 msgid "Microphone"
 msgstr "Mikrofon"
 
@@ -1469,7 +1473,7 @@ msgstr "S"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
 #.
-#: js/ui/calendar.js:425
+#: js/ui/calendar.js:431
 msgid "%OB"
 msgstr "%OB"
 
@@ -1482,7 +1486,7 @@ msgstr "%OB"
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
 #.
-#: js/ui/calendar.js:435
+#: js/ui/calendar.js:441
 msgid "%OB %Y"
 msgstr "%OB %Y"
 
@@ -1539,19 +1543,19 @@ msgstr "Vsili končanje"
 msgid "Wait"
 msgstr "Počakaj"
 
-#: js/ui/components/automountManager.js:82
+#: js/ui/components/automountManager.js:87
 msgid "External drive connected"
 msgstr "Zunanji pogon je priklopljen"
 
-#: js/ui/components/automountManager.js:95
+#: js/ui/components/automountManager.js:100
 msgid "External drive disconnected"
 msgstr "Zunanji pogon je odklopljen"
 
-#: js/ui/components/automountManager.js:209
+#: js/ui/components/automountManager.js:214
 msgid "Unable to unlock volume"
 msgstr "Ni mogoče odkleniti nosilca"
 
-#: js/ui/components/automountManager.js:210
+#: js/ui/components/automountManager.js:215
 msgid "The installed udisks version does not support the PIM setting"
 msgstr "Nameščena različica udisks ne podpira nastavitev PIM"
 
@@ -1576,7 +1580,7 @@ msgid ""
 msgstr "Vzpostavitev povezave je mogoča tudi z gumbom »WPS« na usmerjevalniku."
 
 #: js/ui/components/networkAgent.js:108 js/ui/status/bluetooth.js:245
-#: js/ui/status/network.js:360 js/ui/status/network.js:444
+#: js/ui/status/network.js:361 js/ui/status/network.js:445
 msgid "Connect"
 msgstr "Poveži"
 
@@ -1660,11 +1664,11 @@ msgstr "Overi"
 #. * requested authentication was not gained; this can happen
 #. * because of an authentication error (like invalid password),
 #. * for instance.
-#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:432
+#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:430
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Overitev je spodletela.. Poskusite znova."
 
-#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:408
+#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:411
 msgid "Windows"
 msgstr "Okna"
 
@@ -1674,7 +1678,7 @@ msgstr "Pokaži programe"
 
 #. Translators: this is the name of the dock/favorites area on
 #. the bottom of the overview
-#: js/ui/dash.js:400
+#: js/ui/dash.js:401
 msgid "Dash"
 msgstr "Pregledna plošča"
 
@@ -1734,46 +1738,46 @@ msgstr "%d.%m"
 msgid "No Events"
 msgstr "Ni dogodkov"
 
-#: js/ui/dateMenu.js:412
+#: js/ui/dateMenu.js:411
 msgid "Add World Clocks…"
 msgstr "Dodaj svetovni čas …"
 
-#: js/ui/dateMenu.js:413
+#: js/ui/dateMenu.js:412
 msgid "World Clocks"
 msgstr "Svetovni časi"
 
-#: js/ui/dateMenu.js:704
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "Poteka nalaganje …"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "Preglej splet za podrobnosti o vremenu"
 
-#: js/ui/dateMenu.js:716
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "Podatki o vremenu trenutno niso na voljo."
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "Vreme"
 
-#: js/ui/dateMenu.js:728
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "Izberi kraj z vremensko napovedjo …"
 
-#: js/ui/endSessionDialog.js:46
+#: js/ui/endSessionDialog.js:47
 #, javascript-format
 msgctxt "title"
 msgid "Log Out %s"
 msgstr "Odjava %s"
 
-#: js/ui/endSessionDialog.js:47
+#: js/ui/endSessionDialog.js:48
 msgctxt "title"
 msgid "Log Out"
 msgstr "Odjava"
 
-#: js/ui/endSessionDialog.js:50
+#: js/ui/endSessionDialog.js:51
 #, javascript-format
 msgid "%s will be logged out automatically in %d second"
 msgid_plural "%s will be logged out automatically in %d seconds"
@@ -1782,7 +1786,7 @@ msgstr[1] "Uporabnik %s bo samodejno odjavljen čez %d sekundo."
 msgstr[2] "Uporabnik %s bo samodejno odjavljen čez %d sekundi."
 msgstr[3] "Uporabnik %s bo samodejno odjavljen čez %d sekunde."
 
-#: js/ui/endSessionDialog.js:56
+#: js/ui/endSessionDialog.js:57
 #, javascript-format
 msgid "You will be logged out automatically in %d second"
 msgid_plural "You will be logged out automatically in %d seconds"
@@ -1791,22 +1795,22 @@ msgstr[1] "Samodejno boste odjavljeni čez %d sekundo."
 msgstr[2] "Samodejno boste odjavljeni čez %d sekundi."
 msgstr[3] "Samodejno boste odjavljeni čez %d sekunde."
 
-#: js/ui/endSessionDialog.js:63
+#: js/ui/endSessionDialog.js:64
 msgctxt "button"
 msgid "Log Out"
 msgstr "Odjavi"
 
-#: js/ui/endSessionDialog.js:69 js/ui/status/system.js:180
+#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:180
 msgctxt "title"
 msgid "Power Off"
 msgstr "Izklop sistema"
 
-#: js/ui/endSessionDialog.js:70
+#: js/ui/endSessionDialog.js:71
 msgctxt "title"
 msgid "Install Updates & Power Off"
 msgstr "Namesti posodobitve in ugasni računalnik"
 
-#: js/ui/endSessionDialog.js:73
+#: js/ui/endSessionDialog.js:74
 #, javascript-format
 msgid "The system will power off automatically in %d second"
 msgid_plural "The system will power off automatically in %d seconds"
@@ -1815,27 +1819,27 @@ msgstr[1] "Sistem se bo samodejno izklopil čez %d sekundo."
 msgstr[2] "Sistem se bo samodejno izklopil čez %d sekundi."
 msgstr[3] "Sistem se bo samodejno izklopil čez %d sekunde."
 
-#: js/ui/endSessionDialog.js:77 js/ui/endSessionDialog.js:96
+#: js/ui/endSessionDialog.js:78 js/ui/endSessionDialog.js:97
 msgctxt "checkbox"
 msgid "Install pending software updates"
 msgstr "Namesti pripravljene posodobitve programov"
 
-#: js/ui/endSessionDialog.js:81
+#: js/ui/endSessionDialog.js:82
 msgctxt "button"
 msgid "Power Off"
 msgstr "Izklopi"
 
-#: js/ui/endSessionDialog.js:88
+#: js/ui/endSessionDialog.js:89
 msgctxt "title"
 msgid "Restart"
 msgstr "Ponoven zagon"
 
-#: js/ui/endSessionDialog.js:89
+#: js/ui/endSessionDialog.js:90
 msgctxt "title"
 msgid "Install Updates & Restart"
 msgstr "Namestitev posodobitev in ponoven zagon računalnika"
 
-#: js/ui/endSessionDialog.js:92
+#: js/ui/endSessionDialog.js:93
 #, javascript-format
 msgid "The system will restart automatically in %d second"
 msgid_plural "The system will restart automatically in %d seconds"
@@ -1844,17 +1848,17 @@ msgstr[1] "Sistem se bo samodejno ponovno zagnal čez %d sekundo."
 msgstr[2] "Sistem se bo samodejno ponovno zagnal čez %d sekundi."
 msgstr[3] "Sistem se bo samodejno ponovno zagnal čez %d sekunde."
 
-#: js/ui/endSessionDialog.js:100
+#: js/ui/endSessionDialog.js:101
 msgctxt "button"
 msgid "Restart"
 msgstr "Ponovno zaženi"
 
-#: js/ui/endSessionDialog.js:108
+#: js/ui/endSessionDialog.js:109
 msgctxt "title"
 msgid "Restart & Install Updates"
 msgstr "Namesti posodobitve in ponovno zaženi"
 
-#: js/ui/endSessionDialog.js:111
+#: js/ui/endSessionDialog.js:112
 #, javascript-format
 msgid "The system will automatically restart and install updates in %d second"
 msgid_plural ""
@@ -1868,71 +1872,71 @@ msgstr[2] ""
 msgstr[3] ""
 "Sistem bo samodejno namestil pakete in se nato ponovno zagnal %d sekunde."
 
-#: js/ui/endSessionDialog.js:118
+#: js/ui/endSessionDialog.js:119
 msgctxt "button"
 msgid "Restart & Install"
 msgstr "Ponovno zaženi in namesti"
 
-#: js/ui/endSessionDialog.js:120
+#: js/ui/endSessionDialog.js:121
 msgctxt "button"
 msgid "Install & Power Off"
 msgstr "Namesti in izklopi napravo"
 
-#: js/ui/endSessionDialog.js:121
+#: js/ui/endSessionDialog.js:122
 msgctxt "checkbox"
 msgid "Power off after updates are installed"
 msgstr "Izklopi napravo po uspešnem nameščanju posodobitev"
 
-#: js/ui/endSessionDialog.js:262
+#: js/ui/endSessionDialog.js:263
 msgid "Low battery power: please plug in before installing updates"
 msgstr ""
 "Nizka napolnjenost bateriije: pred nameščanjem posodobitev je priporočljivo, "
 "da se priključite v el. omrežje."
 
-#: js/ui/endSessionDialog.js:271
+#: js/ui/endSessionDialog.js:272
 msgid "Some applications are busy or have unsaved work"
 msgstr ""
 "Nekateri programi se ne odzivajo, ali pa so odprte neshranjene datoteke."
 
-#: js/ui/endSessionDialog.js:276
+#: js/ui/endSessionDialog.js:277
 msgid "Other users are logged in"
 msgstr "V sistem so prijavljeni tudi drugi uporabniki."
 
-#: js/ui/endSessionDialog.js:432
+#: js/ui/endSessionDialog.js:436
 msgctxt "button"
 msgid "Boot Options"
 msgstr "Možnosti zagona"
 
 #. Translators: Remote here refers to a remote session, like a ssh login
-#: js/ui/endSessionDialog.js:637
+#: js/ui/endSessionDialog.js:641
 #, javascript-format
 msgid "%s (remote)"
 msgstr "%s (oddaljeno)"
 
 #. Translators: Console here refers to a tty like a VT console
-#: js/ui/endSessionDialog.js:640
+#: js/ui/endSessionDialog.js:644
 #, javascript-format
 msgid "%s (console)"
 msgstr "%s (konzola)"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:310
 msgid "Install"
 msgstr "Namesti"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:316
 msgid "Install Extension"
 msgstr "Namesti razširitev"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:317
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
 msgstr "Ali želite prejeti in namestiti »%s« prek extensions.gnome.org?"
 
-#: js/ui/extensionSystem.js:354
+#: js/ui/extensionSystem.js:356
 msgid "Extension Updates Available"
 msgstr "Na voljo so posodobitve razširitev"
 
-#: js/ui/extensionSystem.js:355
+#: js/ui/extensionSystem.js:357
 msgid "Extension updates are ready to be installed"
 msgstr "Posodobitve razširitev so pripravljene na namestitev."
 
@@ -2006,7 +2010,7 @@ msgstr "Pusti omogočeno"
 msgid "Turn On"
 msgstr "Omogoči"
 
-#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:455
+#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:456
 msgid "Turn Off"
 msgstr "Onemogoči"
 
@@ -2072,19 +2076,19 @@ msgstr "Poglej vir"
 msgid "Web Page"
 msgstr "Spletna stran"
 
-#: js/ui/main.js:300
+#: js/ui/main.js:298
 msgid "System was put in unsafe mode"
 msgstr "Sistem je v ne-varnem načinu"
 
-#: js/ui/main.js:301
+#: js/ui/main.js:299
 msgid "Apps now have unrestricted access"
 msgstr "Programi imajo zdaj neomejen dostop"
 
-#: js/ui/main.js:362
+#: js/ui/main.js:360
 msgid "Logged in as a privileged user"
 msgstr "Zaznana je prijava s skrbniškimi dovoljenji"
 
-#: js/ui/main.js:363
+#: js/ui/main.js:361
 msgid ""
 "Running a session as a privileged user should be avoided for security "
 "reasons. If possible, you should log in as a normal user."
@@ -2092,18 +2096,18 @@ msgstr ""
 "Zagona seje s skrbniškim računom se je treba iz varnostnih razlogov "
 "izogibati. Priporočljivo je uporabljati običajen uporabniški račun."
 
-#: js/ui/main.js:411
+#: js/ui/main.js:409
 msgid "Screen Lock disabled"
 msgstr "Zaklep zaslona je onemogočen"
 
-#: js/ui/main.js:412
+#: js/ui/main.js:410
 msgid "Screen Locking requires the GNOME display manager"
 msgstr ""
 "Zaklepanje zaslona zahteva namestitev upravljalnika zaslona za okolje GNOME."
 
 #. Translators: this is the string displayed in the header when a message
 #. source doesn't have a name
-#: js/ui/messageList.js:405
+#: js/ui/messageList.js:407
 msgid "Unknown App"
 msgstr "Neznan program"
 
@@ -2123,11 +2127,11 @@ msgstr "Neznan naslov"
 #. in the search entry when no search is
 #. active; it should not exceed ~30
 #. characters.
-#: js/ui/overviewControls.js:331
+#: js/ui/overviewControls.js:332
 msgid "Type to search"
 msgstr "Poišči …"
 
-#: js/ui/overviewControls.js:396
+#: js/ui/overviewControls.js:399
 msgid "Apps"
 msgstr "Programi"
 
@@ -2196,15 +2200,15 @@ msgstr "Vrhnja vrstica"
 msgid "Open menu"
 msgstr "Odpri meni"
 
-#: js/ui/runDialog.js:74
+#: js/ui/runDialog.js:69
 msgid "Run a Command"
 msgstr "Zaženi ukaz"
 
-#: js/ui/runDialog.js:92
+#: js/ui/runDialog.js:88
 msgid "Press ESC to close"
 msgstr "Pritisnite tipko Esc za končanje"
 
-#: js/ui/screenShield.js:226
+#: js/ui/screenShield.js:230
 msgid "GNOME needs to lock the screen"
 msgstr "Zakleniti je treba zaslon"
 
@@ -2213,130 +2217,130 @@ msgstr "Zakleniti je treba zaslon"
 msgid "Screen Capture"
 msgstr "Zajem zaslona"
 
-#: js/ui/screenshot.js:1690
+#: js/ui/screenshot.js:1683
 msgid "Selection"
 msgstr "Izbor"
 
-#: js/ui/screenshot.js:1700
+#: js/ui/screenshot.js:1693
 msgid "Area Selection"
 msgstr "Izbor polja"
 
-#: js/ui/screenshot.js:1705
+#: js/ui/screenshot.js:1698
 msgid "Screen"
 msgstr "Zaslon"
 
-#: js/ui/screenshot.js:1715
+#: js/ui/screenshot.js:1708
 msgid "Screen Selection"
 msgstr "Izbor zaslona"
 
-#: js/ui/screenshot.js:1720
+#: js/ui/screenshot.js:1713
 msgid "Window"
 msgstr "Okno"
 
-#: js/ui/screenshot.js:1730
+#: js/ui/screenshot.js:1723
 msgid "Window Selection"
 msgstr "Izbor okna"
 
-#: js/ui/screenshot.js:1755 js/ui/status/system.js:117
+#: js/ui/screenshot.js:1748 js/ui/status/system.js:117
 msgid "Take Screenshot"
 msgstr "Zajemi zaslonsko sliko"
 
-#: js/ui/screenshot.js:1771
+#: js/ui/screenshot.js:1764
 msgid "Record Screen"
 msgstr "Zajem zaslona"
 
 #. Translators: since this string refers to an action,
 #. it needs to be phrased as a verb.
-#: js/ui/screenshot.js:1788
+#: js/ui/screenshot.js:1781
 msgid "Capture"
 msgstr "Zajemi"
 
-#: js/ui/screenshot.js:1810
+#: js/ui/screenshot.js:1803
 msgid "Show Pointer"
 msgstr "Pokaži kazalnik"
 
 #. Translators: this is the folder where recorded
 #. screencasts are stored.
-#: js/ui/screenshot.js:2443
+#: js/ui/screenshot.js:2436
 msgid "Screencasts"
 msgstr "Zaslonski posnetek"
 
 #. Translators: this is a filename used for screencast
 #. * recording, where "%d" and "%t" date and time, e.g.
 #. * "Screencast From 07-17-2013 10:00:46 PM"
-#: js/ui/screenshot.js:2448
+#: js/ui/screenshot.js:2441
 #, no-c-format
 msgid "Screencast From %d %t"
 msgstr "Zaslonski posnetek %d %t"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2494
+#: js/ui/screenshot.js:2487
 msgid "Screencast Recorded"
 msgstr "Zaslonski posnetek je zajet"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2507
+#: js/ui/screenshot.js:2500
 msgid "Screencast Failed to Start"
 msgstr "Zaganjanje zaslonskega posnetka je spodletelo"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2513
+#: js/ui/screenshot.js:2506
 msgid "Screencast Failed: Out of Disk Space"
 msgstr "Zaslonski posnetek je spodletel: ni več prostora na disku"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
-#: js/ui/screenshot.js:2519
+#: js/ui/screenshot.js:2512
 msgid "Screencast Failed, Please Try Again"
 msgstr "Zaslonski posnetek je spodletel, poskusite znova"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2522
+#: js/ui/screenshot.js:2515
 msgid "Screencast Failed"
 msgstr "Zaslonski posnetek je spodletel"
 
 #. Translators: notification body when a screencast was recorded.
-#: js/ui/screenshot.js:2535
+#: js/ui/screenshot.js:2528
 msgid "Click here to view the video"
 msgstr "Kliknite za ogled posnetka."
 
 #. Translators: button on the screencast notification.
 #. Translators: button on the screenshot notification.
-#: js/ui/screenshot.js:2543 js/ui/screenshot.js:2761
+#: js/ui/screenshot.js:2536 js/ui/screenshot.js:2759
 msgid "Show in Files"
 msgstr "Pokaži v mapi"
 
 #. Translators: this is the name of the file that the screenshot is
 #. saved to. The placeholder is a timestamp, e.g. "2017-05-21 12-24-03".
-#: js/ui/screenshot.js:2707
+#: js/ui/screenshot.js:2705
 #, javascript-format
 msgid "Screenshot From %s"
 msgstr "Zaslonski posnetek %s"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2751
+#: js/ui/screenshot.js:2749
 msgid "Screenshot Captured"
 msgstr "Zaslonska slika je zajeta"
 
 #. Translators: notification body when a screenshot was captured.
-#: js/ui/screenshot.js:2753
+#: js/ui/screenshot.js:2751
 msgid "You can paste the image from the clipboard"
 msgstr "Prilepite lahko sliko iz odložišča."
 
-#: js/ui/screenshot.js:2812 js/ui/screenshot.js:2975
+#: js/ui/screenshot.js:2810 js/ui/screenshot.js:2973
 msgid "Screenshot taken"
 msgstr "Zaslonska slika je zajeta"
 
-#: js/ui/search.js:884
+#: js/ui/search.js:874
 msgid "Searching"
 msgstr "Poteka iskanje"
 
-#: js/ui/search.js:887
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "Ni najdenih zadetkov."
 
-#: js/ui/search.js:1023
+#: js/ui/search.js:1014
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2369,20 +2373,20 @@ msgstr "Skrij besedilo"
 msgid "Caps lock is on"
 msgstr "Vključena je tipka zaklepa velikosti črk."
 
-#: js/ui/shellMountOperation.js:303
+#: js/ui/shellMountOperation.js:301
 msgid "Hidden Volume"
 msgstr "Skrit razdelek"
 
-#: js/ui/shellMountOperation.js:306
+#: js/ui/shellMountOperation.js:304
 msgid "Windows System Volume"
 msgstr "Sistemska glasnost"
 
-#: js/ui/shellMountOperation.js:309
+#: js/ui/shellMountOperation.js:307
 msgid "Uses Keyfiles"
 msgstr "Uporablja nastavitvene datoteke"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:317
+#: js/ui/shellMountOperation.js:315
 #, javascript-format
 msgid ""
 "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
@@ -2390,7 +2394,7 @@ msgstr ""
 "Za odklepanje pogona, ki uporablja nastavitvene datoteke, uporabite orodje "
 "<i>%s</i>."
 
-#: js/ui/shellMountOperation.js:321
+#: js/ui/shellMountOperation.js:319
 msgid ""
 "You need an external utility like <i>Disks</i> to unlock a volume that uses "
 "keyfiles"
@@ -2398,25 +2402,25 @@ msgstr ""
 "Za odklepanje je treba uporabiti zunanje orodje, kot je program <i>Diski</"
 "i>, ki podpira uporabo ključnih datotek."
 
-#: js/ui/shellMountOperation.js:329
+#: js/ui/shellMountOperation.js:327
 msgid "PIM Number"
 msgstr "Koda PIM"
 
-#: js/ui/shellMountOperation.js:388
+#: js/ui/shellMountOperation.js:386
 msgid "Remember Password"
 msgstr "Zapomni si geslo"
 
-#: js/ui/shellMountOperation.js:403
+#: js/ui/shellMountOperation.js:401
 msgid "Unlock"
 msgstr "Odkleni"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:417
+#: js/ui/shellMountOperation.js:415
 #, javascript-format
 msgid "Open %s"
 msgstr "Odpri %s"
 
-#: js/ui/shellMountOperation.js:453
+#: js/ui/shellMountOperation.js:451
 msgid "The PIM must be a number or empty"
 msgstr "Vrednost PIM mora biti številka ali prazno polje."
 
@@ -2464,7 +2468,7 @@ msgstr "Nastavitve dostopnosti"
 msgid "Large Text"
 msgstr "Veliko besedilo"
 
-#: js/ui/status/autoRotate.js:14
+#: js/ui/status/autoRotate.js:12
 msgid "Auto Rotate"
 msgstr "Samodejno zavrti"
 
@@ -2510,26 +2514,26 @@ msgstr "Nizko"
 msgid "High"
 msgstr "Visoko"
 
-#: js/ui/status/backlight.js:158 js/ui/status/keyboard.js:877
+#: js/ui/status/backlight.js:156 js/ui/status/keyboard.js:877
 msgid "Keyboard"
 msgstr "Tipkovnica"
 
-#: js/ui/status/backlight.js:160
+#: js/ui/status/backlight.js:158
 msgid "Open keyboard brightness menu"
 msgstr "Odpri meni svetlost tipkovnice"
 
-#: js/ui/status/bluetooth.js:245 js/ui/status/network.js:360
+#: js/ui/status/bluetooth.js:245 js/ui/status/network.js:361
 msgid "Disconnect"
 msgstr "Prekini povezavo"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:266 js/ui/status/network.js:354
+#: js/ui/status/bluetooth.js:266 js/ui/status/network.js:355
 #, javascript-format
 msgid "Disconnect %s"
 msgstr "Prekini povezavo %s"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:268 js/ui/status/network.js:356
+#: js/ui/status/bluetooth.js:268 js/ui/status/network.js:357
 #, javascript-format
 msgid "Connect to %s"
 msgstr "Poveži z mestom %s"
@@ -2542,7 +2546,7 @@ msgstr "Bluetooth"
 msgid "Open Bluetooth menu"
 msgstr "Odpri meni Bluetooth"
 
-#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1925
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "Nastavitve za Bluetooth"
 
@@ -2624,36 +2628,36 @@ msgstr "Zavrni dostop"
 msgid "Grant Access"
 msgstr "Dovoli dostop"
 
-#: js/ui/status/network.js:62
+#: js/ui/status/network.js:63
 msgid "<unknown>"
 msgstr "<neznano>"
 
-#: js/ui/status/network.js:1060
+#: js/ui/status/network.js:1061
 msgid "Secure"
 msgstr "Povezava je varna"
 
-#: js/ui/status/network.js:1060
+#: js/ui/status/network.js:1061
 msgid "Not secure"
 msgstr "Povezava ni varna"
 
-#: js/ui/status/network.js:1061
+#: js/ui/status/network.js:1062
 #, javascript-format
 msgid "Signal strength %s%%"
 msgstr "Moč signala %s%%"
 
 #. translators: The first placeholder is the network name, the second and indication whether it is secure, and the last the signal strength indication
-#: js/ui/status/network.js:1063
+#: js/ui/status/network.js:1064
 #, javascript-format
 msgid "%s, %s, %s"
 msgstr "%s, %s, %s"
 
 #. Translators: %s is a network identifier
-#: js/ui/status/network.js:1166
+#: js/ui/status/network.js:1167
 #, javascript-format
 msgid "%s Hotspot"
 msgstr "Vroča točka %s"
 
-#: js/ui/status/network.js:1447
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
@@ -2662,81 +2666,81 @@ msgstr[1] "%d povezana"
 msgstr[2] "%d povezani"
 msgstr[3] "%d povezane"
 
-#: js/ui/status/network.js:1545 js/ui/status/network.js:1562
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1546
+#: js/ui/status/network.js:1556
 msgid "Open VPN menu"
 msgstr "Odpri meni VPN"
 
-#: js/ui/status/network.js:1547
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "Nastavitve VPN"
 
-#: js/ui/status/network.js:1807
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Omrežje Wi-Fi"
 
-#: js/ui/status/network.js:1808
+#: js/ui/status/network.js:1819
 msgid "Open Wi–Fi menu"
 msgstr "Odpri meni Wi-Fi"
 
-#: js/ui/status/network.js:1810
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "Vsa omrežja"
 
-#: js/ui/status/network.js:1907
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "Žične povezave"
 
-#: js/ui/status/network.js:1908
+#: js/ui/status/network.js:1932
 msgid "Open wired connections menu"
 msgstr "Odpri meni žičnih povezav"
 
-#: js/ui/status/network.js:1909
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "Nastavitve žičnega omrežja"
 
-#: js/ui/status/network.js:1923
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "Internetna Bluetooth točka"
 
-#: js/ui/status/network.js:1924
+#: js/ui/status/network.js:1948
 msgid "Open Bluetooth tethers menu"
 msgstr "Odpri meni deljene točke Bluetooth"
 
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1931
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "Bluetooth Internet"
 
-#: js/ui/status/network.js:1944
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "Mobilne povezave"
 
-#: js/ui/status/network.js:1945
+#: js/ui/status/network.js:1969
 msgid "Open mobile connections menu"
 msgstr "Odpri meni mobilne povezave"
 
-#: js/ui/status/network.js:1947
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "Nastavitve mobilnega širokopasovnega dostopa"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1956
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "Mobilno omrečje"
 
-#: js/ui/status/network.js:1990
+#: js/ui/status/network.js:2014
 msgid "Sign in to Network"
 msgstr "Prijavi v omrežje"
 
-#: js/ui/status/network.js:2177
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "Povezovanje je spodletelo"
 
-#: js/ui/status/network.js:2178
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "Omogočanje omrežne povezave je spodletelo."
 
@@ -2790,7 +2794,7 @@ msgstr "Zaustavi zaslonski posnetek"
 msgid "Stop Screen Sharing"
 msgstr "Prekini souporabo zaslona"
 
-#: js/ui/status/rfkill.js:97
+#: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
 msgstr "Način letala"
 
@@ -2814,11 +2818,11 @@ msgstr "Izklopi …"
 msgid "Log Out…"
 msgstr "Odjava …"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:672
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:765
 msgid "Switch User…"
 msgstr "Preklopi uporabnika …"
 
-#: js/ui/status/system.js:248
+#: js/ui/status/system.js:246
 msgctxt "action"
 msgid "Lock Screen"
 msgstr "Zakleni zaslon"
@@ -2919,27 +2923,27 @@ msgstr "Možnosti odklepanja"
 
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:420
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%A %B %-d"
 
-#: js/ui/unlockDialog.js:435
+#: js/ui/unlockDialog.js:433
 msgid "Swipe up"
 msgstr "Podrsajte navzgor"
 
-#: js/ui/unlockDialog.js:437
+#: js/ui/unlockDialog.js:435
 msgid "Click or press a key"
 msgstr "Kliknite ali pritisnite poljubno tipko"
 
-#: js/ui/unlockDialog.js:653
+#: js/ui/unlockDialog.js:746
 msgid "Unlock Window"
 msgstr "Odkleni okno"
 
-#: js/ui/unlockDialog.js:667
+#: js/ui/unlockDialog.js:760
 msgid "Log in as another user"
 msgstr "Prijavi z drugim uporabniškim imenom"
 
-#: js/ui/unlockDialog.js:695
+#: js/ui/unlockDialog.js:788
 msgid "Background Authentication Methods"
 msgstr "Metode overitve v ozadju"
 
@@ -3065,15 +3069,15 @@ msgstr "Premakni na zaslon desno"
 msgid "Close"
 msgstr "Zapri"
 
-#: src/calendar-server/reminder-watcher.c:124
+#: src/calendar-server/reminder-watcher.c:130
 msgid "Reminders"
 msgstr "Opomniki"
 
-#: src/calendar-server/reminder-watcher.c:129
+#: src/calendar-server/reminder-watcher.c:135
 msgid "Snooze"
 msgstr "Dremež"
 
-#: src/calendar-server/reminder-watcher.c:130
+#: src/calendar-server/reminder-watcher.c:136
 msgid "Dismiss"
 msgstr "Opusti"
 
@@ -3115,7 +3119,7 @@ msgstr "Gesli se ne ujemata"
 msgid "Password cannot be blank"
 msgstr "Geslo ne more biti prazna vrednost"
 
-#: src/shell-polkit-authentication-agent.c:342
+#: src/shell-polkit-authentication-agent.c:347
 msgid "Authentication dialog was dismissed by the user"
 msgstr "Uporabnik je preklical pogovorno okno overitve"
 
