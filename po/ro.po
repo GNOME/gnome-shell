@@ -12,8 +12,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gnome-shell master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-10-09 13:28+0000\n"
-"PO-Revision-Date: 2026-10-09 22:39+0300\n"
+"POT-Creation-Date: 2026-12-14 09:28+0000\n"
+"PO-Revision-Date: 2026-12-14 12:17+0200\n"
 "Last-Translator: Antonio Marin <gnmer.6qxyg@slmail.me>\n"
 "Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
 "Language: ro\n"
@@ -136,7 +136,7 @@ msgid "Record a screencast interactively"
 msgstr "Fă o înregistrare de ecran în mod interactiv"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1328
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "Sistem"
 
@@ -620,11 +620,11 @@ msgstr "Detalii eroare"
 msgid "Copy Error"
 msgstr "Copiază eroarea"
 
-#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1443
+#: js/gdm/authPrompt.js:63 js/misc/timeLimitsManager.js:1443
 msgid "Screen Time Limit Reached"
 msgstr "Limita de utilizare a ecranului a fost atinsă"
 
-#: js/gdm/authPrompt.js:67
+#: js/gdm/authPrompt.js:69
 msgid ""
 "Daily limit for screen time on this device has been reached. Resume tomorrow."
 msgstr ""
@@ -632,20 +632,20 @@ msgstr ""
 "fost atinsă. Continuă mâine."
 
 #. Translators: this is for ignoring a screen time limit for parental controls
-#: js/gdm/authPrompt.js:75
+#: js/gdm/authPrompt.js:77
 msgid "Ignore"
 msgstr "Ignoră"
 
-#: js/gdm/authPrompt.js:271
+#: js/gdm/authPrompt.js:312
 msgid "Back"
 msgstr "Înapoi"
 
 # Butonul „Submit” are iconița de „mergi mai departe” (icon_name: 'go-next-symbolic'), ceea ce înseamnă că el trece la pasul următor după ce datele au fost introduse.
-#: js/gdm/authPrompt.js:368
+#: js/gdm/authPrompt.js:409
 msgid "Submit"
 msgstr "Continuă"
 
-#: js/gdm/authPrompt.js:535 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:575 js/gdm/authServicesLegacy.js:35
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
@@ -666,39 +666,39 @@ msgstr "Introdu cheia de securitate"
 msgid "Unlock with fingerprint"
 msgstr "Deblocare cu amprenta"
 
-#: js/gdm/authServicesLegacy.js:31
+#: js/gdm/authServicesLegacy.js:41
 msgid "Smartcard"
 msgstr "Smartcard"
 
-#: js/gdm/authServicesLegacy.js:37
+#: js/gdm/authServicesLegacy.js:47
 msgid "Fingerprint"
 msgstr "Amprentă"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/authServicesLegacy.js:194
+#: js/gdm/authServicesLegacy.js:219
 msgid "(or swipe finger across reader)"
 msgstr "(sau treci degetul peste cititor)"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/authServicesLegacy.js:197
+#: js/gdm/authServicesLegacy.js:222
 msgid "(or place finger on reader)"
 msgstr "(sau așează degetul pe cititor)"
 
-#: js/gdm/authServicesSSSDSwitchable.js:471
+#: js/gdm/authServicesSSSDSwitchable.js:477
 msgid "Insert Smartcard"
 msgstr "Introdu smartcard-ul"
 
-#: js/gdm/authServicesSSSDSwitchable.js:472
+#: js/gdm/authServicesSSSDSwitchable.js:478
 msgid "Select Identity"
 msgstr "Alege identitatea"
 
-#: js/gdm/authServicesSSSDSwitchable.js:511
+#: js/gdm/authServicesSSSDSwitchable.js:517
 msgid "Organization"
 msgstr "Organizația"
 
-#: js/gdm/authServicesSSSDSwitchable.js:538
+#: js/gdm/authServicesSSSDSwitchable.js:544
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
@@ -707,7 +707,7 @@ msgstr ""
 "Au rămas %d încercări. Blocarea cheii de acces îți poate împiedica accesul "
 "la cont."
 
-#: js/gdm/authServicesSSSDSwitchable.js:565 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:571 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "Gata"
 
@@ -769,10 +769,10 @@ msgstr ""
 "Oprirea forțată va închide toate aplicațiile active și poate duce la "
 "pierderi de date"
 
-#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:234
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
 #: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
 #: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:397
+#: js/ui/extensionDownloader.js:306 js/ui/shellMountOperation.js:397
 #: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "Anulează"
@@ -781,52 +781,56 @@ msgstr "Anulează"
 msgid "Force Stop"
 msgstr "Forțează oprirea"
 
-#: js/gdm/loginDialog.js:54 js/gdm/loginDialog.js:538 js/ui/unlockDialog.js:683
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:537 js/ui/unlockDialog.js:772
 msgid "Login Options"
 msgstr "Opțiuni de autentificare"
 
-#: js/gdm/loginDialog.js:55
+#: js/gdm/loginDialog.js:53
 msgid "Session Type"
 msgstr "Tipul sesiunii"
 
-#: js/gdm/loginDialog.js:333 js/ui/status/accessibility.js:35
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
 msgstr "Accesibilitate"
 
-#: js/gdm/loginDialog.js:454
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "Nu este în listă?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1104
+#: js/gdm/loginDialog.js:1122
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(utilizator sau %s)"
 
-#: js/gdm/loginDialog.js:1111 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1129 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Nume de utilizator"
 
-#: js/gdm/loginDialog.js:1175
+#: js/gdm/loginDialog.js:1194
 msgid "Login Attempt Timed Out"
 msgstr "Încercarea de autentificare a expirat"
 
-#: js/gdm/loginDialog.js:1176
+#: js/gdm/loginDialog.js:1195
 msgid "Login took too long, please try again"
 msgstr "Autentificarea a durat prea mult, încearcă din nou"
 
-#: js/gdm/loginDialog.js:1539
+#: js/gdm/loginDialog.js:1558
 msgid "Login Window"
 msgstr "Fereastră de autentificare"
 
-#: js/gdm/userVerifier.js:315
+#: js/gdm/userVerifier.js:194
+msgid "User verifier connection closed unexpectedly"
+msgstr "Conexiunea cu serviciul de verificare a fost întreruptă neașteptat"
+
+#: js/gdm/userVerifier.js:343
 msgid "Authentication error"
 msgstr "Eroare de autentificare"
 
-#: js/gdm/webLogin.js:105
+#: js/gdm/webLogin.js:104
 msgid "Login code: "
 msgstr "Codul de autentificare: "
 
@@ -1023,7 +1027,7 @@ msgstr[0] "Pauză peste %d secundă"
 msgstr[1] "Pauză peste %d secunde"
 msgstr[2] "Pauză peste %d de secunde"
 
-#: js/misc/brightnessManager.js:294 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:205 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "Luminozitate"
 
@@ -1323,15 +1327,15 @@ msgstr "Permite"
 msgid "App grid"
 msgstr "Grila de aplicații"
 
-#: js/ui/appDisplay.js:1736
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
 msgstr "Dosar fără nume"
 
-#: js/ui/appDisplay.js:2563
+#: js/ui/appDisplay.js:2561
 msgid "Folder name"
 msgstr "Numele dosarului"
 
-#: js/ui/appDisplay.js:2586
+#: js/ui/appDisplay.js:2584
 msgid "Edit folder name"
 msgstr "Modifică numele dosarului"
 
@@ -1472,7 +1476,7 @@ msgstr "S"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
 #.
-#: js/ui/calendar.js:425
+#: js/ui/calendar.js:431
 msgid "%OB"
 msgstr "%OB"
 
@@ -1485,7 +1489,7 @@ msgstr "%OB"
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
 #.
-#: js/ui/calendar.js:435
+#: js/ui/calendar.js:441
 msgid "%OB %Y"
 msgstr "%OB %Y"
 
@@ -1735,31 +1739,31 @@ msgstr "%d/%m"
 msgid "No Events"
 msgstr "Nu există evenimente"
 
-#: js/ui/dateMenu.js:412
+#: js/ui/dateMenu.js:411
 msgid "Add World Clocks…"
 msgstr "Adaugă un fus orar…"
 
-#: js/ui/dateMenu.js:413
+#: js/ui/dateMenu.js:412
 msgid "World Clocks"
 msgstr "Fusuri orare"
 
-#: js/ui/dateMenu.js:704
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "Se încarcă…"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "Este nevoie de conectare la internet pentru informații despre vreme"
 
-#: js/ui/dateMenu.js:716
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "Informațiile despre vreme nu sunt disponibile"
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "Vremea"
 
-#: js/ui/dateMenu.js:728
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "Alege o localitate…"
 
@@ -1909,15 +1913,15 @@ msgstr "%s (la distanță)"
 msgid "%s (console)"
 msgstr "%s (consolă)"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:310
 msgid "Install"
 msgstr "Instalează"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:316
 msgid "Install Extension"
 msgstr "Instalează extensia"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:317
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
 msgstr "Se descarcă și se instalează „%s” de la extensions.gnome.org?"
@@ -2192,15 +2196,15 @@ msgstr "Parte de sus"
 msgid "Open menu"
 msgstr "Deschide opțiunile"
 
-#: js/ui/runDialog.js:74
+#: js/ui/runDialog.js:69
 msgid "Run a Command"
 msgstr "Execută o comandă"
 
-#: js/ui/runDialog.js:93
+#: js/ui/runDialog.js:88
 msgid "Press ESC to close"
 msgstr "Apasă ESC pentru a închide"
 
-#: js/ui/screenShield.js:226
+#: js/ui/screenShield.js:230
 msgid "GNOME needs to lock the screen"
 msgstr "GNOME trebuie să blocheze ecranul"
 
@@ -2324,15 +2328,15 @@ msgstr "Imaginea copiată poate fi lipită"
 msgid "Screenshot taken"
 msgstr "Instantaneu de ecran efectuat"
 
-#: js/ui/search.js:872
+#: js/ui/search.js:874
 msgid "Searching"
 msgstr "Se caută"
 
-#: js/ui/search.js:875
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "Niciun rezultat"
 
-#: js/ui/search.js:1011
+#: js/ui/search.js:1014
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2459,7 +2463,7 @@ msgstr "Opțiuni Accesibilitate"
 msgid "Large Text"
 msgstr "Text mare"
 
-#: js/ui/status/autoRotate.js:14
+#: js/ui/status/autoRotate.js:12
 msgid "Auto Rotate"
 msgstr "Rotește automat"
 
@@ -2536,7 +2540,7 @@ msgstr "Bluetooth"
 msgid "Open Bluetooth menu"
 msgstr "Opțiuni pentru Bluetooth"
 
-#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1942
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "Opțiuni Bluetooth"
 
@@ -2645,7 +2649,7 @@ msgstr "%s, %s, %s"
 msgid "%s Hotspot"
 msgstr "Punct de acces %s"
 
-#: js/ui/status/network.js:1450
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
@@ -2653,81 +2657,81 @@ msgstr[0] "%d conectat"
 msgstr[1] "%d conectate"
 msgstr[2] "%d conectate"
 
-#: js/ui/status/network.js:1548 js/ui/status/network.js:1565
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1549
+#: js/ui/status/network.js:1556
 msgid "Open VPN menu"
 msgstr "Opțiuni pentru VPN"
 
-#: js/ui/status/network.js:1550
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "Opțiuni VPN"
 
-#: js/ui/status/network.js:1811
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Wi-Fi"
 
-#: js/ui/status/network.js:1812
+#: js/ui/status/network.js:1819
 msgid "Open Wi–Fi menu"
 msgstr "Opțiuni pentru Wi–Fi"
 
-#: js/ui/status/network.js:1814
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "Toate rețelele"
 
-#: js/ui/status/network.js:1924
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "Conexiuni prin cablu"
 
-#: js/ui/status/network.js:1925
+#: js/ui/status/network.js:1932
 msgid "Open wired connections menu"
 msgstr "Opțiuni pentru Conexiuni prin cablu"
 
-#: js/ui/status/network.js:1926
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "Opțiuni Conexiuni prin cablu"
 
-#: js/ui/status/network.js:1940
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "Conexiuni Bluetooth"
 
-#: js/ui/status/network.js:1941
+#: js/ui/status/network.js:1948
 msgid "Open Bluetooth tethers menu"
 msgstr "Opțiuni pentru Conexiuni Bluetooth"
 
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1948
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "Conexiune"
 
-#: js/ui/status/network.js:1961
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "Conexiune mobilă"
 
-#: js/ui/status/network.js:1962
+#: js/ui/status/network.js:1969
 msgid "Open mobile connections menu"
 msgstr "Opțiuni pentru Conexiune mobilă"
 
-#: js/ui/status/network.js:1964
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "Opțiuni Conexiune mobilă"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1973
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "Mobil"
 
-#: js/ui/status/network.js:2007
+#: js/ui/status/network.js:2014
 msgid "Sign in to Network"
 msgstr "Conectează la rețea"
 
-#: js/ui/status/network.js:2194
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "Conectare nereușită"
 
-#: js/ui/status/network.js:2195
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "Nu s-a reușit conectarea la rețea"
 
@@ -2781,7 +2785,7 @@ msgstr "Oprește înregistrarea ecranului"
 msgid "Stop Screen Sharing"
 msgstr "Oprește distribuirea ecranului"
 
-#: js/ui/status/rfkill.js:97
+#: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
 msgstr "Mod avion"
 
@@ -2805,11 +2809,11 @@ msgstr "Oprește…"
 msgid "Log Out…"
 msgstr "Termină sesiunea…"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:676
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:765
 msgid "Switch User…"
 msgstr "Schimbă utilizatorul…"
 
-#: js/ui/status/system.js:248
+#: js/ui/status/system.js:246
 msgctxt "action"
 msgid "Lock Screen"
 msgstr "Blochează ecranul"
@@ -2911,27 +2915,27 @@ msgstr "Opțiuni de deblocare"
 
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:421
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%A %-e %B"
 
-#: js/ui/unlockDialog.js:436
+#: js/ui/unlockDialog.js:433
 msgid "Swipe up"
 msgstr "Trage în sus"
 
-#: js/ui/unlockDialog.js:438
+#: js/ui/unlockDialog.js:435
 msgid "Click or press a key"
 msgstr "Clic sau apasă o tastă"
 
-#: js/ui/unlockDialog.js:657
+#: js/ui/unlockDialog.js:746
 msgid "Unlock Window"
 msgstr "Fereastra de deblocare"
 
-#: js/ui/unlockDialog.js:671
+#: js/ui/unlockDialog.js:760
 msgid "Log in as another user"
 msgstr "Intră în sesiune ca utilizator diferit"
 
-#: js/ui/unlockDialog.js:699
+#: js/ui/unlockDialog.js:788
 msgid "Background Authentication Methods"
 msgstr "Alte metode de autentificare"
 
