@@ -727,6 +727,13 @@ export const LayoutManager = GObject.registerClass({
     // of the screen.
 
     async _prepareStartupAnimationSession() {
+        await this._updateBackgrounds();
+
+        if (!St.Settings.get().enableAnimations)
+            return;
+
+        // The primary monitor may have changed while waiting for the
+        // backgrounds.
         await this._ensurePrimaryMonitor();
 
         this.keyboardBox.hide();
@@ -759,8 +766,6 @@ export const LayoutManager = GObject.registerClass({
         }
 
         global.window_group.set_clip(monitor.x, monitor.y, monitor.width, monitor.height);
-
-        await this._updateBackgrounds();
     }
 
     async _startupAnimationGreeter() {

@@ -797,8 +797,13 @@ class ControlsManager extends St.Widget {
 
     async runStartupAnimation() {
         this._ignoreShowAppsButtonToggle = true;
+        this.dash.showAppsButton.checked = false;
+        this._ignoreShowAppsButtonToggle = false;
 
         this.prepareToEnterOverview();
+
+        if (!St.Settings.get().enableAnimations)
+            return;
 
         const startupPromises = [];
 
@@ -808,9 +813,6 @@ class ControlsManager extends St.Widget {
                 duration: Overview.ANIMATION_TIME,
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
             }));
-
-        this.dash.showAppsButton.checked = false;
-        this._ignoreShowAppsButtonToggle = false;
 
         // Set the opacity here to avoid a 1-frame flicker
         this.opacity = 0;
@@ -850,7 +852,7 @@ class ControlsManager extends St.Widget {
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
             }));
 
-        return Promise.allSettled(startupPromises);
+        await Promise.allSettled(startupPromises);
     }
 
     get searchController() {
