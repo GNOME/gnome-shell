@@ -1315,6 +1315,14 @@ export class ScreenshotUI extends St.Widget {
                 return Clutter.EVENT_STOP;
             }
         );
+        bindingPool.install_closure(
+            'microphone', Clutter.KEY_m, 0,
+            obj => {
+                if (obj._recordMicrophoneButton.visible)
+                    obj._recordMicrophoneButton.checked = !obj._recordMicrophoneButton.checked;
+                return Clutter.EVENT_STOP;
+            }
+        );
 
         bindingPool.install_closure(
             'move-left', Clutter.KEY_Left, 0,
