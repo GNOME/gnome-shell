@@ -13,6 +13,14 @@
     <property name="ScreencastSupported" type="b" access="read"/>
 
     <!--
+        RecordAudioSupported:
+
+        Whether audio can be recorded, i.e. the required GStreamer elements
+        and an audio encoder for the fallback pipeline are available.
+    -->
+    <property name="RecordAudioSupported" type="b" access="read"/>
+
+    <!--
         Screencast:
         @file_template: the template for the filename to use
         @options: a dictionary of optional parameters
@@ -35,6 +43,11 @@
             'pipeline'(s): the GStreamer pipeline used to encode recordings
                            in gst-launch format; if not specified, the
                            recorder will produce vp8 (webm) video (unset)
+            'record-microphone'(b): whether audio from the default
+                                    microphone should be recorded
+                                    alongside the video; fails if no audio
+                                    encoder is available; cannot be combined
+                                    with 'pipeline' (false)
     -->
     <method name="Screencast">
       <arg type="s" direction="in" name="file_template"/>
@@ -70,6 +83,11 @@
             'pipeline'(s): the GStreamer pipeline used to encode recordings
                            in gst-launch format; if not specified, the
                            recorder will produce vp8 (webm) video (unset)
+            'record-microphone'(b): whether audio from the default
+                                    microphone should be recorded
+                                    alongside the video; fails if no audio
+                                    encoder is available; cannot be combined
+                                    with 'pipeline' (false)
     -->
     <method name="ScreencastArea">
       <arg type="i" direction="in" name="x"/>

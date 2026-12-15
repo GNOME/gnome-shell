@@ -15,6 +15,7 @@ import * as Lightbox from './lightbox.js';
 import * as Main from './main.js';
 import * as MessageTray from './messageTray.js';
 import * as Workspace from './workspace.js';
+import {getMixerControl} from './status/volume.js';
 
 Gio._promisify(Shell.Screenshot.prototype, 'pick_color');
 Gio._promisify(Shell.Screenshot.prototype, 'screenshot');
@@ -1518,6 +1519,7 @@ export class ScreenshotUI extends St.Widget {
 
         this._screencastInProgress = false;
         this._screencastSupported = false;
+        this._recordAudioSupported = false;
         this._currentMode = UIMode.SCREENSHOT;
 
         this._screencastProxy = new ScreencastProxy(
@@ -1531,7 +1533,9 @@ export class ScreenshotUI extends St.Widget {
                 }
 
                 this._screencastSupported = this._screencastProxy.ScreencastSupported;
+                this._recordAudioSupported = this._screencastProxy.RecordAudioSupported;
                 this._syncCastButton();
+                this._syncMicrophoneButton();
             });
 
         this._screencastProxy.connectSignal('Error', (proxy, sender, [errorName, message]) =>
@@ -1786,18 +1790,32 @@ export class ScreenshotUI extends St.Widget {
             () => this._onCaptureButtonClicked().catch(logError));
         this._bottomRowContainer.add_child(this._captureButton);
 
-        this._showPointerButtonContainer = new St.BoxLayout({
+        this._optionControlsContainer = new St.BoxLayout({
+            style_class: 'screenshot-ui-options-container',
             x_align: Clutter.ActorAlign.END,
             x_expand: true,
         });
-        this._bottomRowContainer.add_child(this._showPointerButtonContainer);
+        this._bottomRowContainer.add_child(this._optionControlsContainer);
+
+        this._recordMicrophoneButton = new St.Button({
+            style_class: 'screenshot-ui-options-button',
+            icon_name: 'audio-input-microphone-symbolic',
+            toggle_mode: true,
+        });
+        this._optionControlsContainer.add_child(this._recordMicrophoneButton);
+
+        this.add_child(new Tooltip(this._recordMicrophoneButton, {
+            text: _('Record Microphone'),
+            style_class: 'screenshot-ui-tooltip',
+            visible: false,
+        }));
 
         this._showPointerButton = new St.Button({
-            style_class: 'screenshot-ui-show-pointer-button',
+            style_class: 'screenshot-ui-options-button',
             icon_name: 'screenshot-ui-show-pointer-symbolic',
             toggle_mode: true,
         });
-        this._showPointerButtonContainer.add_child(this._showPointerButton);
+        this._optionControlsContainer.add_child(this._showPointerButton);
 
         this.add_child(new Tooltip(this._showPointerButton, {
             text: _('Show Pointer'),
@@ -1907,6 +1925,15 @@ export class ScreenshotUI extends St.Widget {
         this._castButton.set({visible, reactive});
     }
 
+    _syncMicrophoneButton() {
+        const hasMicrophone = getMixerControl().get_sources().length > 0;
+        const visible = this._castButton.checked &&
+            this._recordAudioSupported &&
+            hasMicrophone;
+
+        this._recordMicrophoneButton.set({visible});
+    }
+
     _syncWindowButtonSensitivity() {
         const windows =
             this._windowSelectors.flatMap(selector => selector.windows());
@@ -2009,6 +2036,7 @@ export class ScreenshotUI extends St.Widget {
         this._currentMode = mode;
         this._castButton.checked = mode === UIMode.SCREENCAST;
         this._syncCastButton();
+        this._syncMicrophoneButton();
 
         if (!this.visible) {
             // Screenshot UI is opening from completely closed state
@@ -2282,6 +2310,8 @@ export class ScreenshotUI extends St.Widget {
 
             this._syncWindowButtonSensitivity();
         }
+
+        this._syncMicrophoneButton();
     }
 
     _getSelectedGeometry(rescale) {
@@ -2396,6 +2426,8 @@ export class ScreenshotUI extends St.Widget {
 
         const [x, y, w, h] = this._getSelectedGeometry(false);
         const drawCursor = this._cursor.visible;
+        const recordMicrophone =
+            this._recordMicrophoneButton.visible && this._recordMicrophoneButton.checked;
 
         // Set up the screencast indicator rect.
         if (this._selectionButton.checked) {
@@ -2440,7 +2472,10 @@ export class ScreenshotUI extends St.Widget {
                     /* xgettext:no-c-format */
                     _('Screencast From %d %t'),
                 ]),
-                {'draw-cursor': new GLib.Variant('b', drawCursor)});
+                {
+                    'draw-cursor': new GLib.Variant('b', drawCursor),
+                    'record-microphone': new GLib.Variant('b', recordMicrophone),
+                });
 
             this._screencastPath = path;
         } catch (error) {

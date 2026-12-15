@@ -26,6 +26,7 @@ const ScreenCastStreamProxy = Gio.DBusProxy.makeProxyWrapper(ScreenCastStreamIfa
 
 const DEFAULT_FRAMERATE = 30;
 const DEFAULT_DRAW_CURSOR = true;
+const DEFAULT_RECORD_MICROPHONE = false;
 
 const PIPELINE_BLOCKLIST_FILENAME = 'gnome-shell-screencast-pipeline-blocklist';
 
@@ -39,7 +40,7 @@ const PIPELINES = [
              vah264lpenc rate-control=vbr bitrate=2048 target-percentage=50 ! \
              queue ! \
              h264parse ! \
-             mp4mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
+             mp4mux name=mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
     },
     {
         id: 'hwenc-dmabuf-h264-vaapi',
@@ -50,7 +51,7 @@ const PIPELINES = [
              vah264enc rate-control=vbr bitrate=2048 target-percentage=50 ! \
              queue ! \
              h264parse ! \
-             mp4mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
+             mp4mux name=mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
     },
     {
         id: 'swenc-dmabuf-h264-openh264',
@@ -62,7 +63,7 @@ const PIPELINES = [
              openh264enc deblocking=off background-detection=false complexity=low adaptive-quantization=false qp-max=26 qp-min=26 multi-thread=%T slice-mode=auto ! \
              queue ! \
              h264parse ! \
-             mp4mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
+             mp4mux name=mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
     },
     {
         id: 'swenc-memfd-h264-openh264',
@@ -74,7 +75,7 @@ const PIPELINES = [
              openh264enc deblocking=off background-detection=false complexity=low adaptive-quantization=false qp-max=26 qp-min=26 multi-thread=%T slice-mode=auto ! \
              queue ! \
              h264parse ! \
-             mp4mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
+             mp4mux name=mux fragment-duration=500 fragment-mode=first-moov-then-finalise',
     },
     {
         id: 'swenc-dmabuf-vp8-vp8enc',
@@ -85,7 +86,7 @@ const PIPELINES = [
              queue ! \
              vp8enc cpu-used=16 max-quantizer=17 deadline=1 keyframe-mode=disabled threads=%T static-threshold=1000 buffer-size=20000 ! \
              queue ! \
-             webmmux',
+             webmmux name=mux',
     },
     {
         id: 'swenc-memfd-vp8-vp8enc',
@@ -96,8 +97,21 @@ const PIPELINES = [
              queue ! \
              vp8enc cpu-used=16 max-quantizer=17 deadline=1 keyframe-mode=disabled threads=%T static-threshold=1000 buffer-size=20000 ! \
              queue ! \
-             webmmux',
+             webmmux name=mux',
     },
+];
+
+// Audio encoders for microphone recording, in order of preference. Each entry
+// is a chain of elements linked between audioresample and the muxer.
+const MP4_AUDIO_ENCODER_GST_COMBOS = [
+    ['fdkaacenc', 'aacparse'],
+    ['avenc_aac', 'aacparse'],
+    ['lamemp3enc', 'mpegaudioparse'],
+];
+
+const WEBM_AUDIO_ENCODER_GST_COMBOS = [
+    ['opusenc'],
+    ['vorbisenc'],
 ];
 
 const PipelineState = {
@@ -115,7 +129,27 @@ const SessionState = {
     STOPPED: 'STOPPED',
 };
 
+function findAvailableCombo(combos) {
+    return combos.find(
+        combo => combo.every(e => Gst.ElementFactory.find(e) !== null)) ?? [];
+}
+
 class Recorder extends Signals.EventEmitter {
+    // Returns the first available audio encoder chain for each container,
+    // keyed by file extension, or an empty array if none is available.
+    static _getAudioEncodersCombo() {
+        const mp4Combo = findAvailableCombo(MP4_AUDIO_ENCODER_GST_COMBOS);
+        const webmCombo = findAvailableCombo(WEBM_AUDIO_ENCODER_GST_COMBOS);
+
+        console.debug(`MP4 audio encoder combo: ${mp4Combo.join(' ! ') || 'none'}`);
+        console.debug(`WebM audio encoder combo: ${webmCombo.join(' ! ') || 'none'}`);
+
+        return {
+            'mp4': mp4Combo,
+            'webm': webmCombo,
+        };
+    }
+
     constructor(sessionPath, x, y, width, height, filePathStem, options,
         invocation) {
         super();
@@ -139,6 +173,7 @@ class Recorder extends Signals.EventEmitter {
         this._pipelineString = null;
         this._framerate = DEFAULT_FRAMERATE;
         this._drawCursor = DEFAULT_DRAW_CURSOR;
+        this._recordMicrophone = DEFAULT_RECORD_MICROPHONE;
         this._blocklistFromPreviousCrashes = [];
 
         const pipelineBlocklistPath = GLib.build_filenamev(
@@ -158,6 +193,10 @@ class Recorder extends Signals.EventEmitter {
         this._pipeline = null;
 
         this._applyOptions(options);
+
+        this._audioEncodersCombo = this._recordMicrophone
+            ? Recorder._getAudioEncodersCombo() : {};
+
         this._watchSender(invocation.get_sender());
 
         this._sessionState = SessionState.INIT;
@@ -174,6 +213,11 @@ class Recorder extends Signals.EventEmitter {
             this._framerate = options['framerate'];
         if ('draw-cursor' in options)
             this._drawCursor = options['draw-cursor'];
+        if ('record-microphone' in options)
+            this._recordMicrophone = options['record-microphone'];
+
+        if (this._recordMicrophone && this._pipelineString)
+            throw new Error("'record-microphone' cannot be combined with 'pipeline'");
     }
 
     _addRecentItem() {
@@ -504,10 +548,31 @@ class Recorder extends Signals.EventEmitter {
         return pipelineDescr.replaceAll('%T', numThreads).replaceAll('%F', framerate);
     }
 
+    _getMicrophoneAudioBranch(fileExtension) {
+        if (!this._recordMicrophone)
+            return '';
+
+        const audioEncoderCombo = this._audioEncodersCombo[fileExtension];
+        if (!audioEncoderCombo?.length) {
+            // Fail this pipeline so that _tryNextPipeline() keeps trying
+            // until it reaches one whose container has an audio encoder
+            throw new Error(`No audio encoder for '${fileExtension}'`);
+        }
+
+        const audioEncoderPipelineCommand = audioEncoderCombo.join(' ! ');
+
+        return `
+            pipewiresrc provide-clock=false ! audio/x-raw !
+            audioconvert ! audioresample ! queue !
+            ${audioEncoderPipelineCommand} ! mux.`;
+    }
+
     _createPipeline(nodeSerial, pipelineConfig, framerate) {
         const {fileExtension, pipelineString} = pipelineConfig;
         const finalPipelineString = this._substituteVariables(pipelineString, framerate);
         this._filePath = `${this._filePathStem}.${fileExtension}`;
+
+        const microphoneAudioBranch = this._getMicrophoneAudioBranch(fileExtension);
 
         const fullPipeline = `
             pipewiresrc target-object=${nodeSerial}
@@ -515,7 +580,8 @@ class Recorder extends Signals.EventEmitter {
                         keepalive-time=1000
                         resend-last=true !
             ${finalPipelineString} !
-            filesink location="${this._filePath}"`;
+            filesink location="${this._filePath}"
+            ${microphoneAudioBranch}`;
 
         return Gst.parse_launch_full(fullPipeline, null,
             Gst.ParseFlags.FATAL_ERRORS);
@@ -548,11 +614,25 @@ export const ScreencastService = class extends ServiceImplementation {
         return false;
     }
 
+    static canRecordAudio() {
+        if (!Gst.init_check(null))
+            return false;
+
+        const elements = ['pipewiresrc', 'audioconvert', 'audioresample'];
+        if (elements.some(e => Gst.ElementFactory.find(e) === null))
+            return false;
+
+        // The fallback pipeline is WebM, so this ensures that we end up
+        // with a pipeline that can record audio
+        return findAvailableCombo(WEBM_AUDIO_ENCODER_GST_COMBOS).length > 0;
+    }
+
     constructor() {
         super(ScreencastIface, '/org/gnome/Shell/Screencast');
 
         this.hold(); // gstreamer initializing can take a bit
         this._canScreencast = ScreencastService.canScreencast();
+        this._canRecordAudio = ScreencastService.canRecordAudio();
 
         Gst.init(null);
         Gtk.init();
@@ -577,6 +657,10 @@ export const ScreencastService = class extends ServiceImplementation {
 
     get ScreencastSupported() {
         return this._canScreencast;
+    }
+
+    get RecordAudioSupported() {
+        return this._canRecordAudio;
     }
 
     _removeRecorder(sender) {
