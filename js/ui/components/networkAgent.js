@@ -824,6 +824,11 @@ class NetworkAgent {
             this._vpnRequests[requestId].cancel(false);
             delete this._vpnRequests[requestId];
         }
+
+        if (this._notifications[requestId]) {
+            this._notifications[requestId].answered = true;
+            this._notifications[requestId].destroy();
+        }
     }
 
     async _vpnRequest(requestId, connection, hints, flags) {
