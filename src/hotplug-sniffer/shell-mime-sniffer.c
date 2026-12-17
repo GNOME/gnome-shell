@@ -246,7 +246,11 @@ deep_count_one (DeepCountState *state,
     }
   else
     {
-      content_type = g_file_info_get_content_type (info);
+      /* The attribute may be missing, for example gvfs only sets it
+       * if the content type is certain */
+      content_type =
+        g_file_info_get_attribute_string (info,
+                                          G_FILE_ATTRIBUTE_STANDARD_CONTENT_TYPE);
 
       if (content_type)
         add_content_type_to_cache (state, content_type);
