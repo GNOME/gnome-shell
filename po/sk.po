@@ -11,10 +11,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: gnome-shell\n"
+"Project-Id-Version: gnome-shell main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-11-27 13:27+0000\n"
-"PO-Revision-Date: 2026-04-30 09:39+0200\n"
+"POT-Creation-Date: 2026-12-16 08:37+0000\n"
+"PO-Revision-Date: 2026-12-27 03:34+0100\n"
 "Last-Translator: Jose Riha <jose1711@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.9\n"
 "X-DamnedLies-Scope: partial\n"
 "X-Project-Style: gnome\n"
 
@@ -110,7 +110,7 @@ msgstr "Snímky obrazovky"
 #: data/50-gnome-shell-screenshots.xml:9
 #: data/org.gnome.shell.gschema.xml.in:267
 msgid "Take a screenshot interactively"
-msgstr "Interaktívne zachytenie snímky obrazovky"
+msgstr "Interaktívne zachytávanie snímkov obrazovky"
 
 #: data/50-gnome-shell-screenshots.xml:12
 #: data/org.gnome.shell.gschema.xml.in:279
@@ -600,8 +600,6 @@ msgid "Extensions"
 msgstr "Rozšírenia"
 
 #: data/org.gnome.Shell.CalendarServer.desktop.in.in:3
-
-#| msgid "No Notifications"
 msgid "Reminder Notifications"
 msgstr "Oznámenia pripomienok"
 
@@ -643,11 +641,11 @@ msgstr "Podrobnosti o chybe"
 msgid "Copy Error"
 msgstr "Skopírovať chybu"
 
-#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1443
+#: js/gdm/authPrompt.js:63 js/misc/timeLimitsManager.js:1443
 msgid "Screen Time Limit Reached"
 msgstr "Bol dosiahnutý limit času stráveného pred obrazovkou"
 
-#: js/gdm/authPrompt.js:67
+#: js/gdm/authPrompt.js:69
 msgid ""
 "Daily limit for screen time on this device has been reached. Resume tomorrow."
 msgstr ""
@@ -655,19 +653,19 @@ msgstr ""
 "dosiahnutý. Pokračujte zajtra."
 
 #. Translators: this is for ignoring a screen time limit for parental controls
-#: js/gdm/authPrompt.js:75
+#: js/gdm/authPrompt.js:77
 msgid "Ignore"
 msgstr "Ignorovať"
 
-#: js/gdm/authPrompt.js:288
+#: js/gdm/authPrompt.js:312
 msgid "Back"
 msgstr "Späť"
 
-#: js/gdm/authPrompt.js:385
+#: js/gdm/authPrompt.js:409
 msgid "Submit"
 msgstr "Odoslať"
 
-#: js/gdm/authPrompt.js:547 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:575 js/gdm/authServicesLegacy.js:35
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
@@ -678,7 +676,7 @@ msgstr "Heslo"
 
 #: js/gdm/authServices.js:33
 msgid "Insert smartcard"
-msgstr "Vložte čipovú kartu"
+msgstr "Vložte smart kartu"
 
 #: js/gdm/authServices.js:37
 msgid "Insert security key"
@@ -686,52 +684,48 @@ msgstr "Vložte bezpečnostný kľúč"
 
 #: js/gdm/authServices.js:44
 msgid "Unlock with fingerprint"
-msgstr "Odomknúť odtlačkom prsta"
+msgstr "Odomknúť pomocou odtlačku prsta"
 
-#: js/gdm/authServicesLegacy.js:31
+#: js/gdm/authServicesLegacy.js:41
 msgid "Smartcard"
-msgstr "Čipová karta"
+msgstr "Smart karta"
 
-#: js/gdm/authServicesLegacy.js:37
+#: js/gdm/authServicesLegacy.js:47
 msgid "Fingerprint"
 msgstr "Odtlačok prsta"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/authServicesLegacy.js:194
+#: js/gdm/authServicesLegacy.js:219
 msgid "(or swipe finger across reader)"
 msgstr "(alebo prejdite prstom po čítačke)"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/authServicesLegacy.js:197
+#: js/gdm/authServicesLegacy.js:222
 msgid "(or place finger on reader)"
 msgstr "(alebo priložte prst na čítačku)"
 
-#: js/gdm/authServicesSSSDSwitchable.js:471
+#: js/gdm/authServicesSSSDSwitchable.js:478
 msgid "Insert Smartcard"
-msgstr "Vložte čipovú kartu"
+msgstr "Vložte smart kartu"
 
-#: js/gdm/authServicesSSSDSwitchable.js:472
-
-#| msgid "Identity"
+#: js/gdm/authServicesSSSDSwitchable.js:479
 msgid "Select Identity"
-msgstr "Vybrať identitu"
+msgstr "Vyberte identitu"
 
-#: js/gdm/authServicesSSSDSwitchable.js:511
-
-#| msgid "Invitation"
+#: js/gdm/authServicesSSSDSwitchable.js:533
 msgid "Organization"
 msgstr "Organizácia"
 
-#: js/gdm/authServicesSSSDSwitchable.js:538
+#: js/gdm/authServicesSSSDSwitchable.js:560
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
 "access your account."
-msgstr "Počet zostávajúcich pokusov: %d. Ak sa prístupový kľúč zablokuje, možno nebudete mať prístup k svojmu účtu."
+msgstr "Zostávajúci počet pokusov: %d. Ak sa prístupový kľúč zablokuje, môžete stratiť prístup k svojmu účtu."
 
-#: js/gdm/authServicesSSSDSwitchable.js:565 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:587 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "Dokončiť"
 
@@ -796,7 +790,7 @@ msgstr ""
 #: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
 #: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
 #: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
-#: js/ui/extensionDownloader.js:308 js/ui/shellMountOperation.js:397
+#: js/ui/extensionDownloader.js:306 js/ui/shellMountOperation.js:397
 #: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "Zrušiť"
@@ -805,10 +799,7 @@ msgstr "Zrušiť"
 msgid "Force Stop"
 msgstr "Vynútiť zastavenie"
 
-#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:536 js/ui/unlockDialog.js:734
-
-#| msgctxt "button"
-#| msgid "Boot Options"
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:537 js/ui/unlockDialog.js:772
 msgid "Login Options"
 msgstr "Možnosti prihlásenia"
 
@@ -818,7 +809,7 @@ msgstr "Typ relácie"
 
 #: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
-msgstr "Prístupnosť"
+msgstr "Zjednodušenie ovládania"
 
 # https://bugzilla.gnome.org/show_bug.cgi?id=659972
 #: js/gdm/loginDialog.js:452
@@ -827,30 +818,34 @@ msgstr "Nie ste v zozname?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1094
+#: js/gdm/loginDialog.js:1122
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(napr., používateľ alebo %s)"
 
-#: js/gdm/loginDialog.js:1101 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1129 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Používateľské meno"
 
-#: js/gdm/loginDialog.js:1165
+#: js/gdm/loginDialog.js:1194
 msgid "Login Attempt Timed Out"
 msgstr "Časový limit pri pokuse o prihlásenie vypršal"
 
-#: js/gdm/loginDialog.js:1166
+#: js/gdm/loginDialog.js:1195
 msgid "Login took too long, please try again"
 msgstr "Prihlasovanie trvalo príliš dlho, skúste to prosím znovu"
 
-#: js/gdm/loginDialog.js:1529
+#: js/gdm/loginDialog.js:1558
 msgid "Login Window"
 msgstr "Prihlasovacie okno"
 
-#: js/gdm/userVerifier.js:315
+#: js/gdm/userVerifier.js:194
+msgid "User verifier connection closed unexpectedly"
+msgstr "Spojenie so službou na overenie totožnosti používateľa sa neočakávane ukončilo."
+
+#: js/gdm/userVerifier.js:343
 msgid "Authentication error"
 msgstr "Chyba pri overovaní totožnosti"
 
@@ -1051,7 +1046,7 @@ msgstr[0] "Prestávka o %d sekúnd"
 msgstr[1] "Prestávka o %d sekundu"
 msgstr[2] "Prestávka o %d sekundy"
 
-#: js/misc/brightnessManager.js:294 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:205 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "Jas"
 
@@ -1351,8 +1346,6 @@ msgid "Allow"
 msgstr "Povoliť"
 
 #: js/ui/appDisplay.js:158
-
-#| msgid "App defined"
 msgid "App grid"
 msgstr "Mriežka aplikácií"
 
@@ -1360,29 +1353,25 @@ msgstr "Mriežka aplikácií"
 msgid "Unnamed Folder"
 msgstr "Nepomenovaný priečinok"
 
-#: js/ui/appDisplay.js:2562
-
-#| msgid "Username"
+#: js/ui/appDisplay.js:2561
 msgid "Folder name"
 msgstr "Názov priečinka"
 
-#: js/ui/appDisplay.js:2585
+#: js/ui/appDisplay.js:2584
 msgid "Edit folder name"
 msgstr "Upraviť názov priečinka"
 
 #: js/ui/appFavorites.js:104
 #, javascript-format
-#| msgid "Pin to Dash"
 msgid "%s Pinned to Dash"
 msgstr "Aplikácia %s bola pripnutá k doku"
 
 #: js/ui/appFavorites.js:135
 #, javascript-format
-#| msgid "%s has been unpinned from the dash."
 msgid "%s Unpinned From Dash"
 msgstr "Aplikácia %s bola odopnutá z doku"
 
-#: js/ui/appFavorites.js:149 js/ui/main.js:302
+#: js/ui/appFavorites.js:149 js/ui/main.js:352
 msgid "Undo"
 msgstr "Vrátiť"
 
@@ -1512,7 +1501,7 @@ msgstr "S"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
 #.
-#: js/ui/calendar.js:425
+#: js/ui/calendar.js:431
 msgid "%OB"
 msgstr "%OB"
 
@@ -1525,7 +1514,7 @@ msgstr "%OB"
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
 #.
-#: js/ui/calendar.js:435
+#: js/ui/calendar.js:441
 msgid "%OB %Y"
 msgstr "%OB %Y"
 
@@ -1643,7 +1632,7 @@ msgstr "Služba"
 #: js/ui/components/networkAgent.js:371 js/ui/components/networkAgent.js:407
 #: js/ui/components/networkAgent.js:744 js/ui/components/networkAgent.js:765
 msgid "Authentication required"
-msgstr "Vyžaduje sa overenie totožnosti"
+msgstr "Požaduje sa overenie totožnosti"
 
 #: js/ui/components/networkAgent.js:372 js/ui/components/networkAgent.js:745
 #, javascript-format
@@ -1690,7 +1679,7 @@ msgstr "Heslo siete VPN"
 
 #: js/ui/components/polkitAgent.js:44
 msgid "Authentication Required"
-msgstr "Vyžaduje sa overenie totožnosti"
+msgstr "Požaduje sa overenie totožnosti"
 
 # PŠ: ináč toto je riadna hlúposť, keďže sa pýta heslo používateľa "root"
 #: js/ui/components/polkitAgent.js:84
@@ -1953,16 +1942,16 @@ msgstr "%s (vzdialená relácia)"
 msgid "%s (console)"
 msgstr "%s (konzola)"
 
-#: js/ui/extensionDownloader.js:312
+#: js/ui/extensionDownloader.js:310
 msgid "Install"
 msgstr "Inštalovať"
 
 # dialog title
-#: js/ui/extensionDownloader.js:318
+#: js/ui/extensionDownloader.js:316
 msgid "Install Extension"
 msgstr "Inštalácia rozšírenia"
 
-#: js/ui/extensionDownloader.js:319
+#: js/ui/extensionDownloader.js:317
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
 msgstr "Prevziať a nainštalovať rozšírenie „%s“ z extensions.gnome.org?"
@@ -2117,19 +2106,11 @@ msgstr "Zobraziť zdroj"
 msgid "Web Page"
 msgstr "Webová stránka"
 
-#: js/ui/main.js:298
-msgid "System was put in unsafe mode"
-msgstr "Systém prešiel do nezabezpečeného režimu"
-
-#: js/ui/main.js:299
-msgid "Apps now have unrestricted access"
-msgstr "Aplikácie teraz majú neobmedzený prístup"
-
-#: js/ui/main.js:360
+#: js/ui/main.js:309
 msgid "Logged in as a privileged user"
 msgstr "Prihlásený ako privilegovaný používateľ"
 
-#: js/ui/main.js:361
+#: js/ui/main.js:310
 msgid ""
 "Running a session as a privileged user should be avoided for security "
 "reasons. If possible, you should log in as a normal user."
@@ -2138,11 +2119,19 @@ msgstr ""
 "bezpečnostných dôvodov zabrániť. Ak je to možné, mali by ste sa prihlásiť "
 "ako normálny používateľ."
 
-#: js/ui/main.js:409
+#: js/ui/main.js:348
+msgid "System was put in unsafe mode"
+msgstr "Systém prešiel do nezabezpečeného režimu"
+
+#: js/ui/main.js:349
+msgid "Apps now have unrestricted access"
+msgstr "Aplikácie teraz majú neobmedzený prístup"
+
+#: js/ui/main.js:403
 msgid "Screen Lock disabled"
 msgstr "Uzamknutie obrazovky je zakázané"
 
-#: js/ui/main.js:410
+#: js/ui/main.js:404
 msgid "Screen Locking requires the GNOME display manager"
 msgstr "Uzamykanie obrazovky vyžaduje správcu displejov prostredia GNOME"
 
@@ -2243,15 +2232,15 @@ msgid "Open menu"
 msgstr "Otvoriť ponuku"
 
 # dialog title
-#: js/ui/runDialog.js:74
+#: js/ui/runDialog.js:69
 msgid "Run a Command"
 msgstr "Spustenie príkazu"
 
-#: js/ui/runDialog.js:93
+#: js/ui/runDialog.js:88
 msgid "Press ESC to close"
 msgstr "Stlačte kláves ESC na zavretie"
 
-#: js/ui/screenShield.js:226
+#: js/ui/screenShield.js:230
 msgid "GNOME needs to lock the screen"
 msgstr "Prostredie GNOME vyžaduje uzamknutie obrazovky"
 
@@ -2319,40 +2308,30 @@ msgstr "Záznam obrazovky z dňa %d %t"
 
 #. Translators: notification title.
 #: js/ui/screenshot.js:2487
-
-#| msgid "Screencast recorded"
 msgid "Screencast Recorded"
-msgstr "Záznam obrazovky bol uložený"
+msgstr "Nahrávanie obrazovky sa dokončilo"
 
 #. Translators: notification title.
 #: js/ui/screenshot.js:2500
-
-#| msgid "Screencast failed to start"
 msgid "Screencast Failed to Start"
-msgstr "Nepodarilo sa spustiť záznam obrazovky"
+msgstr "Nahrávanie obrazovky sa nepodarilo spustiť"
 
 #. Translators: notification title.
 #: js/ui/screenshot.js:2506
-
-#| msgid "Screencast ended: Out of disk space"
 msgid "Screencast Failed: Out of Disk Space"
-msgstr "Záznam obrazovky zlyhal: nedostatok miesta na disku"
+msgstr "Nahrávanie obrazovky zlyhalo pre nedostatok miesta na disku"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
 #: js/ui/screenshot.js:2512
-
-#| msgid "Screencast ended unexpectedly, please try again"
 msgid "Screencast Failed, Please Try Again"
-msgstr "Záznam obrazovky zlyhal, skúste to znova"
+msgstr "Nahrávanie obrazovky zlyhalo. Skúste to znova."
 
 #. Translators: notification title.
 #: js/ui/screenshot.js:2515
-
-#| msgid "Screencast failed to start"
 msgid "Screencast Failed"
-msgstr "Záznam obrazovky zlyhal"
+msgstr "Nahrávanie obrazovky zlyhalo"
 
 #. Translators: notification body when a screencast was recorded.
 #: js/ui/screenshot.js:2528
@@ -2374,8 +2353,6 @@ msgstr "Snímka obrazovky z dňa %s"
 
 #. Translators: notification title.
 #: js/ui/screenshot.js:2749
-
-#| msgid "Screenshot captured"
 msgid "Screenshot Captured"
 msgstr "Snímka obrazovky bola zachytená"
 
@@ -2396,7 +2373,7 @@ msgstr "Hľadá sa"
 msgid "No results"
 msgstr "Žiadne výsledky"
 
-#: js/ui/search.js:1013
+#: js/ui/search.js:1014
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2414,7 +2391,7 @@ msgstr "Kopírovať"
 
 #: js/ui/shellEntry.js:26
 msgid "Paste"
-msgstr "Vložiť"
+msgstr "Prilepiť"
 
 #: js/ui/shellEntry.js:81
 msgid "Show Text"
@@ -2519,13 +2496,13 @@ msgstr "Myš klávesmi"
 
 #: js/ui/status/accessibility.js:84
 msgid "Accessibility Settings"
-msgstr "Nastavenia prístupnosti"
+msgstr "Nastavenia zjednodušenia ovládania"
 
 #: js/ui/status/accessibility.js:122 js/ui/status/accessibility.js:185
 msgid "Large Text"
 msgstr "Veľký text"
 
-#: js/ui/status/autoRotate.js:14
+#: js/ui/status/autoRotate.js:12
 msgid "Auto Rotate"
 msgstr "Automaticky otáčať"
 
@@ -2850,7 +2827,7 @@ msgstr "Zastaviť záznam obrazovky"
 msgid "Stop Screen Sharing"
 msgstr "Zastaviť sprístupnenie obrazovky"
 
-#: js/ui/status/rfkill.js:97
+#: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
 msgstr "Režim v lietadle"
 
@@ -2874,11 +2851,11 @@ msgstr "Vypnúť…"
 msgid "Log Out…"
 msgstr "Odhlásiť sa…"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:727
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:765
 msgid "Switch User…"
 msgstr "Prepnúť používateľa…"
 
-#: js/ui/status/system.js:248
+#: js/ui/status/system.js:246
 msgctxt "action"
 msgid "Lock Screen"
 msgstr "Uzamknúť obrazovku"
@@ -2974,9 +2951,6 @@ msgid "Built-in Only"
 msgstr "Iba vstavaný"
 
 #: js/ui/unlockDialog.js:25
-
-#| msgctxt "button"
-#| msgid "Boot Options"
 msgid "Unlock Options"
 msgstr "Možnosti odomknutia"
 
@@ -2987,30 +2961,24 @@ msgid "%A %B %-d"
 msgstr "%A, %e. %B"
 
 #: js/ui/unlockDialog.js:433
-
-#| msgid "Swipe up to unlock"
 msgid "Swipe up"
 msgstr "Potiahnite nahor"
 
 #: js/ui/unlockDialog.js:435
-
-#| msgid "Click or press a key to unlock"
 msgid "Click or press a key"
 msgstr "Kliknite alebo stlačte kláves"
 
-#: js/ui/unlockDialog.js:708
+#: js/ui/unlockDialog.js:746
 msgid "Unlock Window"
 msgstr "Odomykacie okno"
 
-#: js/ui/unlockDialog.js:722
+#: js/ui/unlockDialog.js:760
 msgid "Log in as another user"
 msgstr "Prihlásiť sa ako iný používateľ"
 
-#: js/ui/unlockDialog.js:750
-
-#| msgid "Authentication error"
+#: js/ui/unlockDialog.js:788
 msgid "Background Authentication Methods"
-msgstr "Spôsoby overovania totožnosti na pozadí"
+msgstr "Metódy overenia totožnosti na pozadí"
 
 #: js/ui/welcomeDialog.js:47
 #, javascript-format
@@ -3145,7 +3113,7 @@ msgstr "Odložiť"
 
 #: src/calendar-server/reminder-watcher.c:136
 msgid "Dismiss"
-msgstr "Zavrieť"
+msgstr "Zrušiť"
 
 #: src/main.c:515 subprojects/extensions-tool/src/main.c:338
 msgid "Print version"
@@ -3755,9 +3723,6 @@ msgstr "Systémové zvuky"
 #, javascript-format
 #~ msgid "%s has been pinned to the dash."
 #~ msgstr "Aplikácia %s bola pripnutá k doku."
-
-#~ msgid "Screencast ended unexpectedly"
-#~ msgstr "Záznam obrazovky neočakávane skončil"
 
 #~ msgid "Manage your GNOME Extensions"
 #~ msgstr "Spravuje vaše rozšírenia prostredia GNOME"
