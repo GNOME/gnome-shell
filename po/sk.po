@@ -110,7 +110,7 @@ msgstr "Snímky obrazovky"
 #: data/50-gnome-shell-screenshots.xml:9
 #: data/org.gnome.shell.gschema.xml.in:267
 msgid "Take a screenshot interactively"
-msgstr "Interaktívne zachytávanie snímkov obrazovky"
+msgstr "Interaktívne zachytenie snímky obrazovky"
 
 #: data/50-gnome-shell-screenshots.xml:12
 #: data/org.gnome.shell.gschema.xml.in:279
@@ -120,7 +120,7 @@ msgstr "Zachytenie snímky obrazovky"
 #: data/50-gnome-shell-screenshots.xml:15
 #: data/org.gnome.shell.gschema.xml.in:275
 msgid "Take a screenshot of a window"
-msgstr "Zachytenie snímky obrazovky okna"
+msgstr "Zachytenie snímky okna"
 
 #: data/50-gnome-shell-screenshots.xml:18
 #: data/org.gnome.shell.gschema.xml.in:271
@@ -2488,11 +2488,11 @@ msgstr "Pomalé klávesy"
 # z gnome control center
 #: js/ui/status/accessibility.js:75 js/ui/status/accessibility.js:301
 msgid "Bounce Keys"
-msgstr "Poskakujúce klávesy"
+msgstr "Ignorovať opakované stlačenia klávesu"
 
 #: js/ui/status/accessibility.js:79 js/ui/status/accessibility.js:317
 msgid "Mouse Keys"
-msgstr "Myš klávesmi"
+msgstr "Ovládanie myši klávesnicou"
 
 #: js/ui/status/accessibility.js:84
 msgid "Accessibility Settings"
@@ -2825,7 +2825,7 @@ msgstr "Zastaviť záznam obrazovky"
 
 #: js/ui/status/remoteAccess.js:141
 msgid "Stop Screen Sharing"
-msgstr "Zastaviť sprístupnenie obrazovky"
+msgstr "Ukončiť zdieľanie obrazovky"
 
 #: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
