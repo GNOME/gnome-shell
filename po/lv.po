@@ -7,21 +7,22 @@
 # Pēteris Krišjānis <pecisk@gmail.com>, 2011.
 # Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023.
 # Vika Leimane <vika.leimane@gmail.com>, 2020.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2025-04-16 19:31+0000\n"
-"PO-Revision-Date: 2025-05-01 16:55+0300\n"
-"Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Language-Team: Latvian <lata-l10n@googlegroups.com>\n"
+"POT-Creation-Date: 2026-11-27 13:27+0000\n"
+"PO-Revision-Date: 2026-12-21 21:41+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 :"
-" 2);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : "
+"n%10==1 && n%100!=11 ? 1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: data/50-gnome-shell-launchers.xml:6
 msgid "Launchers"
@@ -100,7 +101,7 @@ msgid "Open new window of pinned app 9"
 msgstr "Atvērt jaunu logu piespraustajai lietotnei 9"
 
 #. Translators: name of the folder under ~/Pictures for screenshots.
-#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2275
+#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2692
 msgid "Screenshots"
 msgstr "Ekrānattēli"
 
@@ -125,7 +126,7 @@ msgid "Record a screencast interactively"
 msgstr "Interaktīvi ierakstīt ekrānierakstu"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:3 js/ui/messageTray.js:1307
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "Sistēma"
 
@@ -149,18 +150,10 @@ msgstr "Rādīt pārskatu"
 msgid "Show all apps"
 msgstr "Rādīt visas lietotnes"
 
-#: data/org.gnome.Shell.desktop.in.in:4
-msgid "GNOME Shell"
-msgstr "GNOME čaula"
-
-#: data/org.gnome.Shell.desktop.in.in:5
-msgid "Window management and application launching"
-msgstr "Logu pārvaldība un lietotņu palaišana"
-
 #: data/org.gnome.shell.gschema.xml.in:6
 msgid "Enable internal tools useful for developers and testers from Alt-F2"
 msgstr ""
-"Aktivēt iekšējos rīkus, kas pieejami no Alt-F2; noder izstrādātājiem un "
+"Iespējot iekšējos rīkus, kas pieejami no Alt-F2; noder izstrādātājiem un "
 "testētājiem"
 
 #: data/org.gnome.shell.gschema.xml.in:9
@@ -173,7 +166,7 @@ msgstr ""
 
 #: data/org.gnome.shell.gschema.xml.in:16
 msgid "UUIDs of extensions to enable"
-msgstr "UUID paplašinājumiem, kurus aktivēt"
+msgstr "Iespējojamo paplašinājumu UUID"
 
 #: data/org.gnome.shell.gschema.xml.in:17
 msgid ""
@@ -189,7 +182,7 @@ msgstr ""
 
 #: data/org.gnome.shell.gschema.xml.in:26
 msgid "UUIDs of extensions to force disabling"
-msgstr "UUID paplašinājumiem, kurus forsēti izslēgt"
+msgstr "Piespiedu kārtā atspējojamo paplašinājumu UUID"
 
 #: data/org.gnome.shell.gschema.xml.in:27
 msgid ""
@@ -200,21 +193,22 @@ msgid ""
 "extensions” setting."
 msgstr ""
 "GNOME Shell paplašinājumiem ir UUID īpašība; šī atslēga uzskaita "
-"paplašinājumus, kurus vajadzētu izslēgt, pat ja ielādēti. Šo sarakstu var "
-"mainīt arī ar EnableExtension un DisableExtension D-Bus metodēm uz org.gnome."
-"Shell. Šai atslēga ņem virsroku pār “enabled-extensions” iestatījumu."
+"paplašinājumus, kurus vajadzētu atspējot, pat ja tie ir ielādēti kā daļa no "
+"pašreizējā režīma. Šo sarakstu var mainīt arī ar org.gnome.Shell D-Bus "
+"metodēm EnableExtension un DisableExtension. Šai atslēgai ir prioritāte pār "
+"iestatījumu „enabled-extensions”."
 
 #: data/org.gnome.shell.gschema.xml.in:37
 msgid "Disable user extensions"
-msgstr "Izslēgt lietotāju paplašinājumus"
+msgstr "Atspējot lietotāja paplašinājumus"
 
 #: data/org.gnome.shell.gschema.xml.in:38
 msgid ""
 "Disable all extensions the user has enabled without affecting the “enabled-"
 "extension” setting."
 msgstr ""
-"Izslēgt visus paplašinājumus, ko ir ieslēdzis lietotājs, neietekmējot "
-"iestatījumu “enabled-extension”."
+"Atspējot visus lietotāja iespējotos paplašinājumus, neietekmējot iestatījumu "
+"„enabled-extension”."
 
 #: data/org.gnome.shell.gschema.xml.in:45
 msgid "Allow extension installation"
@@ -228,13 +222,15 @@ msgid ""
 "that are already loaded, so a change only takes full effect on the next "
 "login."
 msgstr ""
-"Ļaut lietotājiem instalēt paplašinājumus savā mājas mapē. Ja izslēgts, "
+"Ļaut lietotājiem instalēt paplašinājumus savā mājas mapē. Ja atspējots, "
 "InstallRemoteExtension D-Bus metode nestrādās un, palaižot sistēmu, "
-"paplašinājumi tiks ielādēti tikai no sistēmas direktorijiem."
+"paplašinājumi tiks ielādēti tikai no sistēmas mapēm. Tas neietekmē jau "
+"ielādētos paplašinājumus, tāpēc izmaiņas pilnībā stāsies spēkā tikai pēc "
+"nākamās pierakstīšanās."
 
 #: data/org.gnome.shell.gschema.xml.in:56
 msgid "Disables the validation of extension version compatibility"
-msgstr "Deaktivē paplašinājumu versijas savietojamības pārbaudīšanu"
+msgstr "Atspējo paplašinājumu versiju savietojamības pārbaudi"
 
 #: data/org.gnome.shell.gschema.xml.in:57
 msgid ""
@@ -242,14 +238,14 @@ msgid ""
 "running version. Enabling this option will disable this check and try to "
 "load all extensions regardless of the versions they claim to support."
 msgstr ""
-"GNOME čaula ielādēs tikai tos paplašinājumus, kuri apgalvos, ka atbalsta "
-"pašlaik palaisto versiju. Šīs opcijas aktivēšana deaktivēs šo pārbaudi un "
-"mēģinās ielādēt visus paplašinājumus, neatkarīgi no tā, kādu čaulas versiju "
-"tie atbalsta."
+"GNOME Shell ielādēs tikai tos paplašinājumus, kuri apgalvo, ka atbalsta "
+"pašlaik palaisto versiju. Iespējojot šo opciju, šī pārbaude tiks atspējota "
+"un tiks mēģināts ielādēt visus paplašinājumus neatkarīgi no tā, kuras "
+"versijas tie apgalvo atbalstām."
 
 #: data/org.gnome.shell.gschema.xml.in:67
 msgid "List of desktop file IDs for favorite applications"
-msgstr "Uzskaitīt iecienīto lietotņu darbvirsmas datņu ID"
+msgstr "Iecienīto lietotņu darbvirsmas datņu ID saraksts"
 
 #: data/org.gnome.shell.gschema.xml.in:68
 msgid ""
@@ -262,14 +258,16 @@ msgstr ""
 msgid "History for command (Alt-F2) dialog"
 msgstr "Komandu (Alt-F2) dialoglodziņa vēsture"
 
-#. Translators: looking glass is a debugger and inspector tool, see https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/docs/looking-glass.md
+#. Translators: looking glass is a debugger and inspector tool, see
+#. https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/docs/looking-
+#. glass.md
 #: data/org.gnome.shell.gschema.xml.in:80
 msgid "History for the looking glass dialog"
 msgstr "Looking glass dialoglodziņa vēsture"
 
 #: data/org.gnome.shell.gschema.xml.in:84
 msgid "Always show the “Log Out” action in the system menu"
-msgstr "Sistēmas izvēlnē vienmēr rādīt izvēlnes darbību “Izrakstīties”."
+msgstr "Sistēmas izvēlnē vienmēr rādīt darbību „Izrakstīties”"
 
 #: data/org.gnome.shell.gschema.xml.in:85
 msgid ""
@@ -277,15 +275,15 @@ msgid ""
 "system menu for logged-in situations where there is a single, local, non-"
 "system user and only a single available session type (e.g. GNOME on Wayland)."
 msgstr ""
-"Šī atslēga pārraksta automātisko “Izrakstīties” darbības slēpšanu sistēmas "
-"izvēlnē, ja ir tikai viens lietotājs, kurš ir ierakstījies, tas nav sistēmas "
-"lietotājs un ir pieejams tikai viens sesijas veids (piemēram, GNOME ar "
-"Wayland)."
+"Šī atslēga ignorē darbības „Izrakstīties” automātisku slēpšanu sistēmas "
+"izvēlnē gadījumos, kad ir pierakstījies tikai viens lokāls lietotājs, kas "
+"nav sistēmas lietotājs, un ir pieejams tikai viens sesijas veids (piemēram, "
+"GNOME ar Wayland)."
 
 #: data/org.gnome.shell.gschema.xml.in:94
 msgid ""
 "Whether to remember password for mounting encrypted or remote filesystems"
-msgstr "Vai atcerēties paroli šifrētu attālu datņu sistēmu montēšanai"
+msgstr "Vai atcerēties paroli, piemontējot šifrētas vai attālas datņu sistēmas"
 
 #: data/org.gnome.shell.gschema.xml.in:95
 msgid ""
@@ -294,9 +292,9 @@ msgid ""
 "“Remember Password” checkbox will be present. This key sets the default "
 "state of the checkbox."
 msgstr ""
-"Čaula prasīs paroli, kad tiks montēta šifrēta ierīce vai attāla datņu "
+"Čaula prasīs paroli, kad tiks piemontēta šifrēta ierīce vai attāla datņu "
 "sistēma. Ja paroli var saglabāt turpmākai lietošanai, būs redzama izvēles "
-"rūtiņa “Atcerēties paroli”. Šī atslēga iestata šīs izvēles rūtiņas "
+"rūtiņa „Atcerēties paroli”. Šī atslēga iestata šīs izvēles rūtiņas "
 "noklusējuma stāvokli."
 
 #: data/org.gnome.shell.gschema.xml.in:104
@@ -309,14 +307,13 @@ msgid ""
 "toggling between two profiles, this key records the last selected non-"
 "default profile."
 msgstr ""
-"Dažas sistēmas atbalsta vairāk kā divus jaudas profilus. Lai atbalstītu "
-"pārslēgšanos starp diviem profiliem, šī atslēga ieraksta pēdējo izvēlēto ne-"
-"noklusējuma profilu."
+"Dažas sistēmas atbalsta vairāk nekā divus jaudas profilus. Lai joprojām "
+"varētu pārslēgties starp diviem profiliem, šī atslēga ieraksta pēdējo "
+"izvēlēto ne-noklusējuma profilu."
 
 #: data/org.gnome.shell.gschema.xml.in:113
 msgid "The last version the “Welcome to GNOME” dialog was shown for"
-msgstr ""
-"Pēdējā versija dialoglodziņam “Laipni lūgti GNOME” tika rādīts versijai"
+msgstr "Pēdējā versija, kurai tika rādīts dialoglodziņš „Laipni lūdzam GNOME”"
 
 #: data/org.gnome.shell.gschema.xml.in:114
 msgid ""
@@ -325,10 +322,10 @@ msgid ""
 "number will represent versions that do not exist yet. This huge number can "
 "be used to effectively disable the dialog."
 msgstr ""
-"Šī atslēga nosaka, kura versija tika parādīta dialoglodziņam “Laipni lūgti "
-"GNOME”. Tukša virkne apzīmē vecāko iespējamo versiju un milzīgs skaitlis "
-"apzīmē versiju, kas vēl neeksistē. Milzīgo skaitli var izmantot, lai "
-"praktiski izslēgtu šo dialoglodziņu."
+"Šī atslēga nosaka, kurai versijai pēdējo reizi tika rādīts dialoglodziņš "
+"„Laipni lūdzam GNOME”. Tukša virkne apzīmē vecāko iespējamo versiju, un "
+"milzīgs skaitlis apzīmē versijas, kas vēl neeksistē. Milzīgo skaitli var "
+"izmantot, lai faktiski atspējotu šo dialoglodziņu."
 
 #: data/org.gnome.shell.gschema.xml.in:125
 msgid "Layout of the app picker"
@@ -341,10 +338,10 @@ msgid ""
 "“application id” → 'data' pair. Currently, the following values are stored "
 "as 'data': • “position”: the position of the application icon in the page"
 msgstr ""
-"Lietotņu izvēlētāja izkārtojums. Katrs ieraksts masīvā ir lapa. Lapas tiek "
-"glabātas tādā secībā, kā tās parādās GNOME čaulā. Katra lapa satur "
-"“lietotnes id” → “dati” pāri. Šobrīd lietotņu ikonu vieta lapā tiek "
-"saglabāta kā “dati”: • “pozīcija”"
+"Lietotņu izvēlētāja izkārtojums. Katrs masīva ieraksts ir lapa. Lapas tiek "
+"glabātas tādā secībā, kādā tās parādās GNOME Shell. Katra lapa satur pāri "
+"„application id” → 'data'. Pašlaik kā 'data' tiek glabātas šādas vērtības: • "
+"„position”: lietotnes ikonas pozīcija lapā"
 
 #: data/org.gnome.shell.gschema.xml.in:145
 #: data/org.gnome.shell.gschema.xml.in:152
@@ -365,13 +362,13 @@ msgstr ""
 
 #: data/org.gnome.shell.gschema.xml.in:159
 msgid "Keybinding to open the “Show Applications” view"
-msgstr "Taustiņu sasaiste, kas atver “Rādīt lietotnes” skatu"
+msgstr "Taustiņu sasaiste, kas atver „Rādīt lietotnes” skatu"
 
 #: data/org.gnome.shell.gschema.xml.in:160
 msgid ""
 "Keybinding to open the “Show Applications” view of the Activities Overview."
 msgstr ""
-"Taustiņu sasaiste, kas atver “Rādīt lietotnes” aktivitāšu pārskata skatu."
+"Taustiņu sasaiste, kas atver „Rādīt lietotnes” aktivitāšu pārskata skatu."
 
 #: data/org.gnome.shell.gschema.xml.in:167
 msgid "Keybinding to open the overview"
@@ -477,276 +474,382 @@ msgstr "Atvērt jaunu instanci lietotnei 8"
 msgid "Open a new instance of application 9"
 msgstr "Atvērt jaunu instanci lietotnei 9"
 
-#: data/org.gnome.shell.gschema.xml.in:288
-#: data/org.gnome.shell.gschema.xml.in:315
-msgid "Limit switcher to current workspace."
-msgstr "Ierobežot pārslēdzēju uz pašreizējo darbvietu."
+#: data/org.gnome.shell.gschema.xml.in:283
+msgid "Screen brightness up"
+msgstr "Palielināt ekrāna spilgtumu"
 
-#: data/org.gnome.shell.gschema.xml.in:289
+#: data/org.gnome.shell.gschema.xml.in:287
+msgid "Screen brightness up on current monitor"
+msgstr "Palielināt ekrāna spilgtumu pašreizējā monitorā"
+
+#: data/org.gnome.shell.gschema.xml.in:291
+msgid "Screen brightness down"
+msgstr "Samazināt ekrāna spilgtumu"
+
+#: data/org.gnome.shell.gschema.xml.in:295
+msgid "Screen brightness down on current monitor"
+msgstr "Samazināt ekrāna spilgtumu pašreizējā monitorā"
+
+#: data/org.gnome.shell.gschema.xml.in:299
+msgid "Screen brightness cycle"
+msgstr "Cikliski mainīt ekrāna spilgtumu"
+
+#: data/org.gnome.shell.gschema.xml.in:303
+msgid "Screen brightness cycle on current monitor"
+msgstr "Cikliski mainīt ekrāna spilgtumu pašreizējā monitorā"
+
+#: data/org.gnome.shell.gschema.xml.in:312
+#: data/org.gnome.shell.gschema.xml.in:339
+msgid "Limit switcher to current workspace."
+msgstr "Ierobežot pārslēdzēju ar pašreizējo darba vietu."
+
+#: data/org.gnome.shell.gschema.xml.in:313
 msgid ""
 "If true, only applications that have windows on the current workspace are "
 "shown in the switcher. Otherwise, all applications are included."
 msgstr ""
-"Ja patiess, pārslēdzējā tiek rādītas tikai lietotnes, kas ir pašreizējā "
-"darbvietā. Citādi tiek iekļautas visas lietotnes."
+"Ja patiess, pārslēdzējā tiek rādītas tikai lietotnes, kurām ir logi "
+"pašreizējā darba vietā. Citādi tiek iekļautas visas lietotnes."
 
-#: data/org.gnome.shell.gschema.xml.in:306
+#: data/org.gnome.shell.gschema.xml.in:330
 msgid "The application icon mode."
 msgstr "Lietotnes ikonas režīms."
 
-#: data/org.gnome.shell.gschema.xml.in:307
+#: data/org.gnome.shell.gschema.xml.in:331
 msgid ""
 "Configures how the windows are shown in the switcher. Valid possibilities "
 "are “thumbnail-only” (shows a thumbnail of the window), “app-icon-only” "
 "(shows only the application icon) or “both”."
 msgstr ""
-"Konfigurē, kā pārslēdzējā tiek parādīts logs. Derīgās iespējas ir “thumbnail-"
-"only” (rāda loga sīktēlu), “app-icon-only” (rāda tikai lietotnes ikonu) vai "
-"“both” (abi)."
+"Konfigurē, kā pārslēdzējā tiek parādīts logs. Derīgās iespējas ir „thumbnail-"
+"only” (rāda loga sīktēlu), „app-icon-only” (rāda tikai lietotnes ikonu) vai "
+"„both” (abi)."
 
-#: data/org.gnome.shell.gschema.xml.in:316
+#: data/org.gnome.shell.gschema.xml.in:340
 msgid ""
 "If true, only windows from the current workspace are shown in the switcher. "
 "Otherwise, all windows are included."
 msgstr ""
-"Ja patiess, pārslēdzējā tiek rādītas tikai lietotnes no pašreizējās "
-"darbvietas. Citādi tiek iekļautas visas lietotnes."
+"Ja patiess, pārslēdzējā tiek rādīti tikai pašreizējās darba vietas logi. "
+"Citādi tiek iekļauti visi logi."
 
-#: data/org.gnome.shell.gschema.xml.in:326
+#: data/org.gnome.shell.gschema.xml.in:350
 msgid "Locations"
 msgstr "Vietas"
 
-#: data/org.gnome.shell.gschema.xml.in:327
+#: data/org.gnome.shell.gschema.xml.in:351
 msgid "The locations to show in world clocks"
 msgstr "Vietas, kuras rādīt pasaules pulksteņos"
 
-#: data/org.gnome.shell.gschema.xml.in:337
+#: data/org.gnome.shell.gschema.xml.in:361
 msgid "Automatic location"
 msgstr "Automātiska atrašanās vieta"
 
-#: data/org.gnome.shell.gschema.xml.in:338
+#: data/org.gnome.shell.gschema.xml.in:362
 msgid "Whether to fetch the current location or not"
 msgstr "Vai noteikt pašreizējo atrašanās vietu"
 
-#: data/org.gnome.shell.gschema.xml.in:345
+#: data/org.gnome.shell.gschema.xml.in:369
 msgid "Location"
 msgstr "Vieta"
 
-#: data/org.gnome.shell.gschema.xml.in:346
+#: data/org.gnome.shell.gschema.xml.in:370
 msgid "The location for which to show a forecast"
 msgstr "Vieta, kurai rādīt laika prognozi"
 
-#. Keep in sync with subprojects/extensions-app
-#: data/org.gnome.Shell.Extensions.desktop.in.in:5
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:5
-#: subprojects/extensions-app/data/org.gnome.Extensions.desktop.in.in:4
-#: subprojects/extensions-app/data/ui/extensions-window.ui:57
+#. Keep in sync with GNOME/gnome-extensions-app
+#: data/org.gnome.Shell.Extensions.desktop.in:4
 msgid "Extensions"
 msgstr "Paplašinājumi"
 
-#: data/org.gnome.Shell.PortalHelper.desktop.in.in:3
-msgid "Network Login"
-msgstr "Tīkla ierakstīšanās"
+#: data/org.gnome.Shell.CalendarServer.desktop.in.in:3
+msgid "Reminder Notifications"
+msgstr "Atgādinājumu paziņojumi"
 
-#: data/X-GNOME-Shell-Utilities.directory.desktop.in:3
-#| msgid "Activities"
+#: data/org.gnome.Shell.PortalHelper.desktop.in:2
+msgid "Network Login"
+msgstr "Tīkla pierakstīšanās"
+
+#: data/X-GNOME-Shell-Utilities.directory.desktop.in:2
 msgid "Utilities"
 msgstr "Utilītas"
 
-#: js/dbusServices/extensions/ui/extension-error-page.ui:15
-#: subprojects/extensions-app/data/ui/extensions-window.ui:275
-msgid "Something’s gone wrong"
-msgstr "Kaut kas nogāja greizi"
+#: js/dbusServices/extensions/extensionPrefsDialog.js:70
+msgid "Extension Error"
+msgstr "Paplašinājuma kļūda"
 
-#: js/dbusServices/extensions/ui/extension-error-page.ui:23
+#. Translators: %s is an extension name
+#: js/dbusServices/extensions/extensionPrefsDialog.js:103
+#, javascript-format
+msgid "Unable to display the settings for “%s”."
+msgstr "Nevar parādīt „%s” iestatījumus."
+
+#. Translators: Link label in the phrase "Information about this
+#. problem may be available on the extension website"
+#: js/dbusServices/extensions/extensionPrefsDialog.js:109
+msgid "extension website"
+msgstr "paplašinājuma tīmekļa vietnē"
+
+#. Translators: %s is "extension website"
+#: js/dbusServices/extensions/extensionPrefsDialog.js:113
+#, javascript-format
+msgid "Information about this problem may be available on the %s."
+msgstr "Informācija par šo problēmu varētu būt pieejama %s."
+
+#: js/dbusServices/extensions/ui/extension-error-page.ui:19
+msgid "Error Details"
+msgstr "Sīkāka informācija par kļūdu"
+
+#: js/dbusServices/extensions/ui/extension-error-page.ui:26
+msgid "Copy Error"
+msgstr "Kopēt kļūdu"
+
+#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1443
+msgid "Screen Time Limit Reached"
+msgstr "Ekrāna laika limits ir sasniegts"
+
+#: js/gdm/authPrompt.js:67
 msgid ""
-"We’re very sorry, but there’s been a problem: the settings for this "
-"extension can’t be displayed. We recommend that you report the issue to the "
-"extension authors."
-msgstr ""
-"Mums ir ļoti žēl, bet gadījās problēma: nevar parādīt šī paplašinājuma "
-"iestatījumus. Mēs iesakām jums ziņot par šo problēmu paplašinājuma autoriem."
+"Daily limit for screen time on this device has been reached. Resume tomorrow."
+msgstr "Šīs ierīces dienas ekrāna laika limits ir sasniegts. Turpiniet rīt."
 
-#: js/dbusServices/extensions/ui/extension-error-page.ui:48
-msgid "Technical Details"
-msgstr "Tehniskā informācija"
+#. Translators: this is for ignoring a screen time limit for parental controls
+#: js/gdm/authPrompt.js:75
+msgid "Ignore"
+msgstr "Ignorēt"
 
-#: js/dbusServices/extensions/ui/extension-error-page.ui:90
-msgid "Homepage"
-msgstr "Mājaslapa"
+#: js/gdm/authPrompt.js:288
+msgid "Back"
+msgstr "Atpakaļ"
 
-#: js/dbusServices/extensions/ui/extension-error-page.ui:91
-msgid "Visit extension homepage"
-msgstr "Apmeklēt paplašinājum mājaslapu"
+#: js/gdm/authPrompt.js:385
+msgid "Submit"
+msgstr "Iesniegt"
 
-#: js/gdm/authPrompt.js:155 js/gdm/loginDialog.js:468
-#: js/ui/audioDeviceSelection.js:60 js/ui/components/networkAgent.js:114
-#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:437
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:382
-#: js/ui/shellMountOperation.js:392
-msgid "Cancel"
-msgstr "Atcelt"
-
-#: js/gdm/authPrompt.js:323 js/ui/components/networkAgent.js:214
-#: js/ui/components/networkAgent.js:234 js/ui/components/networkAgent.js:266
-#: js/ui/components/networkAgent.js:299 js/ui/components/networkAgent.js:338
-#: js/ui/components/networkAgent.js:351 js/ui/components/polkitAgent.js:286
-#: js/ui/shellMountOperation.js:332
+#: js/gdm/authPrompt.js:547 js/gdm/authServicesLegacy.js:25
+#: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
+#: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
+#: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
+#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:347
+#: subprojects/extensions-tool/src/command-upload.c:252
 msgid "Password"
 msgstr "Parole"
 
-#: js/gdm/loginDialog.js:328
-msgid "Choose Session"
-msgstr "Izvēlieties sesiju"
+#: js/gdm/authServices.js:33
+msgid "Insert smartcard"
+msgstr "Ievietojiet viedkarti"
+
+#: js/gdm/authServices.js:37
+msgid "Insert security key"
+msgstr "Ievietojiet drošības atslēgu"
+
+#: js/gdm/authServices.js:44
+msgid "Unlock with fingerprint"
+msgstr "Atslēgt ar pirksta nospiedumu"
+
+#: js/gdm/authServicesLegacy.js:31
+msgid "Smartcard"
+msgstr "Viedkarte"
+
+#: js/gdm/authServicesLegacy.js:37
+msgid "Fingerprint"
+msgstr "Pirksta nospiedums"
+
+#. Translators: this message is shown below the password entry field
+#. to indicate the user can swipe their finger on the fingerprint reader
+#: js/gdm/authServicesLegacy.js:194
+msgid "(or swipe finger across reader)"
+msgstr "(vai velciet pirkstu pāri lasītājam)"
+
+#. Translators: this message is shown below the password entry field
+#. to indicate the user can place their finger on the fingerprint reader
+#. instead
+#: js/gdm/authServicesLegacy.js:197
+msgid "(or place finger on reader)"
+msgstr "(vai novietojiet pirkstu uz lasītāja)"
+
+#: js/gdm/authServicesSSSDSwitchable.js:471
+msgid "Insert Smartcard"
+msgstr "Ievietojiet viedkarti"
+
+#: js/gdm/authServicesSSSDSwitchable.js:472
+msgid "Select Identity"
+msgstr "Atlasiet identitāti"
+
+#: js/gdm/authServicesSSSDSwitchable.js:511
+msgid "Organization"
+msgstr "Organizācija"
+
+#: js/gdm/authServicesSSSDSwitchable.js:538
+#, javascript-format
+msgid ""
+"You have %d attempts left. If the passkey gets locked, you may not able to "
+"access your account."
+msgstr ""
+"Atlikušo mēģinājumu skaits: %d. Ja piekļuves atslēga tiks bloķēta, kontam, "
+"iespējams, nevarēs piekļūt."
+
+#: js/gdm/authServicesSSSDSwitchable.js:565 js/ui/padOsd.js:223
+msgid "Done"
+msgstr "Gatavs"
 
 #. Translators: is running for <username>
-#: js/gdm/loginDialog.js:426
+#: js/gdm/conflictingSessionDialog.js:50
 #, javascript-format
 msgid ""
 "Remote login is not possible because a remote session is already running for "
 "%s. To login remotely, you must log out from the remote session or force "
 "stop it."
 msgstr ""
-"Attālā ierakstīšanās nav iespējama, jo %s attālā sesija jau darbojas. Lai "
-"ierakstītos attāli, ir jāizrakstās no attālās sesijas vai to pārtraukt "
-"piespiedu kārtā."
+"Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas attālā "
+"sesija. Lai pierakstītos attāli, ir jāizrakstās no attālās sesijas vai tā "
+"piespiedu kārtā jāaptur."
 
 #. Translators: is running for <username>
-#: js/gdm/loginDialog.js:429
+#: js/gdm/conflictingSessionDialog.js:53
 #, javascript-format
 msgid ""
 "Login is not possible because a remote session is already running for %s. To "
 "login, you must log out from the remote session or force stop it."
 msgstr ""
-"Ierakstīšanās nav iespējama, jo %s sesija jau darbojas. Lai ierakstītos "
-"attāli, ir jāizrakstās no attālās sesijas vai to pārtraukt piespiedu kārtā."
+"Pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas attālā sesija. "
+"Lai pierakstītos, ir jāizrakstās no attālās sesijas vai tā piespiedu kārtā "
+"jāaptur."
 
 #. Translators: is running for <username>
-#: js/gdm/loginDialog.js:432
+#: js/gdm/conflictingSessionDialog.js:56
 #, javascript-format
 msgid ""
 "Remote login is not possible because a local session is already running for "
 "%s. To login remotely, you must log out from the local session or force stop "
 "it."
 msgstr ""
-"Attālā ierakstīšanās nav iespējama, jo %s lokālā sesija jau darbojas. Lai "
-"ierakstītos attāli, ir jāizrakstās no lokālās sesijas vai to pārtraukt "
-"piespiedu kārtā."
+"Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas lokālā "
+"sesija. Lai pierakstītos attāli, ir jāizrakstās no lokālās sesijas vai tā "
+"piespiedu kārtā jāaptur."
 
 #. Translators: is running for <username>
-#: js/gdm/loginDialog.js:435
+#: js/gdm/conflictingSessionDialog.js:59
 #, javascript-format
 msgid ""
 "Login is not possible because a session is already running for %s. To login, "
 "you must log out from the session or force stop it."
 msgstr ""
-"Ierakstīšanās nav iespējama, jo %s sesija jau darbojas. Lai ierakstītos, ir "
-"jāizrakstās no sesijas vai to pārtraukt piespiedu kārtā."
+"Pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas sesija. Lai "
+"pierakstītos, ir jāizrakstās no sesijas vai tā piespiedu kārtā jāaptur."
 
-#: js/gdm/loginDialog.js:444
+#: js/gdm/conflictingSessionDialog.js:68
 msgid "Session Already Running"
 msgstr "Sesija jau darbojas"
 
-#: js/gdm/loginDialog.js:456
+#: js/gdm/conflictingSessionDialog.js:80
 msgid ""
 "Force stopping will quit any running apps and processes, and could result in "
 "data loss"
 msgstr ""
-"Piespiedu apturēšana aizvērs visas palaistās programmas un procesus un var "
+"Piespiedu apturēšana aizvērs visas palaistās lietotnes un procesus un var "
 "izraisīt datu zudumu"
 
-#: js/gdm/loginDialog.js:476
-msgid "Force Stop"
-msgstr "Piespiedu apturēšana"
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
+#: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
+#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
+#: js/ui/extensionDownloader.js:308 js/ui/shellMountOperation.js:397
+#: js/ui/shellMountOperation.js:407
+msgid "Cancel"
+msgstr "Atcelt"
 
-#: js/gdm/loginDialog.js:554
+#: js/gdm/conflictingSessionDialog.js:101
+msgid "Force Stop"
+msgstr "Apturēt piespiedu kārtā"
+
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:536 js/ui/unlockDialog.js:734
+msgid "Login Options"
+msgstr "Pierakstīšanās opcijas"
+
+#: js/gdm/loginDialog.js:53
+msgid "Session Type"
+msgstr "Sesijas tips"
+
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
+msgid "Accessibility"
+msgstr "Piekļūstamība"
+
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "Nav sarakstā?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1075
+#: js/gdm/loginDialog.js:1094
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(piemēram, lietotājs vai %s)"
 
-#: js/gdm/loginDialog.js:1080 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1101 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
+#: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Lietotājvārds"
 
-#: js/gdm/loginDialog.js:1146
+#: js/gdm/loginDialog.js:1165
 msgid "Login Attempt Timed Out"
-msgstr "Ierakstīšanās mēģinājumam iestājās noildze"
+msgstr "Pierakstīšanās mēģinājumam iestājās noildze"
 
-#: js/gdm/loginDialog.js:1147
+#: js/gdm/loginDialog.js:1166
 msgid "Login took too long, please try again"
-msgstr "Ierakstīšanās aizņēma pārāk daudz laika, mēģiniet vēlreiz"
+msgstr "Pierakstīšanās aizņēma pārāk daudz laika; lūdzu, mēģiniet vēlreiz"
 
-#: js/gdm/loginDialog.js:1496
+#: js/gdm/loginDialog.js:1529
 msgid "Login Window"
-msgstr "Ierakstīšanās logs"
+msgstr "Pierakstīšanās logs"
 
-#: js/gdm/util.js:498
+#: js/gdm/userVerifier.js:315
 msgid "Authentication error"
 msgstr "Autentifikācijas kļūda"
 
-#. Translators: this message is shown below the password entry field
-#. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/util.js:729
-msgid "(or swipe finger across reader)"
-msgstr "(vai velciet pirkstu pāri lasītājam)"
+#: js/gdm/webLogin.js:104
+msgid "Login code: "
+msgstr "Pierakstīšanās kods: "
 
-#. Translators: this message is shown below the password entry field
-#. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/util.js:734
-msgid "(or place finger on reader)"
-msgstr "(vai novietojiet pirkstu uz lasītāja)"
-
-#: js/misc/breakManager.js:770
+#: js/misc/breakManager.js:776
 msgid "Break complete sound"
-msgstr "Pārtraukuma beigu skaņu"
+msgstr "Pārtraukuma beigu skaņa"
 
-#: js/misc/breakManager.js:980
+#: js/misc/breakManager.js:985
 #, javascript-format
 msgid "%d second"
 msgid_plural "%d seconds"
-msgstr[0] "%d sekundes"
-msgstr[1] "%d sekundēm"
-msgstr[2] "%d sekundēm"
+msgstr[0] "%d s"
+msgstr[1] "%d s"
+msgstr[2] "%d s"
 
-#: js/misc/breakManager.js:986
+#: js/misc/breakManager.js:991
 #, javascript-format
-#| msgid "%d minute ago"
-#| msgid_plural "%d minutes ago"
 msgid "%d minute"
 msgid_plural "%d minutes"
-msgstr[0] "%d minūtes"
-msgstr[1] "%d minūtēm"
-msgstr[2] "%d minūtēm"
+msgstr[0] "%d min"
+msgstr[1] "%d min"
+msgstr[2] "%d min"
 
-#: js/misc/breakManager.js:992
+#: js/misc/breakManager.js:997
 #, javascript-format
-#| msgid "%d hour ago"
-#| msgid_plural "%d hours ago"
 msgid "%d hour"
 msgid_plural "%d hours"
-msgstr[0] "%d stundas"
-msgstr[1] "%d stundām"
-msgstr[2] "%d stundām"
+msgstr[0] "%d h"
+msgstr[1] "%d h"
+msgstr[2] "%d h"
 
-#: js/misc/breakManager.js:998
+#: js/misc/breakManager.js:1003
 #, javascript-format
-#| msgid "%d day ago"
-#| msgid_plural "%d days ago"
 msgid "%d day"
 msgid_plural "%d days"
-msgstr[0] "%d dienas"
-msgstr[1] "%d dienām"
-msgstr[2] "%d dienām"
+msgstr[0] "%d d"
+msgstr[1] "%d d"
+msgstr[2] "%d d"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1081
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1085
 #, javascript-format
 msgid "It will be time for a break in %s"
 msgid_plural "It will be time for a break in %s"
@@ -754,63 +857,67 @@ msgstr[0] "Pārtraukuma laiks būs pēc %s"
 msgstr[1] "Pārtraukuma laiks būs pēc %s"
 msgstr[2] "Pārtraukuma laiks būs pēc %s"
 
-#: js/misc/breakManager.js:1089
+#: js/misc/breakManager.js:1093
 msgid "Movement Break Soon"
 msgstr "Drīz būs pārtraukums kustībām"
 
-#: js/misc/breakManager.js:1092
+#: js/misc/breakManager.js:1096
 msgid "Eyesight Break Soon"
 msgstr "Drīz būs pārtraukums, lai atpūtinātu redzi"
 
-#: js/misc/breakManager.js:1095
+#: js/misc/breakManager.js:1099
 msgid "Break Soon"
 msgstr "Drīz būs pārtraukums"
 
-#: js/misc/breakManager.js:1140
+#: js/misc/breakManager.js:1144
 msgid "Movement Break in Progress"
 msgstr "Ir pārtraukums kustībām"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1143
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1147
 #, javascript-format
 msgid "Continue moving around for %s"
 msgid_plural "Continue moving around for %s"
-msgstr[0] "Turpināt kustēties %s"
-msgstr[1] "Turpināt kustēties %s"
-msgstr[2] "Turpināt kustēties %s"
+msgstr[0] "Turpiniet kustēties vēl %s"
+msgstr[1] "Turpiniet kustēties vēl %s"
+msgstr[2] "Turpiniet kustēties vēl %s"
 
-#: js/misc/breakManager.js:1149
+#: js/misc/breakManager.js:1153
 msgid "Eyesight Break in Progress"
 msgstr "Šobrīd ir acu atpūtināšanas pārtraukums"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1152
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1156
 #, javascript-format
 msgid "Continue looking away for %s"
 msgid_plural "Continue looking away for %s"
-msgstr[0] "Turpiniet lūkoties prom %s"
-msgstr[1] "Turpiniet lūkoties prom %s"
-msgstr[2] "Turpiniet lūkoties prom %s"
+msgstr[0] "Turpiniet skatīties prom vēl %s"
+msgstr[1] "Turpiniet skatīties prom vēl %s"
+msgstr[2] "Turpiniet skatīties prom vēl %s"
 
-#: js/misc/breakManager.js:1158
+#: js/misc/breakManager.js:1162
 msgid "Break in Progress"
 msgstr "Šobrīd ir pārtraukums"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1161
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1165
 #, javascript-format
 msgid "%s left in your break"
 msgid_plural "%s left in your break"
-msgstr[0] "Pārtraukumā vēl ir %s"
-msgstr[1] "Pārtraukumā vēl ir %s"
-msgstr[2] "Pārtraukumā vēl ir %s"
+msgstr[0] "Pārtraukuma atlikušais laiks: %s"
+msgstr[1] "Pārtraukuma atlikušais laiks: %s"
+msgstr[2] "Pārtraukuma atlikušais laiks: %s"
 
-#: js/misc/breakManager.js:1200
+#: js/misc/breakManager.js:1204
 msgid "Time for a Movement Break"
 msgstr "Laiks pārtraukumam, lai izkustētos"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1203
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1207
 #, javascript-format
 msgid "Take a break from the device and move around for %s"
 msgid_plural "Take a break from the device and move around for %s"
@@ -818,30 +925,29 @@ msgstr[0] "Atpūtieties no ierīces un izkustieties %s"
 msgstr[1] "Atpūtieties no ierīces un izkustieties %s"
 msgstr[2] "Atpūtieties no ierīces un izkustieties %s"
 
-#: js/misc/breakManager.js:1209
+#: js/misc/breakManager.js:1213
 msgid "Time for an Eyesight Break"
 msgstr "Laiks pārtraukumam, lai atpūtinātu acis"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1212
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1216
 #, javascript-format
 msgid ""
 "Take a break from the screen. Look at least 6 meters away for at least %s"
 msgid_plural ""
 "Take a break from the screen. Look at least 6 meters away for at least %s"
-msgstr[0] ""
-"Paņemiet pauzi no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
-msgstr[1] ""
-"Paņemiet pauzi no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
-msgstr[2] ""
-"Paņemiet pauzi no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
+msgstr[0] "Atpūtieties no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
+msgstr[1] "Atpūtieties no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
+msgstr[2] "Atpūtieties no ekrāna. Skatieties vismaz 6 metru attālumā vismaz %s"
 
-#: js/misc/breakManager.js:1218
+#: js/misc/breakManager.js:1222
 msgid "Time for a Break"
 msgstr "Laiks pārtraukumam"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1221
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1225
 #, javascript-format
 msgid "It’s time to take a break. Get away from the device for %s!"
 msgid_plural "It’s time to take a break. Get away from the device for %s!"
@@ -849,180 +955,201 @@ msgstr[0] "Laiks ņemt pārtraukumu. Esiet prom no ierīces %s!"
 msgstr[1] "Laiks ņemt pārtraukumu. Esiet prom no ierīces %s!"
 msgstr[2] "Laiks ņemt pārtraukumu. Esiet prom no ierīces %s!"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1245
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
+#: js/misc/breakManager.js:1249
 #, javascript-format
 msgid "You were due to take a break %s ago"
 msgid_plural "You were due to take a break %s ago"
-msgstr[0] "Jums jau %s kā jau vajadzēja paņemt pārtraukumu"
-msgstr[1] "Jums jau %s kā jau vajadzēja paņemt pārtraukumu"
-msgstr[2] "Jums jau %s kā jau vajadzēja paņemt pārtraukumu"
+msgstr[0] "Pārtraukums bija jāsāk jau pirms %s"
+msgstr[1] "Pārtraukums bija jāsāk jau pirms %s"
+msgstr[2] "Pārtraukums bija jāsāk jau pirms %s"
 
-#: js/misc/breakManager.js:1251
+#: js/misc/breakManager.js:1255
 msgid "Break Overdue"
 msgstr "Pārtraukuma sākums ir nokavēts"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
-#: js/misc/breakManager.js:1267
+#: js/misc/breakManager.js:1271
 #, javascript-format
 msgid "There is %s remaining in your break"
 msgid_plural "There are %s remaining in your break"
-msgstr[0] "Pārtraukumā ir atlikusi %s"
-msgstr[1] "Pārtraukumā ir atlikušas %s"
-msgstr[2] "Pārtraukumā ir atlikušas %s"
+msgstr[0] "Pārtraukuma atlikušais laiks: %s"
+msgstr[1] "Pārtraukuma atlikušais laiks: %s"
+msgstr[2] "Pārtraukuma atlikušais laiks: %s"
 
-#: js/misc/breakManager.js:1273
+#: js/misc/breakManager.js:1277
 msgid "Break Interrupted"
 msgstr "Pārtraukums pārtraukts"
 
-#: js/misc/breakManager.js:1350
+#. Translators: As in "Delay the break"
+#: js/misc/breakManager.js:1355
 msgid "Delay"
-msgstr "Aizture"
+msgstr "Atlikt"
 
-#: js/misc/breakManager.js:1371 js/ui/welcomeDialog.js:61
+#. Translators: As in "Skip the break"
+#: js/misc/breakManager.js:1377 js/ui/welcomeDialog.js:61
 msgid "Skip"
 msgstr "Izlaist"
 
-#: js/misc/breakManager.js:1392
-#| msgid "Take Tour"
+#. Translators: As in "Take the break"
+#: js/misc/breakManager.js:1399
 msgid "Take"
 msgstr "Ņemt"
 
 #. Translators: This is a notification to warn the user that a
 #. screen time break will start shortly.
-#: js/misc/breakManager.js:1455
+#: js/misc/breakManager.js:1462
 #, javascript-format
 msgid "Break in %d second"
 msgid_plural "Break in %d seconds"
-msgstr[0] "Pārtraukt pēc %d sekundes"
-msgstr[1] "Pārtraukt pēc %d sekundēm"
-msgstr[2] "Pārtraukt pēc %d sekundēm"
+msgstr[0] "Pārtraukums pēc %d sekundēm"
+msgstr[1] "Pārtraukums pēc %d sekundes"
+msgstr[2] "Pārtraukums pēc %d sekundēm"
+
+#: js/misc/brightnessManager.js:294 js/ui/status/brightness.js:10
+msgid "Brightness"
+msgstr "Spilgtums"
 
 #. Translators: The name of the power-off action in search
-#: js/misc/systemActions.js:91
+#: js/misc/systemActions.js:98
 msgctxt "search-result"
 msgid "Power Off"
 msgstr "Izslēgt"
 
-#. Translators: A list of keywords that match the power-off action, separated by semicolons
-#: js/misc/systemActions.js:94
+#. Translators: A list of keywords that match the power-off action, separated
+#. by semicolons
+#: js/misc/systemActions.js:101
 msgid "power off;poweroff;shutdown;halt;stop"
-msgstr "izslēgt;beidzēt;apturēt"
+msgstr "izslēgt;beigt;apturēt"
 
 #. Translators: The name of the restart action in search
-#: js/misc/systemActions.js:99
+#: js/misc/systemActions.js:106
 msgctxt "search-result"
 msgid "Restart"
 msgstr "Pārstartēt"
 
-#. Translators: A list of keywords that match the restart action, separated by semicolons
-#: js/misc/systemActions.js:102
+#. Translators: A list of keywords that match the restart action, separated by
+#. semicolons
+#: js/misc/systemActions.js:109
 msgid "reboot;restart;"
 msgstr "pārstartēt;restartēt;"
 
 #. Translators: The name of the lock screen action in search
-#: js/misc/systemActions.js:107
+#: js/misc/systemActions.js:114
 msgctxt "search-result"
 msgid "Lock Screen"
-msgstr "Bloķēt ekrānu"
+msgstr "Slēgt ekrānu"
 
-#. Translators: A list of keywords that match the lock screen action, separated by semicolons
-#: js/misc/systemActions.js:110
+#. Translators: A list of keywords that match the lock screen action,
+#. separated by semicolons
+#: js/misc/systemActions.js:117
 msgid "lock screen"
-msgstr "bloķēt ekrānu"
+msgstr "slēgt ekrānu"
 
 #. Translators: The name of the logout action in search
-#: js/misc/systemActions.js:115
+#: js/misc/systemActions.js:122
 msgctxt "search-result"
 msgid "Log Out"
 msgstr "Izrakstīties"
 
-#. Translators: A list of keywords that match the logout action, separated by semicolons
-#: js/misc/systemActions.js:118
+#. Translators: A list of keywords that match the logout action, separated by
+#. semicolons
+#: js/misc/systemActions.js:125
 msgid "logout;log out;sign off"
-msgstr "izrakstīties;atteikties;izsaiņoties;logautoties"
+msgstr "izrakstīties;izrakstīšanās;iziet;logout"
 
 #. Translators: The name of the suspend action in search
-#: js/misc/systemActions.js:123
+#: js/misc/systemActions.js:130
 msgctxt "search-result"
 msgid "Suspend"
 msgstr "Iesnaudināt"
 
-#. Translators: A list of keywords that match the suspend action, separated by semicolons
-#: js/misc/systemActions.js:126
+#. Translators: A list of keywords that match the suspend action, separated by
+#. semicolons
+#: js/misc/systemActions.js:133
 msgid "suspend;sleep"
-msgstr "iesnaudināt;suspendot;"
+msgstr "iesnaudināt;iesnaudināšana;miegs"
 
 #. Translators: The name of the switch user action in search
-#: js/misc/systemActions.js:131
+#: js/misc/systemActions.js:138
 msgctxt "search-result"
 msgid "Switch User"
-msgstr "Mainīt lietotāju"
+msgstr "Pārslēgt lietotāju"
 
-#. Translators: A list of keywords that match the switch user action, separated by semicolons
-#: js/misc/systemActions.js:134
-msgid "switch user"
-msgstr "mainīt lietotāju"
-
-#. Translators: A list of keywords that match the lock orientation action, separated by semicolons
+#. Translators: A list of keywords that match the switch user action,
+#. separated by semicolons
 #: js/misc/systemActions.js:141
+msgid "switch user"
+msgstr "pārslēgt lietotāju"
+
+#. Translators: A list of keywords that match the lock orientation action,
+#. separated by semicolons
+#: js/misc/systemActions.js:148
 msgid "lock orientation;unlock orientation;screen;rotation"
 msgstr "noslēgt orientāciju;atslēgt orientāciju;ekrāns;rotācija;pagriešana"
 
 #. Translators: The name of the screenshot UI action in search
-#: js/misc/systemActions.js:146
+#: js/misc/systemActions.js:153
 msgctxt "search-result"
 msgid "Take a Screenshot"
 msgstr "Uzņemt ekrānattēlu"
 
-#. Translators: A list of keywords that match the screenshot UI action, separated by semicolons
-#: js/misc/systemActions.js:149
+#. Translators: A list of keywords that match the screenshot UI action,
+#. separated by semicolons
+#: js/misc/systemActions.js:156
 msgid "screenshot;screencast;snip;capture;record"
 msgstr "ekrānattēls;ekrānieraksts;izgriezums;uzņēmums;ieraksts"
 
-#: js/misc/systemActions.js:249
+#: js/misc/systemActions.js:267
 msgctxt "search-result"
 msgid "Unlock Screen Rotation"
 msgstr "Atslēgt ekrāna orientāciju"
 
-#: js/misc/systemActions.js:250
+#: js/misc/systemActions.js:268
 msgctxt "search-result"
 msgid "Lock Screen Rotation"
 msgstr "Noslēgt ekrāna orientāciju"
 
-#: js/misc/timeLimitsManager.js:338
-#| msgid "GNOME needs to lock the screen"
+#: js/misc/timeLimitsManager.js:473
 msgid "GNOME needs to save screen time data"
 msgstr "GNOME jāsaglabā ekrāna laika dati"
 
-#: js/misc/timeLimitsManager.js:1102
+#: js/misc/timeLimitsManager.js:1408
+msgid "Screen Time Limit is almost up"
+msgstr "Ekrāna laika limits drīz beigsies"
+
+#: js/misc/timeLimitsManager.js:1410
+#, javascript-format
+msgid "The computer will lock in %d second."
+msgid_plural "The computer will lock in %d seconds."
+msgstr[0] "Dators tiks slēgts pēc %d sekundēm."
+msgstr[1] "Dators tiks slēgts pēc %d sekundes."
+msgstr[2] "Dators tiks slēgts pēc %d sekundēm."
+
+#: js/misc/timeLimitsManager.js:1418
 #, javascript-format
 msgid "Screen Time Limit in %d Minute"
 msgid_plural "Screen Time Limit in %d Minutes"
-msgstr[0] "Ekrāna laika limits pēc %d minūtes"
-msgstr[1] "Ekrāna laika limits pēc %d minūtēm"
+msgstr[0] "Ekrāna laika limits pēc %d minūtēm"
+msgstr[1] "Ekrāna laika limits pēc %d minūtes"
 msgstr[2] "Ekrāna laika limits pēc %d minūtēm"
 
-#: js/misc/timeLimitsManager.js:1109
+#: js/misc/timeLimitsManager.js:1422
 msgid "Your screen time limit is approaching"
 msgstr "Tuvojas ekrāna laika limits"
 
-#: js/misc/timeLimitsManager.js:1123
-msgid "Screen Time Limit Reached"
-msgstr "Ekrāna laika limits ir sasniegts"
-
-#: js/misc/timeLimitsManager.js:1124
+#: js/misc/timeLimitsManager.js:1444
 msgid "It’s time to stop using the device"
 msgstr "Laiks pārtraukt lietot ierīci"
 
-#: js/misc/util.js:130
+#: js/misc/util.js:131
 msgid "Command not found"
 msgstr "Komanda nav atrasta"
 
-#: js/misc/util.js:168
+#: js/misc/util.js:169
 #, javascript-format
 msgid "Execution of “%s” failed:"
-msgstr "“%s” izpilde neizdevās:"
+msgstr "„%s” izpilde neizdevās:"
 
 #: js/misc/dateUtils.js:69
 msgid "Just now"
@@ -1032,19 +1159,19 @@ msgstr "Tikko"
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "Pirms %d minūtes"
-msgstr[1] "Pirms %d minūtēm"
+msgstr[0] "Pirms %d minūtēm"
+msgstr[1] "Pirms %d minūtes"
 msgstr[2] "Pirms %d minūtēm"
 
 #: js/misc/dateUtils.js:79
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "Pirms %d stundas"
-msgstr[1] "Pirms %d stundām"
+msgstr[0] "Pirms %d stundām"
+msgstr[1] "Pirms %d stundas"
 msgstr[2] "Pirms %d stundām"
 
-#: js/misc/dateUtils.js:85 js/ui/dateMenu.js:183
+#: js/misc/dateUtils.js:85 js/ui/dateMenu.js:184
 msgid "Yesterday"
 msgstr "Vakar"
 
@@ -1052,51 +1179,51 @@ msgstr "Vakar"
 #, javascript-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
-msgstr[0] "Pirms %d dienas"
-msgstr[1] "Pirms %d dienām"
+msgstr[0] "Pirms %d dienām"
+msgstr[1] "Pirms %d dienas"
 msgstr[2] "Pirms %d dienām"
 
 #: js/misc/dateUtils.js:95
 #, javascript-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
-msgstr[0] "Pirms %d nedēļas"
-msgstr[1] "Pirms %d nedēļām"
+msgstr[0] "Pirms %d nedēļām"
+msgstr[1] "Pirms %d nedēļas"
 msgstr[2] "Pirms %d nedēļām"
 
 #: js/misc/dateUtils.js:102
 #, javascript-format
 msgid "%d month ago"
 msgid_plural "%d months ago"
-msgstr[0] "Pirms %d mēneša"
-msgstr[1] "Pirms %d mēnešiem"
+msgstr[0] "Pirms %d mēnešiem"
+msgstr[1] "Pirms %d mēneša"
 msgstr[2] "Pirms %d mēnešiem"
 
 #: js/misc/dateUtils.js:108
 #, javascript-format
 msgid "%d year ago"
 msgid_plural "%d years ago"
-msgstr[0] "Pirms %d gada"
-msgstr[1] "Pirms %d gadiem"
+msgstr[0] "Pirms %d gadiem"
+msgstr[1] "Pirms %d gada"
 msgstr[2] "Pirms %d gadiem"
 
 #. Translators: Time in 24h format
 #: js/misc/dateUtils.js:155
-msgid "%H∶%M"
+msgid "%H:%M"
 msgstr "%H.%M"
 
 #. Translators: this is the word "Yesterday" followed by a
 #. time string in 24h format. i.e. "Yesterday, 14:30"
 #: js/misc/dateUtils.js:161
 #, no-c-format
-msgid "Yesterday, %H∶%M"
+msgid "Yesterday, %H:%M"
 msgstr "Vakar, %H.%M"
 
 #. Translators: this is the week day name followed by a time
 #. string in 24h format. i.e. "Monday, 14:30"
 #: js/misc/dateUtils.js:167
 #, no-c-format
-msgid "%A, %H∶%M"
+msgid "%A, %H:%M"
 msgstr "%A, %H.%M"
 
 #. Translators: this is the month name and day number
@@ -1104,7 +1231,7 @@ msgstr "%A, %H.%M"
 #. i.e. "May 25, 14:30"
 #: js/misc/dateUtils.js:173
 #, no-c-format
-msgid "%B %-d, %H∶%M"
+msgid "%B %-d, %H:%M"
 msgstr "%-d. %B, %H.%M"
 
 #. Translators: this is the month name, day number, year
@@ -1112,28 +1239,28 @@ msgstr "%-d. %B, %H.%M"
 #. i.e. "May 25 2012, 14:30"
 #: js/misc/dateUtils.js:179
 #, no-c-format
-msgid "%B %-d %Y, %H∶%M"
-msgstr "%-d. %B, %Y., %H.%M"
+msgid "%B %-d %Y, %H:%M"
+msgstr "%Y. gada %-d. %B, %H.%M"
 
 #. Show only the time if date is on today
 #. eslint-disable-line no-lonely-if
 #. Translators: Time in 12h format
 #: js/misc/dateUtils.js:184
-msgid "%l∶%M %p"
-msgstr "%l.%M %p"
+msgid "%l:%M %p"
+msgstr "%l.%M %p"
 
 #. Translators: this is the word "Yesterday" followed by a
 #. time string in 12h format. i.e. "Yesterday, 2:30 pm"
 #: js/misc/dateUtils.js:190
 #, no-c-format
-msgid "Yesterday, %l∶%M %p"
-msgstr "Vakar, %l:%M %p"
+msgid "Yesterday, %l:%M %p"
+msgstr "Vakar, %l.%M %p"
 
 #. Translators: this is the week day name followed by a time
 #. string in 12h format. i.e. "Monday, 2:30 pm"
 #: js/misc/dateUtils.js:196
 #, no-c-format
-msgid "%A, %l∶%M %p"
+msgid "%A, %l:%M %p"
 msgstr "%A, %l.%M %p"
 
 #. Translators: this is the month name and day number
@@ -1141,7 +1268,7 @@ msgstr "%A, %l.%M %p"
 #. i.e. "May 25, 2:30 pm"
 #: js/misc/dateUtils.js:202
 #, no-c-format
-msgid "%B %-d, %l∶%M %p"
+msgid "%B %-d, %l:%M %p"
 msgstr "%-d. %B, %l.%M %p"
 
 #. Translators: this is the month name, day number, year
@@ -1149,24 +1276,24 @@ msgstr "%-d. %B, %l.%M %p"
 #. i.e. "May 25 2012, 2:30 pm"
 #: js/misc/dateUtils.js:208
 #, no-c-format
-msgid "%B %-d %Y, %l∶%M %p"
-msgstr "%-d. %B, %Y., %l.%M %p"
+msgid "%B %-d %Y, %l:%M %p"
+msgstr "%Y. gada %-d. %B, %l.%M %p"
 
-#: js/portalHelper/main.js:98
+#: js/portalHelper/main.js:104
 msgid "Your connection seems to be secure"
 msgstr "Jūsu savienojums šķiet drošs"
 
-#: js/portalHelper/main.js:104
+#: js/portalHelper/main.js:110
 msgid ""
 "Your connection to this hotspot login is not secure. Passwords or other "
 "information you enter on this page can be viewed by people nearby."
 msgstr ""
-"Jūsu savienojums ar šo tīklāju nav drošs. Paroles un cita informācija, ko "
-"jūs ievadāt šajā lapā var būt redzama tuvumā esošiem cilvēkiem."
+"Jūsu savienojums ar šī tīklāja pierakstīšanās lapu nav drošs. Paroles un "
+"citu informāciju, ko ievadāt šajā lapā, var redzēt tuvumā esoši cilvēki."
 
-#: js/portalHelper/main.js:115
+#: js/portalHelper/main.js:121
 msgid "Hotspot Login"
-msgstr "Tīklāja ierakstīšanās"
+msgstr "Tīklāja pierakstīšanās"
 
 #. No support for non-modal system dialogs, so ignore the option
 #. let modal = options['modal'] || true;
@@ -1178,28 +1305,40 @@ msgstr "Liegt"
 msgid "Allow"
 msgstr "Atļaut"
 
-#: js/ui/appDisplay.js:1762
+#: js/ui/appDisplay.js:158
+msgid "App grid"
+msgstr "Lietotņu režģis"
+
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
-msgstr "Nenosaukta mape"
+msgstr "Mape bez nosaukuma"
 
-#: js/ui/appFavorites.js:163
+#: js/ui/appDisplay.js:2562
+msgid "Folder name"
+msgstr "Mapes nosaukums"
+
+#: js/ui/appDisplay.js:2585
+msgid "Edit folder name"
+msgstr "Rediģēt mapes nosaukumu"
+
+#: js/ui/appFavorites.js:104
 #, javascript-format
-msgid "%s has been pinned to the dash."
-msgstr "%s ir piesprausts panelim."
+msgid "%s Pinned to Dash"
+msgstr "%s piesprausts pie paneļa"
 
-#: js/ui/appFavorites.js:194
+#: js/ui/appFavorites.js:135
 #, javascript-format
-msgid "%s has been unpinned from the dash."
-msgstr "%s ir atsprausts no paneļa."
+msgid "%s Unpinned From Dash"
+msgstr "%s atsprausts no paneļa"
 
-#: js/ui/appFavorites.js:208 js/ui/main.js:309
+#: js/ui/appFavorites.js:149 js/ui/main.js:302
 msgid "Undo"
 msgstr "Atsaukt"
 
 #. Translators: This is the heading of a list of open windows
 #: js/ui/appMenu.js:49
 msgid "Open Windows"
-msgstr "Atvērt logus"
+msgstr "Atvērtie logi"
 
 #: js/ui/appMenu.js:57
 msgid "New Window"
@@ -1207,13 +1346,13 @@ msgstr "Jauns logs"
 
 #: js/ui/appMenu.js:84
 msgid "App Details"
-msgstr "Informācija par lietotni"
+msgstr "Sīkāka informācija par lietotni"
 
 #: js/ui/appMenu.js:100
 msgid "Quit"
 msgstr "Iziet"
 
-#: js/ui/appMenu.js:160 js/ui/dash.js:248
+#: js/ui/appMenu.js:160 js/ui/dash.js:244
 msgid "Unpin"
 msgstr "Atspraust"
 
@@ -1222,47 +1361,48 @@ msgid "Pin to Dash"
 msgstr "Piespraust pie paneļa"
 
 #: js/ui/appMenu.js:178
-msgid "Launch using Integrated Graphics Card"
+msgid "Launch Using Integrated Graphics Card"
 msgstr "Palaist, izmantojot integrēto grafikas karti"
 
 #: js/ui/appMenu.js:179
-msgid "Launch using Discrete Graphics Card"
+msgid "Launch Using Discrete Graphics Card"
 msgstr "Palaist, izmantojot diskrēto grafikas karti"
 
-#: js/ui/audioDeviceSelection.js:46
+#: js/ui/audioDeviceSelection.js:47
 msgid "Select Audio Device"
 msgstr "Izvēlieties audio ierīci"
 
-#: js/ui/audioDeviceSelection.js:67 js/ui/status/volume.js:81
+#: js/ui/audioDeviceSelection.js:68 js/ui/status/volume.js:81
 msgid "Sound Settings"
-msgstr "Skaņas Iestatījumi"
+msgstr "Skaņas iestatījumi"
 
-#: js/ui/audioDeviceSelection.js:75
+#: js/ui/audioDeviceSelection.js:76
 msgid "Headphones"
 msgstr "Austiņas"
 
-#: js/ui/audioDeviceSelection.js:77
+#: js/ui/audioDeviceSelection.js:78
 msgid "Headset"
 msgstr "Austiņas ar mikrofonu"
 
-#: js/ui/audioDeviceSelection.js:79 js/ui/status/volume.js:366
+#: js/ui/audioDeviceSelection.js:80 js/ui/status/volume.js:372
 msgid "Microphone"
 msgstr "Mikrofons"
 
-#: js/ui/backgroundMenu.js:13
+#: js/ui/backgroundMenu.js:12
 msgid "Change Background…"
 msgstr "Mainīt fonu…"
 
-#: js/ui/backgroundMenu.js:15
+#: js/ui/backgroundMenu.js:14
 msgid "Display Settings"
 msgstr "Displeja iestatījumi"
 
-#: js/ui/backgroundMenu.js:16
+#: js/ui/backgroundMenu.js:15
 msgid "Settings"
 msgstr "Iestatījumi"
 
-#. Translators: Enter 0-6 (Sunday-Saturday) for non-work days. Examples: "0" (Sunday) "6" (Saturday) "06" (Sunday and Saturday).
-#: js/ui/calendar.js:33
+#. Translators: Enter 0-6 (Sunday-Saturday) for non-work days. Examples: "0"
+#. (Sunday) "6" (Saturday) "06" (Sunday and Saturday).
+#: js/ui/calendar.js:34
 msgctxt "calendar-no-work"
 msgid "06"
 msgstr "06"
@@ -1271,44 +1411,43 @@ msgstr "06"
 #. *
 #. * NOTE: These grid abbreviations are always shown together
 #. * and in order, e.g. "S M T W T F S".
-#.
-#: js/ui/calendar.js:59
+#: js/ui/calendar.js:60
 msgctxt "grid sunday"
 msgid "S"
 msgstr "Sv"
 
 #. Translators: Calendar grid abbreviation for Monday
-#: js/ui/calendar.js:61
+#: js/ui/calendar.js:62
 msgctxt "grid monday"
 msgid "M"
 msgstr "Pr"
 
 #. Translators: Calendar grid abbreviation for Tuesday
-#: js/ui/calendar.js:63
+#: js/ui/calendar.js:64
 msgctxt "grid tuesday"
 msgid "T"
 msgstr "Ot"
 
 #. Translators: Calendar grid abbreviation for Wednesday
-#: js/ui/calendar.js:65
+#: js/ui/calendar.js:66
 msgctxt "grid wednesday"
 msgid "W"
 msgstr "Tr"
 
 #. Translators: Calendar grid abbreviation for Thursday
-#: js/ui/calendar.js:67
+#: js/ui/calendar.js:68
 msgctxt "grid thursday"
 msgid "T"
 msgstr "Ce"
 
 #. Translators: Calendar grid abbreviation for Friday
-#: js/ui/calendar.js:69
+#: js/ui/calendar.js:70
 msgctxt "grid friday"
 msgid "F"
 msgstr "Pk"
 
 #. Translators: Calendar grid abbreviation for Saturday
-#: js/ui/calendar.js:71
+#: js/ui/calendar.js:72
 msgctxt "grid saturday"
 msgid "S"
 msgstr "Se"
@@ -1318,8 +1457,7 @@ msgstr "Se"
 #. * standalone, when this is a month of the current year.
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
-#.
-#: js/ui/calendar.js:422
+#: js/ui/calendar.js:425
 msgid "%OB"
 msgstr "%OB"
 
@@ -1331,53 +1469,48 @@ msgstr "%OB"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
-#.
-#: js/ui/calendar.js:432
+#: js/ui/calendar.js:435
 msgid "%OB %Y"
 msgstr "%OB %Y."
 
-#: js/ui/calendar.js:494
+#: js/ui/calendar.js:513
 msgid "Previous month"
 msgstr "Iepriekšējais mēnesis"
 
-#: js/ui/calendar.js:512
+#: js/ui/calendar.js:531
 msgid "Next month"
 msgstr "Nākamais mēnesis"
 
-#: js/ui/calendar.js:663
+#: js/ui/calendar.js:676
 #, no-javascript-format
 msgctxt "date day number format"
 msgid "%d"
 msgstr "%d"
 
-#: js/ui/calendar.js:722
+#: js/ui/calendar.js:735
 msgid "Week %V"
 msgstr "Nedēļa %V"
 
-#: js/ui/calendar.js:774
+#: js/ui/calendar.js:788
 msgid "No Notifications"
 msgstr "Nav paziņojumu"
 
-#: js/ui/calendar.js:832
-msgid "Do Not Disturb"
-msgstr "Netraucēt"
-
-#: js/ui/calendar.js:853
+#: js/ui/calendar.js:829
 msgid "Clear"
-msgstr "Attīrīt"
+msgstr "Notīrīt"
 
-#: js/ui/calendar.js:857
+#: js/ui/calendar.js:833
 msgctxt "action"
 msgid "Clear all notifications"
-msgstr "Attīrīt visus paziņojums"
+msgstr "Notīrīt visus paziņojumus"
 
 #. Translators: %s is an application name
-#: js/ui/closeDialog.js:42
+#: js/ui/closeDialog.js:40
 #, javascript-format
 msgid "“%s” Is Not Responding"
-msgstr "“%s” nereaģē"
+msgstr "„%s” nereaģē"
 
-#: js/ui/closeDialog.js:43
+#: js/ui/closeDialog.js:41
 msgid ""
 "You may choose to wait a short while for it to continue or force the app to "
 "quit entirely"
@@ -1385,41 +1518,41 @@ msgstr ""
 "Var uzgaidīt neilgu brīdi, līdz lietotne atgūstas, vai arī aizvērt to "
 "piespiedu kārtā"
 
-#: js/ui/closeDialog.js:71
+#: js/ui/closeDialog.js:69
 msgid "Force Quit"
-msgstr "Piespiedu apturēšana"
+msgstr "Aizvērt piespiedu kārtā"
 
-#: js/ui/closeDialog.js:76
+#: js/ui/closeDialog.js:74
 msgid "Wait"
 msgstr "Gaidīt"
 
-#: js/ui/components/automountManager.js:82
+#: js/ui/components/automountManager.js:87
 msgid "External drive connected"
 msgstr "Pievienots ārējs dzinis"
 
-#: js/ui/components/automountManager.js:94
+#: js/ui/components/automountManager.js:100
 msgid "External drive disconnected"
 msgstr "Atvienots ārējs dzinis"
 
-#: js/ui/components/automountManager.js:208
+#: js/ui/components/automountManager.js:214
 msgid "Unable to unlock volume"
 msgstr "Nevar atbloķēt sējumu"
 
-#: js/ui/components/automountManager.js:209
+#: js/ui/components/automountManager.js:215
 msgid "The installed udisks version does not support the PIM setting"
 msgstr "Instalētā udisks versija neatbalsta PIM iestatījumu"
 
 #. Translators: %s is the name of a partition on a external drive
-#: js/ui/components/autorunManager.js:189
+#: js/ui/components/autorunManager.js:190
 #, javascript-format
 msgid "“%s” connected"
-msgstr "“%s” savienots"
+msgstr "„%s” pievienots"
 
-#: js/ui/components/autorunManager.js:190
+#: js/ui/components/autorunManager.js:191
 msgid "Disk can now be used"
 msgstr "Disku tagad var izmantot"
 
-#: js/ui/components/autorunManager.js:202
+#: js/ui/components/autorunManager.js:203
 #, javascript-format
 msgid "Open with %s"
 msgstr "Atvērt ar %s"
@@ -1427,10 +1560,10 @@ msgstr "Atvērt ar %s"
 #: js/ui/components/networkAgent.js:96
 msgid ""
 "Alternatively you can connect by pushing the “WPS” button on your router"
-msgstr "Varat arī savienoties, uz sava maršrutētāja spiežot pogu “WPS”"
+msgstr "Varat arī savienoties, uz sava maršrutētāja spiežot pogu „WPS”"
 
-#: js/ui/components/networkAgent.js:108 js/ui/status/bluetooth.js:246
-#: js/ui/status/network.js:360 js/ui/status/network.js:444
+#: js/ui/components/networkAgent.js:108 js/ui/status/bluetooth.js:245
+#: js/ui/status/network.js:361 js/ui/status/network.js:445
 msgid "Connect"
 msgstr "Savienot"
 
@@ -1448,22 +1581,22 @@ msgstr "Identitāte"
 
 #: js/ui/components/networkAgent.js:333
 msgid "Service"
-msgstr "Serviss"
+msgstr "Pakalpojums"
 
 #: js/ui/components/networkAgent.js:371 js/ui/components/networkAgent.js:407
-#: js/ui/components/networkAgent.js:745 js/ui/components/networkAgent.js:766
+#: js/ui/components/networkAgent.js:744 js/ui/components/networkAgent.js:765
 msgid "Authentication required"
 msgstr "Nepieciešama autentifikācija"
 
-#: js/ui/components/networkAgent.js:372 js/ui/components/networkAgent.js:746
+#: js/ui/components/networkAgent.js:372 js/ui/components/networkAgent.js:745
 #, javascript-format
 msgid ""
 "Passwords or encryption keys are required to access the wireless network “%s”"
 msgstr ""
-"Lai piekļūtu bezvadu tīklam “%s”, ir nepieciešamas paroles vai šifrēšanas "
+"Lai piekļūtu bezvadu tīklam „%s”, ir nepieciešamas paroles vai šifrēšanas "
 "atslēgas"
 
-#: js/ui/components/networkAgent.js:376 js/ui/components/networkAgent.js:750
+#: js/ui/components/networkAgent.js:376 js/ui/components/networkAgent.js:749
 msgid "Wired 802.1X authentication"
 msgstr "Vadu 802.1X autentifikācija"
 
@@ -1471,15 +1604,15 @@ msgstr "Vadu 802.1X autentifikācija"
 msgid "Network name"
 msgstr "Tīkla nosaukums"
 
-#: js/ui/components/networkAgent.js:387 js/ui/components/networkAgent.js:754
+#: js/ui/components/networkAgent.js:387 js/ui/components/networkAgent.js:753
 msgid "DSL authentication"
 msgstr "DSL autentifikācija"
 
-#: js/ui/components/networkAgent.js:394 js/ui/components/networkAgent.js:759
+#: js/ui/components/networkAgent.js:394 js/ui/components/networkAgent.js:758
 msgid "PIN code required"
 msgstr "Nepieciešams PIN kods"
 
-#: js/ui/components/networkAgent.js:395 js/ui/components/networkAgent.js:760
+#: js/ui/components/networkAgent.js:395 js/ui/components/networkAgent.js:759
 msgid "PIN code is needed for the mobile broadband device"
 msgstr "Mobilā platjoslas tīkla ierīcei ir vajadzīgs PIN kods"
 
@@ -1487,14 +1620,14 @@ msgstr "Mobilā platjoslas tīkla ierīcei ir vajadzīgs PIN kods"
 msgid "PIN"
 msgstr "PIN"
 
-#: js/ui/components/networkAgent.js:408 js/ui/components/networkAgent.js:751
-#: js/ui/components/networkAgent.js:755 js/ui/components/networkAgent.js:767
-#: js/ui/components/networkAgent.js:771
+#: js/ui/components/networkAgent.js:408 js/ui/components/networkAgent.js:750
+#: js/ui/components/networkAgent.js:754 js/ui/components/networkAgent.js:766
+#: js/ui/components/networkAgent.js:770
 #, javascript-format
 msgid "A password is required to connect to “%s”"
-msgstr "Lai savienotos ar “%s”, ir nepieciešama parole"
+msgstr "Lai savienotos ar „%s”, ir nepieciešama parole"
 
-#: js/ui/components/networkAgent.js:770
+#: js/ui/components/networkAgent.js:769
 msgid "VPN password"
 msgstr "VPN parole"
 
@@ -1514,21 +1647,21 @@ msgstr "Autentificēt"
 #. * requested authentication was not gained; this can happen
 #. * because of an authentication error (like invalid password),
 #. * for instance.
-#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:415
+#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:430
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "Diemžēl tas nenostrādāja. Lūdzu, mēģiniet vēlreiz."
 
-#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:404
+#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:411
 msgid "Windows"
 msgstr "Logi"
 
-#: js/ui/dash.js:204 js/ui/dash.js:250
+#: js/ui/dash.js:200 js/ui/dash.js:246
 msgid "Show Apps"
 msgstr "Rādīt lietotnes"
 
 #. Translators: this is the name of the dock/favorites area on
 #. the bottom of the overview
-#: js/ui/dash.js:408
+#: js/ui/dash.js:401
 msgid "Dash"
 msgstr "Panelis"
 
@@ -1536,55 +1669,53 @@ msgstr "Panelis"
 #. * shown - it is shown just below the time in the top bar (e.g.,
 #. * "Tue 9:29 AM").  The string itself should become a full date, e.g.,
 #. * "February 17 2015".
-#.
 #: js/ui/dateMenu.js:99
 msgid "%B %-d %Y"
-msgstr "%-d %B %Y"
+msgstr "%Y. gada %-d. %B"
 
 #. Translators: This is the accessible name of the date button shown
 #. * below the time in the shell; it should combine the weekday and the
 #. * date, e.g. "Tuesday February 17 2015".
-#.
 #: js/ui/dateMenu.js:106
 msgid "%A %B %e %Y"
-msgstr "%A, %e. %B, %Y."
+msgstr "%A, %Y. gada %e. %B"
 
-#. Translators: Shown on calendar heading when selected day occurs on current year
-#: js/ui/dateMenu.js:172
+#. Translators: Shown on calendar heading when selected day occurs on current
+#. year
+#: js/ui/dateMenu.js:173
 msgctxt "calendar heading"
 msgid "%B %-d"
 msgstr "%-d. %B"
 
-#. Translators: Shown on calendar heading when selected day occurs on different year
-#: js/ui/dateMenu.js:175
+#. Translators: Shown on calendar heading when selected day occurs on
+#. different year
+#: js/ui/dateMenu.js:176
 msgctxt "calendar heading"
 msgid "%B %-d %Y"
 msgstr "%Y. gada %-d. %B"
 
-#: js/ui/dateMenu.js:181
+#: js/ui/dateMenu.js:182
 msgid "Today"
 msgstr "Šodien"
 
-#: js/ui/dateMenu.js:185
+#: js/ui/dateMenu.js:186
 msgid "Tomorrow"
 msgstr "Rīt"
 
 #. Translators: Shown in calendar event list for all day events
 #. * Keep it short, best if you can use less then 10 characters
-#.
-#: js/ui/dateMenu.js:216
+#: js/ui/dateMenu.js:217
 msgctxt "event list time"
 msgid "All Day"
 msgstr "Visu dienu"
 
 #. Translators: Shown in calendar event list as the start/end of events
 #. * that only show day and month
-#.
-#: js/ui/dateMenu.js:238
+#: js/ui/dateMenu.js:239
 msgid "%m/%d"
 msgstr "%d.%m."
 
-#: js/ui/dateMenu.js:289
+#: js/ui/dateMenu.js:290
 msgid "No Events"
 msgstr "Nav notikumu"
 
@@ -1596,23 +1727,23 @@ msgstr "Pievienot pasaules pulksteņus…"
 msgid "World Clocks"
 msgstr "Pasaules pulksteņi"
 
-#: js/ui/dateMenu.js:702
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "Ielādē…"
 
-#: js/ui/dateMenu.js:712
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "Laika ziņas skatīt tiešsaistē"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "Laika ziņas nav pieejamas"
 
-#: js/ui/dateMenu.js:724
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "Laikapstākļi"
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "Izvēlieties laikapstākļu vietu…"
 
@@ -1620,7 +1751,7 @@ msgstr "Izvēlieties laikapstākļu vietu…"
 #, javascript-format
 msgctxt "title"
 msgid "Log Out %s"
-msgstr "Izrakstīt %s"
+msgstr "Izrakstīties (%s)"
 
 #: js/ui/endSessionDialog.js:48
 msgctxt "title"
@@ -1631,24 +1762,24 @@ msgstr "Izrakstīties"
 #, javascript-format
 msgid "%s will be logged out automatically in %d second"
 msgid_plural "%s will be logged out automatically in %d seconds"
-msgstr[0] "%s tiks automātiski izrakstīts no sesijas pēc %d sekundes"
-msgstr[1] "%s tiks automātiski izrakstīts no sesijas pēc %d sekundēm"
-msgstr[2] "%s tiks automātiski izrakstīts no sesijas pēc %d sekundēm"
+msgstr[0] "Lietotājam %s automātiska izrakstīšanās notiks pēc %d sekundēm"
+msgstr[1] "Lietotājam %s automātiska izrakstīšanās notiks pēc %d sekundes"
+msgstr[2] "Lietotājam %s automātiska izrakstīšanās notiks pēc %d sekundēm"
 
 #: js/ui/endSessionDialog.js:57
 #, javascript-format
 msgid "You will be logged out automatically in %d second"
 msgid_plural "You will be logged out automatically in %d seconds"
-msgstr[0] "Jūs tiksiet automātiski izrakstīts no sesijas pēc %d sekundes"
-msgstr[1] "Jūs tiksiet automātiski izrakstīts no sesijas pēc %d sekundēm"
-msgstr[2] "Jūs tiksiet automātiski izrakstīts no sesijas pēc %d sekundēm"
+msgstr[0] "Automātiska izrakstīšanās notiks pēc %d sekundēm"
+msgstr[1] "Automātiska izrakstīšanās notiks pēc %d sekundes"
+msgstr[2] "Automātiska izrakstīšanās notiks pēc %d sekundēm"
 
 #: js/ui/endSessionDialog.js:64
 msgctxt "button"
 msgid "Log Out"
 msgstr "Izrakstīties"
 
-#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:174
+#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:180
 msgctxt "title"
 msgid "Power Off"
 msgstr "Izslēgt"
@@ -1662,14 +1793,14 @@ msgstr "Instalēt atjauninājumus un izslēgt"
 #, javascript-format
 msgid "The system will power off automatically in %d second"
 msgid_plural "The system will power off automatically in %d seconds"
-msgstr[0] "Sistēma tiks izslēgta automātiski pēc %d sekundes"
-msgstr[1] "Sistēma tiks izslēgta automātiski pēc %d sekundēm"
+msgstr[0] "Sistēma tiks izslēgta automātiski pēc %d sekundēm"
+msgstr[1] "Sistēma tiks izslēgta automātiski pēc %d sekundes"
 msgstr[2] "Sistēma tiks izslēgta automātiski pēc %d sekundēm"
 
 #: js/ui/endSessionDialog.js:78 js/ui/endSessionDialog.js:97
 msgctxt "checkbox"
 msgid "Install pending software updates"
-msgstr "Instalēt sagatavotos programmatūras atjauninājumus"
+msgstr "Instalēt gaidošos programmatūras atjauninājumus"
 
 #: js/ui/endSessionDialog.js:82
 msgctxt "button"
@@ -1690,8 +1821,8 @@ msgstr "Instalēt atjauninājumus un pārstartēt"
 #, javascript-format
 msgid "The system will restart automatically in %d second"
 msgid_plural "The system will restart automatically in %d seconds"
-msgstr[0] "Sistēma tiks automātiski pārstartēta pēc %d sekundes"
-msgstr[1] "Sistēma tiks automātiski pārstartēta pēc %d sekundēm"
+msgstr[0] "Sistēma tiks automātiski pārstartēta pēc %d sekundēm"
+msgstr[1] "Sistēma tiks automātiski pārstartēta pēc %d sekundes"
 msgstr[2] "Sistēma tiks automātiski pārstartēta pēc %d sekundēm"
 
 #: js/ui/endSessionDialog.js:101
@@ -1710,16 +1841,13 @@ msgid "The system will automatically restart and install updates in %d second"
 msgid_plural ""
 "The system will automatically restart and install updates in %d seconds"
 msgstr[0] ""
-"Sistēma tiks automātiski pārstartēta un instalēs atjauninājumus pēc %d "
-"sekundes"
+"Sistēma automātiski pārstartēsies un instalēs atjauninājumus pēc %d sekundēm"
 msgstr[1] ""
-"Sistēma tiks automātiski pārstartēta un instalēs atjauninājumus pēc %d "
-"sekundēm"
+"Sistēma automātiski pārstartēsies un instalēs atjauninājumus pēc %d sekundes"
 msgstr[2] ""
-"Sistēma tiks automātiski pārstartēta un instalēs atjauninājumus pēc %d "
-"sekundēm"
+"Sistēma automātiski pārstartēsies un instalēs atjauninājumus pēc %d sekundēm"
 
-#: js/ui/endSessionDialog.js:119 js/ui/endSessionDialog.js:140
+#: js/ui/endSessionDialog.js:119
 msgctxt "button"
 msgid "Restart & Install"
 msgstr "Pārstartēt un instalēt"
@@ -1734,95 +1862,77 @@ msgctxt "checkbox"
 msgid "Power off after updates are installed"
 msgstr "Izslēgt pēc atjauninājumu instalēšanas"
 
-#: js/ui/endSessionDialog.js:129
-msgctxt "title"
-msgid "Restart & Install Upgrade"
-msgstr "Pārstartēt un instalēt uzlabojumus"
-
-#. Translators: This is the text displayed for system upgrades in the
-#. shut down dialog. First %s gets replaced with the distro name and
-#. second %s with the distro version to upgrade to
-#: js/ui/endSessionDialog.js:134
-#, javascript-format
-msgid ""
-"%s %s will be installed after restart. Upgrade installation can take a long "
-"time: ensure that you have backed up and that the computer is plugged in."
-msgstr ""
-"Pēc pārstartēšanas tiks instalēts %s %s. Uzlabošana var aizņemt daudz laika: "
-"pārliecinieties, ka esat izveidojši rezerves kopijas un ka dators ir "
-"pievienots strāvai."
-
-#: js/ui/endSessionDialog.js:283
+#: js/ui/endSessionDialog.js:263
 msgid "Low battery power: please plug in before installing updates"
 msgstr ""
 "Maz baterijas enerģijas. Lūdzu, pieslēdziet elektrībai, pirms instalējat "
 "atjauninājumus"
 
-#: js/ui/endSessionDialog.js:292
+#: js/ui/endSessionDialog.js:272
 msgid "Some applications are busy or have unsaved work"
 msgstr "Dažas lietotnes ir aizņemtas vai ir nesaglabāts darbs"
 
-#: js/ui/endSessionDialog.js:297
+#: js/ui/endSessionDialog.js:277
 msgid "Other users are logged in"
-msgstr "Citi lietotāji ir ierakstījušies"
+msgstr "Citi lietotāji ir pierakstījušies"
 
-#: js/ui/endSessionDialog.js:467
+#: js/ui/endSessionDialog.js:436
 msgctxt "button"
 msgid "Boot Options"
 msgstr "Startēšanas opcijas"
 
 #. Translators: Remote here refers to a remote session, like a ssh login
-#: js/ui/endSessionDialog.js:672
+#: js/ui/endSessionDialog.js:641
 #, javascript-format
 msgid "%s (remote)"
 msgstr "%s (attāls)"
 
 #. Translators: Console here refers to a tty like a VT console
-#: js/ui/endSessionDialog.js:675
+#: js/ui/endSessionDialog.js:644
 #, javascript-format
 msgid "%s (console)"
 msgstr "%s (konsole)"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:312
 msgid "Install"
 msgstr "Instalēt"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:318
 msgid "Install Extension"
 msgstr "Instalēt paplašinājumu"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:319
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
-msgstr "Lejupielādēt un instalēt “%s” no extensions.gnome.org?"
+msgstr "Lejupielādēt un instalēt „%s” no extensions.gnome.org?"
 
-#: js/ui/extensionSystem.js:354
+#: js/ui/extensionSystem.js:356
 msgid "Extension Updates Available"
 msgstr "Ir pieejami atjauninājumi paplašinājumiem"
 
-#: js/ui/extensionSystem.js:355
+#: js/ui/extensionSystem.js:357
 msgid "Extension updates are ready to be installed"
 msgstr "Paplašinājumu atjauninājumi ir gatavi instalēšanai"
 
 #: js/ui/inhibitShortcutsDialog.js:70
 msgid "Allow inhibiting shortcuts"
-msgstr "Atļaut nomācošās saīsnes"
+msgstr "Atļaut kavēt saīsnes"
 
 #. Translators: %s is an application name like "Settings"
 #: js/ui/inhibitShortcutsDialog.js:73
 #, javascript-format
 msgid "The app %s wants to inhibit shortcuts"
-msgstr "Lietotne %s vēlas nomākt saīsnes"
+msgstr "Lietotne %s vēlas kavēt saīsnes"
 
 #: js/ui/inhibitShortcutsDialog.js:74
 msgid "An app wants to inhibit shortcuts"
-msgstr "Lietotne vēlas nomākt saīsnes"
+msgstr "Lietotne vēlas kavēt saīsnes"
 
 #. Translators: %s is a keyboard shortcut like "Super+x"
 #: js/ui/inhibitShortcutsDialog.js:81
 #, javascript-format
 msgid "You can restore shortcuts by pressing %s"
-msgstr "Varat atjaunot īsinājumtaustiņus, nospiežot %s"
+msgstr "Varat atjaunot saīsnes, nospiežot %s"
 
 #: js/ui/kbdA11yDialog.js:34
 msgid "Slow Keys Turned On"
@@ -1837,9 +1947,8 @@ msgid ""
 "You just held down the Shift key for 8 seconds. This is the shortcut for the "
 "Slow Keys feature, which affects the way your keyboard works."
 msgstr ""
-"Jūs nupat noturējāt Shift taustiņu piespiestu vairāk kā 8 sekundes. Tā ir "
-"tastatūras lēno taustiņu funkcijas saīsne, kas ietekmē to, kā darbojas jūsu "
-"tastatūra."
+"Jūs nupat 8 sekundes noturējāt piespiestu Shift taustiņu. Tā ir lēno "
+"taustiņu funkcijas saīsne, kas ietekmē to, kā darbojas jūsu tastatūra."
 
 #: js/ui/kbdA11yDialog.js:42
 msgid "Sticky Keys Turned On"
@@ -1854,8 +1963,8 @@ msgid ""
 "You just pressed the Shift key 5 times in a row. This is the shortcut for "
 "the Sticky Keys feature, which affects the way your keyboard works."
 msgstr ""
-"Jūs tikko piespiedāt Shift taustiņu 5 reizes pēc kārtas. Tā ir tastatūras "
-"Lipīgo taustiņu funkcijas saīsne, kas ietekmē to kā darbojas jūsu tastatūra."
+"Jūs tikko piespiedāt Shift taustiņu 5 reizes pēc kārtas. Tā ir lipīgo "
+"taustiņu funkcijas saīsne, kas ietekmē to, kā darbojas jūsu tastatūra."
 
 #: js/ui/kbdA11yDialog.js:47
 msgid ""
@@ -1863,9 +1972,9 @@ msgid ""
 "row. This turns off the Sticky Keys feature, which affects the way your "
 "keyboard works."
 msgstr ""
-"Jūs tikko vienlaicīgi piespiedāt divus taustiņus vai Shift taustiņu 5 reizes "
-"pēc kārtas. Tas atslēdz tastatūras lipīgo taustiņu funkciju, kas ietekmē to "
-"kā darbojas jūsu tastatūra."
+"Jūs tikko vienlaikus piespiedāt divus taustiņus vai 5 reizes pēc kārtas "
+"piespiedāt Shift taustiņu. Tas izslēdz lipīgo taustiņu funkciju, kas ietekmē "
+"to, kā darbojas jūsu tastatūra."
 
 #: js/ui/kbdA11yDialog.js:57
 msgid "Leave On"
@@ -1875,7 +1984,7 @@ msgstr "Atstāt ieslēgtu"
 msgid "Turn On"
 msgstr "Ieslēgt"
 
-#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:455
+#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:456
 msgid "Turn Off"
 msgstr "Izslēgt"
 
@@ -1883,99 +1992,99 @@ msgstr "Izslēgt"
 msgid "Leave Off"
 msgstr "Atstāt izslēgtu"
 
-#: js/ui/keyboard.js:180 js/ui/status/keyboard.js:901
+#: js/ui/keyboard.js:219 js/ui/status/keyboard.js:895
 msgid "Keyboard Settings"
 msgstr "Tastatūras iestatījumi"
 
-#: js/ui/lookingGlass.js:742
+#: js/ui/lookingGlass.js:753
 msgid "No extensions installed"
 msgstr "Nav instalētu paplašinājumu"
 
 #. Translators: argument is an extension UUID.
-#: js/ui/lookingGlass.js:805
+#: js/ui/lookingGlass.js:816
 #, javascript-format
 msgid "%s has not emitted any errors"
 msgstr "%s nav izdevis nevienu kļūdu"
 
-#: js/ui/lookingGlass.js:811
+#: js/ui/lookingGlass.js:822
 msgid "Hide Errors"
 msgstr "Slēpt kļūdas"
 
-#: js/ui/lookingGlass.js:815 js/ui/lookingGlass.js:895
+#: js/ui/lookingGlass.js:826 js/ui/lookingGlass.js:906
 msgid "Show Errors"
 msgstr "Rādīt kļūdas"
 
-#: js/ui/lookingGlass.js:824
+#: js/ui/lookingGlass.js:835
 msgid "Active"
 msgstr "Aktīvs"
 
-#: js/ui/lookingGlass.js:827
+#: js/ui/lookingGlass.js:838
 msgid "Inactive"
 msgstr "Neaktīvs"
 
-#: js/ui/lookingGlass.js:829
+#: js/ui/lookingGlass.js:840
 msgid "Error"
 msgstr "Kļūda"
 
-#: js/ui/lookingGlass.js:831
+#: js/ui/lookingGlass.js:842
 msgid "Out of date"
 msgstr "Nav aktuāls"
 
-#: js/ui/lookingGlass.js:833
+#: js/ui/lookingGlass.js:844
 msgid "Downloading"
 msgstr "Lejupielādē"
 
-#: js/ui/lookingGlass.js:835
+#: js/ui/lookingGlass.js:846
 msgid "Deactivating"
 msgstr "Deaktivē"
 
-#: js/ui/lookingGlass.js:837
+#: js/ui/lookingGlass.js:848
 msgid "Activating"
 msgstr "Aktivē"
 
-#: js/ui/lookingGlass.js:873
+#: js/ui/lookingGlass.js:884
 msgid "View Source"
 msgstr "Skatīt avotu"
 
-#: js/ui/lookingGlass.js:884
+#: js/ui/lookingGlass.js:895
 msgid "Web Page"
 msgstr "Tīmekļa lapa"
 
-#: js/ui/main.js:305
+#: js/ui/main.js:298
 msgid "System was put in unsafe mode"
 msgstr "Sistēma ir ielikta nedrošajā režīmā"
 
-#: js/ui/main.js:306
+#: js/ui/main.js:299
 msgid "Apps now have unrestricted access"
 msgstr "Lietotnēm tagad ir neierobežota piekļuve"
 
-#: js/ui/main.js:366
+#: js/ui/main.js:360
 msgid "Logged in as a privileged user"
-msgstr "Ierakstījies kā priviliģēts lietotājs"
+msgstr "Pierakstīšanās ar priviliģēta lietotāja tiesībām"
 
-#: js/ui/main.js:367
+#: js/ui/main.js:361
 msgid ""
 "Running a session as a privileged user should be avoided for security "
 "reasons. If possible, you should log in as a normal user."
 msgstr ""
-"Drošības apsvērumu dēļ nav ieteicams darbināt sesiju ar priviliģētu "
-"lietotāju. Ja iespējams, jums vajadzētu ierakstīties kā parastam lietotājam."
+"Drošības apsvērumu dēļ nav ieteicams darbināt sesiju ar priviliģēta "
+"lietotāja tiesībām. Ja iespējams, pierakstieties kā parasts lietotājs."
 
-#: js/ui/main.js:415
+#: js/ui/main.js:409
 msgid "Screen Lock disabled"
-msgstr "Ekrāna bloķēšana ir izslēgta"
+msgstr "Ekrāna slēgšana ir atspējota"
 
-#: js/ui/main.js:416
+#: js/ui/main.js:410
 msgid "Screen Locking requires the GNOME display manager"
-msgstr "Ekrāna bloķēšanai vajag GNOME darbvirsmas pārvaldnieku"
+msgstr "Ekrāna slēgšanai nepieciešams GNOME displeja pārvaldnieks"
 
 #. Translators: this is the string displayed in the header when a message
 #. source doesn't have a name
-#: js/ui/messageList.js:409
+#: js/ui/messageList.js:407
 msgid "Unknown App"
 msgstr "Nezināma lietotne"
 
-#: js/ui/messageTray.js:325 js/ui/messageTray.js:327
+#: js/ui/messageTray.js:331 js/ui/messageTray.js:333
 msgid "Notification sound"
 msgstr "Paziņojumu skaņa"
 
@@ -1991,11 +2100,11 @@ msgstr "Nezināms nosaukums"
 #. in the search entry when no search is
 #. active; it should not exceed ~30
 #. characters.
-#: js/ui/overviewControls.js:328
+#: js/ui/overviewControls.js:332
 msgid "Type to search"
 msgstr "Rakstiet, lai meklētu"
 
-#: js/ui/overviewControls.js:392
+#: js/ui/overviewControls.js:399
 msgid "Apps"
 msgstr "Lietotnes"
 
@@ -2011,7 +2120,7 @@ msgstr "Jauna saīsne…"
 
 #: js/ui/padOsd.js:151
 msgid "App defined"
-msgstr "Definētā lietotne"
+msgstr "Nosaka lietotne"
 
 #: js/ui/padOsd.js:152
 msgid "Show on-screen help"
@@ -2025,215 +2134,194 @@ msgstr "Pārslēgt monitoru"
 msgid "Assign keystroke"
 msgstr "Piešķirt taustiņsitienu"
 
-#: js/ui/padOsd.js:223
-msgid "Done"
-msgstr "Gatavs"
-
-#: js/ui/padOsd.js:727
+#: js/ui/padOsd.js:743
 msgid "Edit…"
 msgstr "Rediģēt…"
 
-#: js/ui/padOsd.js:774
+#: js/ui/padOsd.js:791
 msgid "None"
 msgstr "Nekas"
 
-#: js/ui/padOsd.js:845
+#: js/ui/padOsd.js:868
 msgid "Press a button to configure"
 msgstr "Spiediet pogu, lai konfigurētu"
 
-#: js/ui/padOsd.js:846
+#: js/ui/padOsd.js:869
 msgid "Press Esc to exit"
 msgstr "Spiediet ESC, lai izietu"
 
-#: js/ui/padOsd.js:849
+#: js/ui/padOsd.js:872
 msgid "Press any key to exit"
 msgstr "Spiediet jebkuru taustiņu, lai izietu"
 
 #. Translators: If there is no suitable word for "Activities"
 #. in your language, you can use the word for "Overview".
-#: js/ui/panel.js:423
+#: js/ui/panel.js:226
 msgid "Activities"
 msgstr "Aktivitātes"
 
-#: js/ui/panel.js:504
+#: js/ui/panel.js:304
 msgctxt "System menu in the top bar"
 msgid "System"
 msgstr "Sistēma"
 
-#: js/ui/panel.js:678
+#: js/ui/panel.js:498
 msgid "Top Bar"
 msgstr "Augšējā josla"
 
-#: js/ui/quickSettings.js:185 js/ui/quickSettings.js:340
+#: js/ui/quickSettings.js:162 js/ui/quickSettings.js:261
 msgid "Open menu"
 msgstr "Atvērt izvēlni"
 
-#: js/ui/runDialog.js:61
+#: js/ui/runDialog.js:74
 msgid "Run a Command"
 msgstr "Izpildīt komandu"
 
-#: js/ui/runDialog.js:77
+#: js/ui/runDialog.js:93
 msgid "Press ESC to close"
 msgstr "Spiediet ESC, lai aizvērtu"
 
-#: js/ui/runDialog.js:254
-msgid "Restart is not available on Wayland"
-msgstr "Uz Wayland pārstartēšana nav pieejama"
-
-#: js/ui/runDialog.js:259
-msgid "Restarting…"
-msgstr "Pārstartē…"
-
-#: js/ui/screenShield.js:233
+#: js/ui/screenShield.js:226
 msgid "GNOME needs to lock the screen"
-msgstr "GNOME vajag bloķēt ekrānu"
+msgstr "GNOME jāslēdz ekrāns"
 
-#: js/ui/screenShield.js:274 js/ui/screenShield.js:667
-msgid "Unable to lock"
-msgstr "Nevar bloķēt"
+#. Translators: notification source name for screenshots and recordings.
+#: js/ui/screenshot.js:40
+msgid "Screen Capture"
+msgstr "Ekrāna uzņemšana"
 
-#: js/ui/screenShield.js:275 js/ui/screenShield.js:668
-msgid "Lock was blocked by an app"
-msgstr "Lietotne neļāva bloķēt"
-
-#: js/ui/screenshot.js:1250
+#: js/ui/screenshot.js:1683
 msgid "Selection"
 msgstr "Atlase"
 
-#: js/ui/screenshot.js:1260
+#: js/ui/screenshot.js:1693
 msgid "Area Selection"
 msgstr "Laukuma atlase"
 
-#: js/ui/screenshot.js:1265
+#: js/ui/screenshot.js:1698
 msgid "Screen"
 msgstr "Ekrāns"
 
-#: js/ui/screenshot.js:1275
+#: js/ui/screenshot.js:1708
 msgid "Screen Selection"
 msgstr "Ekrāna atlase"
 
-#: js/ui/screenshot.js:1280
+#: js/ui/screenshot.js:1713
 msgid "Window"
 msgstr "Logs"
 
-#: js/ui/screenshot.js:1290
+#: js/ui/screenshot.js:1723
 msgid "Window Selection"
 msgstr "Loga atlase"
 
-#: js/ui/screenshot.js:1315 js/ui/status/system.js:111
+#: js/ui/screenshot.js:1748 js/ui/status/system.js:117
 msgid "Take Screenshot"
 msgstr "Uzņemt ekrānattēlu"
 
-#: js/ui/screenshot.js:1331
+#: js/ui/screenshot.js:1764
 msgid "Record Screen"
 msgstr "Ierakstīt ekrānu"
 
 #. Translators: since this string refers to an action,
 #. it needs to be phrased as a verb.
-#: js/ui/screenshot.js:1348
+#: js/ui/screenshot.js:1781
 msgid "Capture"
 msgstr "Uzņemt"
 
-#: js/ui/screenshot.js:1370
+#: js/ui/screenshot.js:1803
 msgid "Show Pointer"
 msgstr "Rādīt rādītāju"
 
 #. Translators: this is the folder where recorded
 #. screencasts are stored.
-#: js/ui/screenshot.js:1994
+#: js/ui/screenshot.js:2436
 msgid "Screencasts"
 msgstr "Ekrānieraksti"
 
 #. Translators: this is a filename used for screencast
 #. * recording, where "%d" and "%t" date and time, e.g.
 #. * "Screencast From 07-17-2013 10:00:46 PM"
-#: js/ui/screenshot.js:1999
+#: js/ui/screenshot.js:2441
 #, no-c-format
 msgid "Screencast From %d %t"
 msgstr "Ekrānieraksts %d %t"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2045
-msgid "Screencast recorded"
-msgstr "Ekrānieraksts pabeigs"
+#: js/ui/screenshot.js:2487
+msgid "Screencast Recorded"
+msgstr "Ekrānieraksts pabeigts"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2058
-msgid "Screencast failed to start"
-msgstr "Ekrānierakstu neizdevās uzsākt"
+#: js/ui/screenshot.js:2500
+msgid "Screencast Failed to Start"
+msgstr "Ekrānierakstu neizdevās sākt"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2064
-msgid "Screencast ended: Out of disk space"
-msgstr "Ekrānieraksts beidzās: uz diska vairs nav vietas"
+#: js/ui/screenshot.js:2506
+msgid "Screencast Failed: Out of Disk Space"
+msgstr "Ekrānieraksts neizdevās: uz diska nav vietas"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
-#: js/ui/screenshot.js:2070
-msgid "Screencast ended unexpectedly, please try again"
-msgstr "Ekrānieraksts negaidīti beidzās, lūdzu, mēģiniet vēlreiz"
+#: js/ui/screenshot.js:2512
+msgid "Screencast Failed, Please Try Again"
+msgstr "Ekrānieraksts neizdevās, lūdzu, mēģiniet vēlreiz"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2073
-msgid "Screencast ended unexpectedly"
-msgstr "Ekrānieraksts negaidīti beidzās"
-
-#. Translators: notification source name.
-#: js/ui/screenshot.js:2083 js/ui/screenshot.js:2330
-msgid "Screenshot"
-msgstr "Ekrānattēls"
+#: js/ui/screenshot.js:2515
+msgid "Screencast Failed"
+msgstr "Ekrānieraksts neizdevās"
 
 #. Translators: notification body when a screencast was recorded.
-#: js/ui/screenshot.js:2090
-msgid "Click here to view the video."
-msgstr "Spiediet šeit, lai skatītu video."
+#: js/ui/screenshot.js:2528
+msgid "Click here to view the video"
+msgstr "Noklikšķiniet šeit, lai skatītu video"
 
 #. Translators: button on the screencast notification.
 #. Translators: button on the screenshot notification.
-#: js/ui/screenshot.js:2098 js/ui/screenshot.js:2346
+#: js/ui/screenshot.js:2536 js/ui/screenshot.js:2759
 msgid "Show in Files"
-msgstr "Rādīt Datņu lietotnē"
+msgstr "Rādīt lietotnē „Datnes”"
 
 #. Translators: this is the name of the file that the screenshot is
 #. saved to. The placeholder is a timestamp, e.g. "2017-05-21 12-24-03".
-#: js/ui/screenshot.js:2288
+#: js/ui/screenshot.js:2705
 #, javascript-format
 msgid "Screenshot From %s"
 msgstr "Ekrānattēls no %s"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2336
-msgid "Screenshot captured"
+#: js/ui/screenshot.js:2749
+msgid "Screenshot Captured"
 msgstr "Ekrānattēls uzņemts"
 
 #. Translators: notification body when a screenshot was captured.
-#: js/ui/screenshot.js:2338
-msgid "You can paste the image from the clipboard."
-msgstr "Jūs varat ielīmēt attēlu no starpliktuves."
+#: js/ui/screenshot.js:2751
+msgid "You can paste the image from the clipboard"
+msgstr "Attēlu var ielīmēt no starpliktuves"
 
-#: js/ui/screenshot.js:2397 js/ui/screenshot.js:2561
+#: js/ui/screenshot.js:2810 js/ui/screenshot.js:2973
 msgid "Screenshot taken"
 msgstr "Ekrānattēls uzņemts"
 
-#: js/ui/search.js:832
-msgid "Searching…"
-msgstr "Meklē…"
+#: js/ui/search.js:874
+msgid "Searching"
+msgstr "Meklē"
 
-#: js/ui/search.js:834
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "Nav rezultātu"
 
-#: js/ui/search.js:965
+#: js/ui/search.js:1013
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
-msgstr[0] "%d vairāk"
-msgstr[1] "%d vairāk"
-msgstr[2] "%d vairāk"
+msgstr[0] "vēl %d"
+msgstr[1] "vēl %d"
+msgstr[2] "vēl %d"
 
-#: js/ui/searchController.js:87
-#: subprojects/extensions-app/data/ui/extensions-window.ui:73
+#: js/ui/searchController.js:97
 msgid "Search"
 msgstr "Meklēt"
 
@@ -2245,32 +2333,32 @@ msgstr "Kopēt"
 msgid "Paste"
 msgstr "Ielīmēt"
 
-#: js/ui/shellEntry.js:78
+#: js/ui/shellEntry.js:81
 msgid "Show Text"
 msgstr "Rādīt tekstu"
 
-#: js/ui/shellEntry.js:80
+#: js/ui/shellEntry.js:83
 msgid "Hide Text"
 msgstr "Slēpt tekstu"
 
-#: js/ui/shellEntry.js:174
+#: js/ui/shellEntry.js:172
 msgid "Caps lock is on"
 msgstr "Ieslēgts Caps Lock"
 
-#: js/ui/shellMountOperation.js:286
+#: js/ui/shellMountOperation.js:301
 msgid "Hidden Volume"
 msgstr "Slēpts sējums"
 
-#: js/ui/shellMountOperation.js:289
+#: js/ui/shellMountOperation.js:304
 msgid "Windows System Volume"
 msgstr "Windows sistēmas sējums"
 
-#: js/ui/shellMountOperation.js:292
+#: js/ui/shellMountOperation.js:307
 msgid "Uses Keyfiles"
 msgstr "Izmanto atslēgdatnes"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:300
+#: js/ui/shellMountOperation.js:315
 #, javascript-format
 msgid ""
 "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
@@ -2278,7 +2366,7 @@ msgstr ""
 "Lai atbloķētu sējumu, kas izmanto atslēgdatnes, izmantojiet <i>%s</i> "
 "utilītprogrammu"
 
-#: js/ui/shellMountOperation.js:304
+#: js/ui/shellMountOperation.js:319
 msgid ""
 "You need an external utility like <i>Disks</i> to unlock a volume that uses "
 "keyfiles"
@@ -2286,73 +2374,69 @@ msgstr ""
 "Lai atbloķētu sējumu, kas izmanto atslēgdatnes, izmantojiet ārējo rīku, "
 "piemēram, <i>Diski</i>"
 
-#: js/ui/shellMountOperation.js:312
+#: js/ui/shellMountOperation.js:327
 msgid "PIM Number"
 msgstr "PIM numurs"
 
-#: js/ui/shellMountOperation.js:371
+#: js/ui/shellMountOperation.js:386
 msgid "Remember Password"
 msgstr "Atcerēties paroli"
 
-#: js/ui/shellMountOperation.js:386
+#: js/ui/shellMountOperation.js:401
 msgid "Unlock"
 msgstr "Atbloķēt"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:400
+#: js/ui/shellMountOperation.js:415
 #, javascript-format
 msgid "Open %s"
 msgstr "Atvērt %s"
 
-#: js/ui/shellMountOperation.js:436
+#: js/ui/shellMountOperation.js:451
 msgid "The PIM must be a number or empty"
-msgstr "PIM ir jābūt skaitlim vai ari tukšam laukam"
+msgstr "PIM ir jābūt skaitlim vai tukšam"
 
-#: js/ui/status/accessibility.js:34
-msgid "Accessibility"
-msgstr "Pieejamība"
-
-#: js/ui/status/accessibility.js:44
+#: js/ui/status/accessibility.js:45 js/ui/status/accessibility.js:153
 msgid "High Contrast"
 msgstr "Augsts kontrasts"
 
-#: js/ui/status/accessibility.js:47
+#: js/ui/status/accessibility.js:48 js/ui/status/accessibility.js:169
 msgid "Zoom"
 msgstr "Palielinājums"
 
-#: js/ui/status/accessibility.js:54
+#: js/ui/status/accessibility.js:55 js/ui/status/accessibility.js:221
 msgid "Screen Reader"
 msgstr "Ekrāna lasītājs"
 
-#: js/ui/status/accessibility.js:58
+#: js/ui/status/accessibility.js:59 js/ui/status/accessibility.js:237
 msgid "Screen Keyboard"
 msgstr "Ekrāna tastatūra"
 
-#: js/ui/status/accessibility.js:62
+#: js/ui/status/accessibility.js:63 js/ui/status/accessibility.js:253
 msgid "Visual Alerts"
 msgstr "Vizuālie brīdinājumi"
 
-#: js/ui/status/accessibility.js:66
+#: js/ui/status/accessibility.js:67 js/ui/status/accessibility.js:269
 msgid "Sticky Keys"
 msgstr "Lipīgie taustiņi"
 
-#: js/ui/status/accessibility.js:70
+#: js/ui/status/accessibility.js:71 js/ui/status/accessibility.js:285
 msgid "Slow Keys"
 msgstr "Lēnie taustiņi"
 
-#: js/ui/status/accessibility.js:74
+#: js/ui/status/accessibility.js:75 js/ui/status/accessibility.js:301
 msgid "Bounce Keys"
 msgstr "Atlecošie taustiņi"
 
-#: js/ui/status/accessibility.js:78
+#: js/ui/status/accessibility.js:79 js/ui/status/accessibility.js:317
 msgid "Mouse Keys"
 msgstr "Peles taustiņi"
 
-#: js/ui/status/accessibility.js:83
+#: js/ui/status/accessibility.js:84
 msgid "Accessibility Settings"
-msgstr "Pieejamības iestatījumi"
+msgstr "Piekļūstamības iestatījumi"
 
-#: js/ui/status/accessibility.js:123
+#: js/ui/status/accessibility.js:122 js/ui/status/accessibility.js:185
 msgid "Large Text"
 msgstr "Liels teksts"
 
@@ -2360,121 +2444,133 @@ msgstr "Liels teksts"
 msgid "Auto Rotate"
 msgstr "Automātiskā pagriešana"
 
-#: js/ui/status/backgroundApps.js:156
+#: js/ui/status/backgroundApps.js:155
 msgctxt "title"
 msgid "Background Apps"
 msgstr "Fona lietotnes"
 
-#: js/ui/status/backgroundApps.js:171
+#: js/ui/status/backgroundApps.js:170
 msgid "Apps known to be running without a window"
 msgstr "Lietotnes, kuras darbojas bez loga"
 
-#: js/ui/status/backgroundApps.js:182
+#: js/ui/status/backgroundApps.js:181
 msgid "App Settings"
 msgstr "Lietotnes iestatījumi"
 
-#: js/ui/status/backgroundApps.js:239
+#: js/ui/status/backgroundApps.js:238
 msgid "No Background Apps"
 msgstr "Nav fona lietotņu"
 
-#: js/ui/status/backgroundApps.js:241
+#: js/ui/status/backgroundApps.js:240
 #, javascript-format
 msgid "%d Background App"
 msgid_plural "%d Background Apps"
-msgstr[0] "%d fona lietotne"
-msgstr[1] "%d fona lietotnes"
-msgstr[2] "%d fona lietotņu"
+msgstr[0] "%d fona lietotņu"
+msgstr[1] "%d fona lietotne"
+msgstr[2] "%d fona lietotnes"
 
 #: js/ui/status/backlight.js:39
 msgid "Keyboard Brightness"
-msgstr "Tastatūras gaišums"
+msgstr "Tastatūras spilgtums"
 
-#: js/ui/status/backlight.js:87
+#: js/ui/status/backlight.js:83
 msgid "Off"
 msgstr "Izslēgts"
 
-#: js/ui/status/backlight.js:88
+#: js/ui/status/backlight.js:84
 msgid "Low"
 msgstr "Zems"
 
-#: js/ui/status/backlight.js:89
+#: js/ui/status/backlight.js:85
 msgid "High"
 msgstr "Augsts"
 
-#: js/ui/status/backlight.js:162 js/ui/status/keyboard.js:883
+#: js/ui/status/backlight.js:156 js/ui/status/keyboard.js:877
 msgid "Keyboard"
 msgstr "Tastatūra"
 
-#: js/ui/status/bluetooth.js:246 js/ui/status/network.js:360
+#: js/ui/status/backlight.js:158
+msgid "Open keyboard brightness menu"
+msgstr "Atvērt tastatūras spilgtuma izvēlni"
+
+#: js/ui/status/bluetooth.js:245 js/ui/status/network.js:361
 msgid "Disconnect"
 msgstr "Atvienot"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:267 js/ui/status/network.js:354
+#: js/ui/status/bluetooth.js:266 js/ui/status/network.js:355
 #, javascript-format
 msgid "Disconnect %s"
 msgstr "Atvienot %s"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:269 js/ui/status/network.js:356
+#: js/ui/status/bluetooth.js:268 js/ui/status/network.js:357
 #, javascript-format
 msgid "Connect to %s"
 msgstr "Savienoties ar %s"
 
-#: js/ui/status/bluetooth.js:276 js/ui/status/bluetooth.js:278
+#: js/ui/status/bluetooth.js:276 js/ui/status/bluetooth.js:280
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
-#: js/ui/status/bluetooth.js:301 js/ui/status/network.js:1909
+#: js/ui/status/bluetooth.js:277
+msgid "Open Bluetooth menu"
+msgstr "Atvērt Bluetooth izvēlni"
+
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "Bluetooth iestatījumi"
 
-#: js/ui/status/bluetooth.js:348
+#: js/ui/status/bluetooth.js:350
 msgid "No available or connected devices"
 msgstr "Nav pieejamu vai savienotu ierīču"
 
-#: js/ui/status/bluetooth.js:349
+#: js/ui/status/bluetooth.js:351
 msgid "Turn on Bluetooth to connect to devices"
-msgstr "Ieslēgt Bluetooth, lai savienotos ar ierīcēm"
+msgstr "Ieslēdziet Bluetooth, lai savienotos ar ierīcēm"
 
 #. Translators: This is the number of connected bluetooth devices
-#: js/ui/status/bluetooth.js:413
+#: js/ui/status/bluetooth.js:415
 #, javascript-format
 msgid "%d Connected"
 msgid_plural "%d Connected"
-msgstr[0] "%d savienots"
-msgstr[1] "%d savienoti"
-msgstr[2] "%d savienotu"
+msgstr[0] "%d savienotu"
+msgstr[1] "%d savienots"
+msgstr[2] "%d savienoti"
 
-#: js/ui/status/brightness.js:32
-msgid "Brightness"
-msgstr "Gaišums"
+#: js/ui/status/brightness.js:42
+msgid "Open brightness menu"
+msgstr "Atvērt spilgtuma izvēlni"
 
 #: js/ui/status/darkMode.js:12
 msgid "Dark Style"
 msgstr "Tumšais stils"
 
-#: js/ui/status/dwellClick.js:15
+#: js/ui/status/doNotDisturb.js:10
+msgid "Do Not Disturb"
+msgstr "Netraucēt"
+
+#: js/ui/status/dwellClick.js:14
 msgid "Single Click"
 msgstr "Viens klikšķis"
 
-#: js/ui/status/dwellClick.js:20
+#: js/ui/status/dwellClick.js:19
 msgid "Double Click"
 msgstr "Dubultklikšķis"
 
-#: js/ui/status/dwellClick.js:25
+#: js/ui/status/dwellClick.js:24
 msgid "Drag"
 msgstr "Vilkt"
 
-#: js/ui/status/dwellClick.js:30
+#: js/ui/status/dwellClick.js:29
 msgid "Secondary Click"
 msgstr "Sekundārais klikšķis"
 
-#: js/ui/status/dwellClick.js:39
+#: js/ui/status/dwellClick.js:38
 msgid "Dwell Click"
-msgstr "Apstājas klikšķis"
+msgstr "Aiztures klikšķis"
 
-#: js/ui/status/keyboard.js:900
+#: js/ui/status/keyboard.js:894
 msgid "Show Keyboard Layout"
 msgstr "Rādīt tastatūras izkārtojumu"
 
@@ -2501,98 +2597,120 @@ msgstr "Liegt pieeju"
 msgid "Grant Access"
 msgstr "Piešķirt pieeju"
 
-#: js/ui/status/network.js:62
+#: js/ui/status/network.js:63
 msgid "<unknown>"
 msgstr "<nezināms>"
 
-#: js/ui/status/network.js:1059
+#: js/ui/status/network.js:1061
 msgid "Secure"
 msgstr "Drošs"
 
-#: js/ui/status/network.js:1059
+#: js/ui/status/network.js:1061
 msgid "Not secure"
 msgstr "Nav drošs"
 
-#: js/ui/status/network.js:1060
+#: js/ui/status/network.js:1062
 #, javascript-format
 msgid "Signal strength %s%%"
 msgstr "Signāla stiprums %s%%"
 
-#. translators: The first placeholder is the network name, the second and indication whether it is secure, and the last the signal strength indication
-#: js/ui/status/network.js:1062
+#. translators: The first placeholder is the network name, the second and
+#. indication whether it is secure, and the last the signal strength
+#. indication
+#: js/ui/status/network.js:1064
 #, javascript-format
 msgid "%s, %s, %s"
 msgstr "%s, %s, %s"
 
 #. Translators: %s is a network identifier
-#: js/ui/status/network.js:1164
+#: js/ui/status/network.js:1167
 #, javascript-format
 msgid "%s Hotspot"
 msgstr "%s tīklājs"
 
-#: js/ui/status/network.js:1435
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
-msgstr[0] "%d savienots"
-msgstr[1] "%d savienoti"
-msgstr[2] "%d savienotu"
+msgstr[0] "%d savienotu"
+msgstr[1] "%d savienots"
+msgstr[2] "%d savienoti"
 
-#: js/ui/status/network.js:1533 js/ui/status/network.js:1549
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1534
+#: js/ui/status/network.js:1556
+msgid "Open VPN menu"
+msgstr "Atvērt VPN izvēlni"
+
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "VPN iestatījumi"
 
-#: js/ui/status/network.js:1794
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Wi–Fi"
 
-#: js/ui/status/network.js:1796
+#: js/ui/status/network.js:1819
+msgid "Open Wi–Fi menu"
+msgstr "Atvērt Wi-Fi izvēlni"
+
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "Visi tīkli"
 
-#: js/ui/status/network.js:1893
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "Vadu savienojumi"
 
-#: js/ui/status/network.js:1894
+#: js/ui/status/network.js:1932
+msgid "Open wired connections menu"
+msgstr "Atvērt vadu savienojumu izvēlni"
+
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "Vadu tīkla iestatījumi"
 
-#: js/ui/status/network.js:1908
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "Bluetooth saites"
 
+#: js/ui/status/network.js:1948
+msgid "Open Bluetooth tethers menu"
+msgstr "Atvērt Bluetooth saišu izvēlni"
+
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1915
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "Saite"
 
-#: js/ui/status/network.js:1928
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "Mobilie savienojumi"
 
-#: js/ui/status/network.js:1930
+#: js/ui/status/network.js:1969
+msgid "Open mobile connections menu"
+msgstr "Atvērt mobilo savienojumu izvēlni"
+
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "Mobilās platjoslas iestatījumi"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1939
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "Mobilais"
 
-#: js/ui/status/network.js:1973
-msgid "Sign Into Wi–Fi Network"
-msgstr "Ierakstīties Wi-Fi tīklā"
+#: js/ui/status/network.js:2014
+msgid "Sign in to Network"
+msgstr "Pierakstīties tīklā"
 
-#: js/ui/status/network.js:2160
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "Neizdevās savienoties"
 
-#: js/ui/status/network.js:2161
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "Neizdevās tīkla savienojuma aktivēšana"
 
@@ -2615,61 +2733,75 @@ msgctxt "Power profile"
 msgid "Power Saver"
 msgstr "Taupīga"
 
-#: js/ui/status/powerProfiles.js:39 js/ui/status/powerProfiles.js:69
+#: js/ui/status/powerProfiles.js:35
+msgctxt "Power profile"
+msgid "Custom"
+msgstr "Pielāgots"
+
+#: js/ui/status/powerProfiles.js:45
+msgctxt "Quick settings button title"
 msgid "Power Mode"
 msgstr "Jaudas režīms"
 
-#: js/ui/status/powerProfiles.js:71
+#: js/ui/status/powerProfiles.js:46
+msgid "Open power profiles menu"
+msgstr "Atvērt jaudas profilu izvēlni"
+
+#: js/ui/status/powerProfiles.js:77
+msgctxt "Quick settings menu header"
+msgid "Power Mode"
+msgstr "Jaudas režīms"
+
+#: js/ui/status/powerProfiles.js:79
 msgid "Power Settings"
 msgstr "Barošanas iestatījumi"
 
-#: js/ui/status/remoteAccess.js:74
+#: js/ui/status/remoteAccess.js:73
 msgid "Stop Screencast"
 msgstr "Apturēt ekrānierakstu"
 
-#: js/ui/status/remoteAccess.js:144
+#: js/ui/status/remoteAccess.js:141
 msgid "Stop Screen Sharing"
-msgstr "Apturēt ekrāna koplietošanu"
+msgstr "Apturēt ekrāna kopīgošanu"
 
-#: js/ui/status/rfkill.js:99
+#: js/ui/status/rfkill.js:97
 msgid "Airplane Mode"
 msgstr "Lidmašīnas režīms"
 
-#: js/ui/status/system.js:168
+#: js/ui/status/system.js:174
 msgid "Power Off Menu"
-msgstr "Izslēgšana izvēlne"
+msgstr "Izslēgšanas izvēlne"
 
-#: js/ui/status/system.js:176
+#: js/ui/status/system.js:182
 msgid "Suspend"
 msgstr "Iesnaudināt"
 
-#: js/ui/status/system.js:181
+#: js/ui/status/system.js:187
 msgid "Restart…"
 msgstr "Pārstartēt…"
 
-#: js/ui/status/system.js:186
+#: js/ui/status/system.js:192
 msgid "Power Off…"
 msgstr "Izslēgt…"
 
-#: js/ui/status/system.js:193
-#: subprojects/extensions-app/data/ui/extensions-window.ui:124
+#: js/ui/status/system.js:199
 msgid "Log Out…"
 msgstr "Izrakstīties…"
 
-#: js/ui/status/system.js:198
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:727
 msgid "Switch User…"
-msgstr "Mainīt lietotāju…"
+msgstr "Pārslēgt lietotāju…"
 
-#: js/ui/status/system.js:242
+#: js/ui/status/system.js:248
 msgctxt "action"
 msgid "Lock Screen"
-msgstr "Bloķēt ekrānu"
+msgstr "Slēgt ekrānu"
 
-#: js/ui/status/thunderbolt.js:308
+#: js/ui/status/thunderbolt.js:310
 msgid "Unknown Thunderbolt device"
 msgstr "Nezināma Thunderbolt ierīce"
 
-#: js/ui/status/thunderbolt.js:309
+#: js/ui/status/thunderbolt.js:311
 msgid ""
 "New device has been detected while you were away. Please disconnect and "
 "reconnect the device to start using it."
@@ -2677,23 +2809,23 @@ msgstr ""
 "Kamēr nebijāt klāt, tika atklāta jauna ierīce. Lūdzu, atvienojiet un no "
 "jauna pievienojiet to ierīci, lai sāktu to izmantot."
 
-#: js/ui/status/thunderbolt.js:312
+#: js/ui/status/thunderbolt.js:314
 msgid "Unauthorized Thunderbolt device"
 msgstr "Nepilnvarota Thunderbolt ierīce"
 
-#: js/ui/status/thunderbolt.js:313
+#: js/ui/status/thunderbolt.js:315
 msgid ""
 "New device has been detected and needs to be authorized by an administrator"
-msgstr "Ir atklāta jauna ierīce un to administratoram tā ir jāpilnvaro"
+msgstr "Ir atklāta jauna ierīce, kas administratoram ir jāpilnvaro"
 
-#: js/ui/status/thunderbolt.js:319
+#: js/ui/status/thunderbolt.js:321
 msgid "Thunderbolt authorization error"
 msgstr "Thunderbolt pilnvarošanas kļūda"
 
-#: js/ui/status/thunderbolt.js:320
+#: js/ui/status/thunderbolt.js:322
 #, javascript-format
 msgid "Could not authorize the Thunderbolt device: %s"
-msgstr "Nevarēja autorizēt Thunderbolt ierīci: %s"
+msgstr "Nevarēja pilnvarot Thunderbolt ierīci: %s"
 
 #: js/ui/status/volume.js:218
 msgid "Volume changed"
@@ -2707,67 +2839,79 @@ msgstr "Atjaunot skaņu"
 msgid "Mute"
 msgstr "Apklusināt"
 
-#: js/ui/status/volume.js:293
+#: js/ui/status/volume.js:298
 msgid "Volume"
 msgstr "Skaļums"
 
-#: js/ui/status/volume.js:309
+#: js/ui/status/volume.js:314
 msgid "Sound Output"
 msgstr "Skaņas izvade"
 
-#: js/ui/status/volume.js:384
+#: js/ui/status/volume.js:315
+msgid "Open sound output menu"
+msgstr "Atvērt skaņas izvades izvēlni"
+
+#: js/ui/status/volume.js:391
 msgid "Sound Input"
 msgstr "Skaņas ievade"
 
+#: js/ui/status/volume.js:392
+msgid "Open sound input menu"
+msgstr "Atvērt skaņas ievades izvēlni"
+
 #. Translators: this is for display mirroring i.e. cloning.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:20
 msgid "Mirror"
-msgstr "Dublēt"
+msgstr "Spoguļot"
 
 #. Translators: this is for the desktop spanning displays.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:29
 msgid "Join Displays"
 msgstr "Savienot displejus"
 
 #. Translators: this is for using only external displays.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:39
 msgid "External Only"
 msgstr "Tikai ārējais"
 
 #. Translators: this is for using only the laptop display.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:47
 msgid "Built-in Only"
 msgstr "Tikai iebūvētais"
 
+#: js/ui/unlockDialog.js:25
+msgid "Unlock Options"
+msgstr "Atslēgšanas opcijas"
+
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:384
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%A, %-d. %B"
 
-#: js/ui/unlockDialog.js:390
-msgid "Swipe up to unlock"
-msgstr "Velciet augšup, lai atbloķētu"
+#: js/ui/unlockDialog.js:433
+msgid "Swipe up"
+msgstr "Velciet augšup"
 
-#: js/ui/unlockDialog.js:391
-msgid "Click or press a key to unlock"
-msgstr "Klikšķiniet vai nospiediet kādu taustiņu, lai atbloķētu"
+#: js/ui/unlockDialog.js:435
+msgid "Click or press a key"
+msgstr "Noklikšķiniet vai nospiediet kādu taustiņu"
 
-#: js/ui/unlockDialog.js:576
+#: js/ui/unlockDialog.js:708
 msgid "Unlock Window"
-msgstr "Atbloķēšanas logs"
+msgstr "Atslēgšanas logs"
 
-#: js/ui/unlockDialog.js:585
+#: js/ui/unlockDialog.js:722
 msgid "Log in as another user"
-msgstr "Ierakstīties kā citam lietotājam"
+msgstr "Pierakstīties kā citam lietotājam"
+
+#: js/ui/unlockDialog.js:750
+msgid "Background Authentication Methods"
+msgstr "Fona autentifikācijas metodes"
 
 #: js/ui/welcomeDialog.js:47
 #, javascript-format
@@ -2777,410 +2921,189 @@ msgstr "GNOME %s"
 #: js/ui/welcomeDialog.js:51
 #, javascript-format
 msgid "Welcome to %s"
-msgstr "Laipni lūgti %s"
+msgstr "Laipni lūdzam %s"
 
 #: js/ui/welcomeDialog.js:52
 msgid "If you want to learn your way around, check out the tour"
-msgstr "Ja vēlaties uzzināt, kas kur atrodas, paņemiet ceļvedi"
+msgstr "Ja vēlaties uzzināt, kas kur atrodas, apskatiet ceļvedi"
 
 #: js/ui/welcomeDialog.js:66
 msgid "Take Tour"
-msgstr "Ņemt ceļvedi"
+msgstr "Sākt ceļvedi"
 
 #: js/ui/windowAttentionHandler.js:18
 #, javascript-format
 msgid "“%s” is ready"
-msgstr "“%s” ir gatavs"
+msgstr "„%s” ir gatavs"
 
 #. Translators: This string should be shorter than 30 characters
-#: js/ui/windowManager.js:68
+#: js/ui/windowManager.js:60
 msgid "Keep these display settings?"
 msgstr "Paturēt šos displeja iestatījumus?"
 
-#: js/ui/windowManager.js:78
+#: js/ui/windowManager.js:70
 msgid "Revert Settings"
 msgstr "Atjaunot iestatījumus"
 
-#: js/ui/windowManager.js:83
+#: js/ui/windowManager.js:75
 msgid "Keep Changes"
 msgstr "Paturēt izmaiņas"
 
-#: js/ui/windowManager.js:103
+#: js/ui/windowManager.js:95
 #, javascript-format
 msgid "Settings changes will revert in %d second"
 msgid_plural "Settings changes will revert in %d seconds"
-msgstr[0] "Izmaiņas tiks atgrieztas pēc %d sekundes"
-msgstr[1] "Izmaiņas tiks atgrieztas pēc %d sekundēm"
+msgstr[0] "Izmaiņas tiks atgrieztas pēc %d sekundēm"
+msgstr[1] "Izmaiņas tiks atgrieztas pēc %d sekundes"
 msgstr[2] "Izmaiņas tiks atgrieztas pēc %d sekundēm"
 
 #. Translators: This represents the size of a window. The first number is
 #. * the width of the window and the second is the height.
-#: js/ui/windowManager.js:500
+#: js/ui/windowManager.js:490
 #, javascript-format
 msgid "%d × %d"
 msgstr "%d × %d"
 
 #. Translators: entry in the window right click menu.
-#: js/ui/windowMenu.js:28
-#| msgid "Take Screenshot"
+#: js/ui/windowMenu.js:27
 msgctxt "window-menu"
 msgid "Take Screenshot"
 msgstr "Uzņemt ekrānattēlu"
 
-#: js/ui/windowMenu.js:40
+#: js/ui/windowMenu.js:39
 msgid "Hide"
 msgstr "Slēpt"
 
-#: js/ui/windowMenu.js:47
+#: js/ui/windowMenu.js:46
 msgid "Restore"
 msgstr "Atjaunot"
 
-#: js/ui/windowMenu.js:51
+#: js/ui/windowMenu.js:50
 msgid "Maximize"
 msgstr "Maksimizēt"
 
-#: js/ui/windowMenu.js:58
+#: js/ui/windowMenu.js:57
 msgid "Move"
 msgstr "Pārvietot"
 
-#: js/ui/windowMenu.js:78
+#: js/ui/windowMenu.js:71
 msgid "Resize"
 msgstr "Mainīt izmēru"
 
-#: js/ui/windowMenu.js:98
+#: js/ui/windowMenu.js:85
 msgid "Always on Top"
 msgstr "Vienmēr virspusē"
 
-#: js/ui/windowMenu.js:117
+#: js/ui/windowMenu.js:104
 msgid "Always on Visible Workspace"
-msgstr "Vienmēr redzamajā darbvietā"
+msgstr "Vienmēr redzamajā darba vietā"
 
-#: js/ui/windowMenu.js:131
+#: js/ui/windowMenu.js:118
 msgid "Move to Workspace Left"
-msgstr "Pārvietot uz darbvietu pa kreisi"
+msgstr "Pārvietot uz darba vietu pa kreisi"
 
-#: js/ui/windowMenu.js:137
+#: js/ui/windowMenu.js:124
 msgid "Move to Workspace Right"
-msgstr "Pārvietot uz darbvietu pa labi"
+msgstr "Pārvietot uz darba vietu pa labi"
 
-#: js/ui/windowMenu.js:143
+#: js/ui/windowMenu.js:130
 msgid "Move to Workspace Up"
-msgstr "Pārvietot uz augstāku darbvietu"
+msgstr "Pārvietot uz augstāku darba vietu"
 
-#: js/ui/windowMenu.js:149
+#: js/ui/windowMenu.js:136
 msgid "Move to Workspace Down"
-msgstr "Pārvietot uz zemāku darbvietu"
+msgstr "Pārvietot uz zemāku darba vietu"
 
-#: js/ui/windowMenu.js:167
+#: js/ui/windowMenu.js:154
 msgid "Move to Monitor Up"
 msgstr "Pārvietot uz augstāku monitoru"
 
-#: js/ui/windowMenu.js:176
+#: js/ui/windowMenu.js:163
 msgid "Move to Monitor Down"
 msgstr "Pārvietot uz zemāku monitoru"
 
-#: js/ui/windowMenu.js:185
+#: js/ui/windowMenu.js:172
 msgid "Move to Monitor Left"
 msgstr "Pārvietot uz monitoru pa kreisi"
 
-#: js/ui/windowMenu.js:194
+#: js/ui/windowMenu.js:181
 msgid "Move to Monitor Right"
 msgstr "Pārvietot uz monitoru pa labi"
 
-#: js/ui/windowMenu.js:202
+#: js/ui/windowMenu.js:189
 msgid "Close"
 msgstr "Aizvērt"
 
-#: src/main.c:512 subprojects/extensions-tool/src/main.c:336
+#: src/calendar-server/reminder-watcher.c:130
+msgid "Reminders"
+msgstr "Atgādinājumi"
+
+#: src/calendar-server/reminder-watcher.c:135
+msgid "Snooze"
+msgstr "Atlikt"
+
+#: src/calendar-server/reminder-watcher.c:136
+msgid "Dismiss"
+msgstr "Noraidīt"
+
+#: src/main.c:515 subprojects/extensions-tool/src/main.c:338
 msgid "Print version"
-msgstr "Drukāt versiju"
+msgstr "Parādīt versiju"
 
-#: src/main.c:518
+#: src/main.c:521
 msgid "Mode used by GDM for login screen"
-msgstr "Režīms, ko izmantot GDM ierakstīšanās ekrānam"
+msgstr "Režīms, ko GDM izmanto pierakstīšanās ekrānam"
 
-#: src/main.c:524
+#: src/main.c:527
 msgid "Use a specific mode, e.g. “gdm” for login screen"
-msgstr "Izmantot specifisku metodi, piemēram, “gdm” ierakstīšanās ekrānam"
+msgstr "Izmantot noteiktu režīmu, piemēram, „gdm” pierakstīšanās ekrānam"
 
-#: src/main.c:530
+#: src/main.c:533
 msgid "List possible modes"
 msgstr "Uzskaitīt iespējamos režīmus"
 
-#: src/main.c:536
+#: src/main.c:539
 msgid "Force animations to be enabled"
-msgstr "Piespiest ieslēgt animācijas"
+msgstr "Piespiedu kārtā iespējot animācijas"
 
-#: src/shell-app.c:267
+#: src/shell-app.c:264
 msgctxt "program"
 msgid "Unknown"
 msgstr "Nezināma"
 
-#: src/shell-app.c:518
+#: src/shell-app.c:514
 #, c-format
 msgid "Failed to launch “%s”"
-msgstr "Neizdevās palaist “%s”"
+msgstr "Neizdevās palaist „%s”"
 
-#: src/shell-keyring-prompt.c:779
+#: src/shell-keyring-prompt.c:776
 msgid "Passwords do not match"
 msgstr "Paroles nesakrīt"
 
-#: src/shell-keyring-prompt.c:787
+#: src/shell-keyring-prompt.c:784
 msgid "Password cannot be blank"
 msgstr "Parole nevar būt tukša"
 
-#: src/shell-polkit-authentication-agent.c:344
+#: src/shell-polkit-authentication-agent.c:347
 msgid "Authentication dialog was dismissed by the user"
 msgstr "Lietotājs noraidīja autentifikācijas dialoglodziņu"
 
-#: src/st/st-icon-theme.c:1859
+#: src/st/st-icon-theme.c:1857
 #, c-format
 msgid "Icon '%s' not present in theme %s"
-msgstr "Ikona “%s” nav atrast motīvā %s"
+msgstr "Ikona „%s” nav atrasta motīvā %s"
 
-#: src/st/st-icon-theme.c:3452 src/st/st-icon-theme.c:3755
+#: src/st/st-icon-theme.c:3450 src/st/st-icon-theme.c:3754
 msgid "Failed to load icon"
 msgstr "Neizdevās ielādēt ikonu"
 
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:6
-msgid "Manage your GNOME Extensions"
-msgstr "Pārvaldiet savus GNOME paplašinājumus"
-
-#. developer_name tag deprecated with Appstream 1.0
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:20
-msgid "The GNOME Project"
-msgstr "\"GNOME projekts\""
-
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:52
-msgid ""
-"GNOME Extensions handles updating extensions, configuring extension "
-"preferences and removing or disabling unwanted extensions."
-msgstr ""
-"“GNOME paplašinājumi” nodrošina paplašinājumu atjaunināšanu un "
-"konfigurēšanu, kā arī nevajadzīgo paplašinājumu izslēgšanu vai izņemšanu."
-
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:69
-msgid "Main Window"
-msgstr "Galvenais logs"
-
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:73
-msgid "Available Updates"
-msgstr "Pieejami atjauninājumi"
-
-#: subprojects/extensions-app/data/metainfo/org.gnome.Extensions.metainfo.xml.in:77
-msgid "Search View"
-msgstr "Meklēšanas skats"
-
-#: subprojects/extensions-app/data/org.gnome.Extensions.desktop.in.in:7
-msgid "Configure GNOME Shell Extensions"
-msgstr "Konfigurēt GNOME Shell paplašinājumus"
-
-#: subprojects/extensions-app/js/extensionManager.js:237
-#, javascript-format
-msgid ""
-"The installed version of this extension (%s) is incompatible with the "
-"current version of GNOME (%s). The extension has been disabled."
-msgstr ""
-"Uzinstalētā paplašinājuma versija (%s) nav savietojama ar šo GNOME versiju "
-"(%s). Paplašinājums ir izslēgts."
-
-#: subprojects/extensions-app/js/extensionManager.js:238
-#, javascript-format
-msgid ""
-"The installed version of this extension is incompatible with the current "
-"version of GNOME (%s). The extension has been disabled."
-msgstr ""
-"Uzinstalētā paplašinājuma versija nav savietojama ar šo GNOME versiju (%s). "
-"Paplašinājums ir izslēgts."
-
-#: subprojects/extensions-app/js/extensionManager.js:242
-msgid ""
-"An error has occurred in this extension. This could cause issues elsewhere "
-"in the system. It is recommended to turn the extension off until the error "
-"is resolved."
-msgstr ""
-"Šajā paplašinājumā gadījās kļūda. Tas var radīt problēmas citur sistēmā. Šo "
-"paplašinājumu ir vēlams izslēgt līdz kļūda ir novērsta."
-
-#. translators: Details for an extension error
-#: subprojects/extensions-app/js/extensionManager.js:248
-msgid "Error details:"
-msgstr "Vairāk par kļūdu:"
-
-#: subprojects/extensions-app/js/extensionRow.js:82
-#, javascript-format
-msgid "Version %s"
-msgstr "Versija %s"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:113
-#, javascript-format
-msgid "Remove “%s”?"
-msgstr "Izņemt “%s”?"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:114
-msgid ""
-"If you remove the extension, you need to return to download it if you want "
-"to enable it again"
-msgstr ""
-"Ja izņemsiet paplašinājumu, tad to uzlikt varēs tikai pēc tā lejupielādēšanas"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:117
-msgid "_Cancel"
-msgstr "At_celt"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:118
-msgid "_Remove"
-msgstr "_Izņemt"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:158
-msgid "translator-credits"
-msgstr ""
-"Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Vika Leimane <vika.leimane@gmail.com>"
-
-#: subprojects/extensions-app/js/extensionsWindow.js:203
-#, javascript-format
-msgid "%d extension will be updated on next login."
-msgid_plural "%d extensions will be updated on next login."
-msgstr[0] "Nākamajā ierakstīšanās reizē tiks atjaunināts %d paplašinājums."
-msgstr[1] "Nākamajā ierakstīšanās reizē tiks atjaunināts %d paplašinājumi."
-msgstr[2] "Nākamajā ierakstīšanās reizē tiks atjaunināts %d paplašinājumu."
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:13
-msgid "Error Details"
-msgstr "Vairāk par kļūdu"
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:51
-msgid "Updates Details"
-msgstr "Vairāk par atjauninājumu"
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:68
-msgid ""
-"A new version of this extension is ready and will be loaded on next login."
-msgstr ""
-"Šim paplašinājumam ir pieejama jauna versija, un tā tiks ielādēta nākamajā "
-"ierakstīšanās reizē."
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:100
-msgid "Extension Details"
-msgstr "Informācija par paplašinājumu"
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:188
-msgid "_Website"
-msgstr "_Tīmekļa vietne"
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:215
-msgid "_Settings"
-msgstr "Ie_statījumi"
-
-#: subprojects/extensions-app/data/ui/extension-row.ui:242
-msgid "_Remove…"
-msgstr "_Izņemt…"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:6
-msgid "Keyboard Shortcuts"
-msgstr "Tastatūras īsinājumtaustiņi"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:10
-msgid "About Extensions"
-msgstr "Par paplašinājumiem"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:64
-msgid "Main Menu"
-msgstr "Galvenā izvēlne"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:106
-msgid "Search extensions"
-msgstr "Meklēšanas paplašinājumi"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:134
-msgid "_Extensions"
-msgstr "_Paplašinājumi"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:139
-msgid "More Information"
-msgstr "Vairāk informācijas"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:151
-msgid ""
-"Extensions can cause performance and stability issues. It is recommended to "
-"disable all extensions if you experience problems with your system."
-msgstr ""
-"Paplašinājumi var radīt problēmas ar veiktspēju un stabilitāti. Ja jūsu "
-"sistēmā rodas problēmas, ir ieteicams izslēgt visus paplašinājumus."
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:178
-msgid "User Extensions"
-msgstr "Lietotāja paplašinājumi"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:198
-msgid "System Extensions"
-msgstr "Sistēmas paplašinājumi"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:233
-msgid "Search Results"
-msgstr "Meklēšanas rezultāti"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:252
-msgid "No Results Found"
-msgstr "Nav atrastu rezultātu"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:253
-msgid "Try a different search"
-msgstr "Mēģiniet ar citu meklējamo vārdu"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:264
-msgid "No Installed Extensions"
-msgstr "Nav instalētu paplašinājumu"
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:265
-msgid ""
-"To find and add extensions, visit <a href=\"https://extensions.gnome."
-"org\">extensions.gnome.org</a>."
-msgstr ""
-"Lai atrastu un pievienotu paplašinājumus, apmeklējiet <a href=\"https://"
-"extensions.gnome.org\">extensions.gnome.org</a>."
-
-#: subprojects/extensions-app/data/ui/extensions-window.ui:276
-msgid ""
-"We’re very sorry, but it was not possible to get the list of installed "
-"extensions. Make sure you are logged into GNOME and try again."
-msgstr ""
-"Diemžēl nevar saņemt sarakstu ar instalētajiem paplašinājumiem. "
-"Pārliecinieties, ka esat ierakstījušies GNOME sesijā un mēģiniet vēlreiz."
-
-#: subprojects/extensions-app/data/ui/help-overlay.ui:9
-msgctxt "shortcut window"
-msgid "General"
-msgstr "Vispārīgi"
-
-#: subprojects/extensions-app/data/ui/help-overlay.ui:12
-msgctxt "shortcut window"
-msgid "Open Menu"
-msgstr "Atvērt izvēlni"
-
-#: subprojects/extensions-app/data/ui/help-overlay.ui:18
-msgctxt "shortcut window"
-msgid "Toggle Search"
-msgstr "Pārslēgt meklēšanu"
-
-#: subprojects/extensions-app/data/ui/help-overlay.ui:24
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr "Rādīt saīsnes"
-
-#: subprojects/extensions-app/data/ui/help-overlay.ui:30
-msgctxt "shortcut window"
-msgid "Quit"
-msgstr "Iziet"
-
 #. Translators: a file path to an extension directory
-#: subprojects/extensions-tool/src/command-create.c:284
+#: subprojects/extensions-tool/src/command-create.c:285
 #, c-format
 msgid "The new extension was successfully created in %s.\n"
-msgstr "Jaunais paplašinājumus tika veiksmīgi izveidots mapē %s.\n"
+msgstr "Jaunais paplašinājums tika veiksmīgi izveidots direktorijā %s.\n"
 
-#: subprojects/extensions-tool/src/command-create.c:376
+#: subprojects/extensions-tool/src/command-create.c:377
 #, c-format
 msgid ""
 "Name should be a very short (ideally descriptive) string.\n"
@@ -3189,12 +3112,12 @@ msgstr ""
 "Nosaukumam ir jābūt ļoti īsam (vēlams aprakstošam).\n"
 "Piemēri: %s"
 
-#: subprojects/extensions-tool/src/command-create.c:382
-#: subprojects/extensions-tool/src/main.c:243
+#: subprojects/extensions-tool/src/command-create.c:383
+#: subprojects/extensions-tool/src/main.c:245
 msgid "Name"
 msgstr "Nosaukums"
 
-#: subprojects/extensions-tool/src/command-create.c:396
+#: subprojects/extensions-tool/src/command-create.c:397
 #, c-format
 msgid ""
 "Description is a single-sentence explanation of what your extension does.\n"
@@ -3204,204 +3127,212 @@ msgstr ""
 "paplašinājums.\n"
 "Piemēri: %s"
 
-#: subprojects/extensions-tool/src/command-create.c:402
-#: subprojects/extensions-tool/src/main.c:246
+#: subprojects/extensions-tool/src/command-create.c:403
+#: subprojects/extensions-tool/src/main.c:248
 msgid "Description"
 msgstr "Apraksts"
 
-#: subprojects/extensions-tool/src/command-create.c:416
+#: subprojects/extensions-tool/src/command-create.c:417
+#, c-format
 msgid ""
 "UUID is a globally-unique identifier for your extension.\n"
-"This should be in the format of an email address (clicktofocus@janedoe."
-"example.com)\n"
+"This should be in the format of an email address "
+"(clicktofocus@janedoe.example.com)\n"
 msgstr ""
-"UUID ir globāli unikāls identifikators paplašinājumam\n"
-"Tas var būt e-pasta adreses formā (annavanna@extensions.example.com)\n"
+"UUID ir paplašinājuma globāli unikāls identifikators.\n"
+"Tam jābūt e-pasta adreses formā (annavanna@extensions.example.com)\n"
 
-#: subprojects/extensions-tool/src/command-create.c:443
+#: subprojects/extensions-tool/src/command-create.c:444
+#, c-format
 msgid "Choose one of the available templates:\n"
-msgstr "Izvēlieties vienu no pieejamajām veidnēm\n"
+msgstr "Izvēlieties vienu no pieejamajām veidnēm:\n"
 
-#: subprojects/extensions-tool/src/command-create.c:457
+#: subprojects/extensions-tool/src/command-create.c:458
 msgid "Template"
 msgstr "Veidne"
 
-#: subprojects/extensions-tool/src/command-create.c:515
+#: subprojects/extensions-tool/src/command-create.c:516
 msgid "The unique identifier of the new extension"
 msgstr "Jaunā paplašinājuma unikālais identifikators"
 
-#: subprojects/extensions-tool/src/command-create.c:518
+#: subprojects/extensions-tool/src/command-create.c:519
 msgid "NAME"
 msgstr "NOSAUKUMS"
 
-#: subprojects/extensions-tool/src/command-create.c:519
+#: subprojects/extensions-tool/src/command-create.c:520
 msgid "The user-visible name of the new extension"
-msgstr "Lietotājam redzamais jaunā paplašinājums nosaukums"
+msgstr "Lietotājam redzamais jaunā paplašinājuma nosaukums"
 
-#: subprojects/extensions-tool/src/command-create.c:521
+#: subprojects/extensions-tool/src/command-create.c:522
 msgid "DESCRIPTION"
 msgstr "APRAKSTS"
 
-#: subprojects/extensions-tool/src/command-create.c:523
+#: subprojects/extensions-tool/src/command-create.c:524
 msgid "A short description of what the extension does"
-msgstr "Īss teksts, kas apraksta, ko dara paplašinājumus"
+msgstr "Īss teksts, kas apraksta, ko dara paplašinājums"
 
-#: subprojects/extensions-tool/src/command-create.c:525
+#: subprojects/extensions-tool/src/command-create.c:526
 #: subprojects/extensions-tool/src/command-pack.c:455
 msgid "DOMAIN"
 msgstr "DOMĒNS"
 
-#: subprojects/extensions-tool/src/command-create.c:527
+#: subprojects/extensions-tool/src/command-create.c:528
 msgid "The gettext domain used by the extension"
 msgstr "Paplašinājuma izmantotais gettext domēns"
 
-#: subprojects/extensions-tool/src/command-create.c:529
+#: subprojects/extensions-tool/src/command-create.c:530
 #: subprojects/extensions-tool/src/command-pack.c:448
 msgid "SCHEMA"
 msgstr "SHĒMA"
 
-#: subprojects/extensions-tool/src/command-create.c:531
+#: subprojects/extensions-tool/src/command-create.c:532
 msgid "The GSettings schema used by the extension"
 msgstr "Paplašinājuma izmantotā GSettings shēma"
 
-#: subprojects/extensions-tool/src/command-create.c:534
+#: subprojects/extensions-tool/src/command-create.c:535
 msgid "TEMPLATE"
 msgstr "VEIDNE"
 
-#: subprojects/extensions-tool/src/command-create.c:535
+#: subprojects/extensions-tool/src/command-create.c:536
 msgid "The template to use for the new extension"
-msgstr "Lietotājam redzamais jaunā paplašinājuma nosaukums"
+msgstr "Veidne, ko izmantot jaunajam paplašinājumam"
 
-#: subprojects/extensions-tool/src/command-create.c:538
+#: subprojects/extensions-tool/src/command-create.c:539
 msgid "Include prefs.js template"
 msgstr "Iekļaut prefs.js veidni"
 
-#: subprojects/extensions-tool/src/command-create.c:544
+#: subprojects/extensions-tool/src/command-create.c:545
 msgid "Enter extension information interactively"
-msgstr "Interaktīvi ievadiet informāciju par paplašinājumu"
+msgstr "Interaktīvi ievadīt informāciju par paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-create.c:552
+#: subprojects/extensions-tool/src/command-create.c:553
 msgid "Create a new extension"
 msgstr "Izveidot jaunu paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-create.c:570
-#: subprojects/extensions-tool/src/command-list.c:190
+#: subprojects/extensions-tool/src/command-create.c:571
+#: subprojects/extensions-tool/src/command-list.c:191
 msgid "Unknown arguments"
 msgstr "Nezināmi argumenti"
 
-#: subprojects/extensions-tool/src/command-create.c:595
+#: subprojects/extensions-tool/src/command-create.c:596
 msgid "UUID, name and description are required"
-msgstr "Nepieciešams UUID, nosaukums un apraksts"
+msgstr "Nepieciešami UUID, nosaukums un apraksts"
 
-#: subprojects/extensions-tool/src/command-disable.c:62
-#: subprojects/extensions-tool/src/command-enable.c:62
+#: subprojects/extensions-tool/src/command-disable.c:63
+#: subprojects/extensions-tool/src/command-enable.c:63
 #, c-format
 msgid "Extension “%s” does not exist\n"
 msgstr "Paplašinājums \"%s\" neeksistē\n"
 
-#: subprojects/extensions-tool/src/command-disable.c:98
+#: subprojects/extensions-tool/src/command-disable.c:99
 msgid "Disable an extension"
-msgstr "Izslēgt paplašinājumu"
+msgstr "Atspējot paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-disable.c:116
-#: subprojects/extensions-tool/src/command-enable.c:116
-#: subprojects/extensions-tool/src/command-info.c:103
-#: subprojects/extensions-tool/src/command-prefs.c:105
-#: subprojects/extensions-tool/src/command-reset.c:76
-#: subprojects/extensions-tool/src/command-uninstall.c:104
+#: subprojects/extensions-tool/src/command-disable.c:117
+#: subprojects/extensions-tool/src/command-enable.c:117
+#: subprojects/extensions-tool/src/command-info.c:104
+#: subprojects/extensions-tool/src/command-prefs.c:106
+#: subprojects/extensions-tool/src/command-reset.c:77
+#: subprojects/extensions-tool/src/command-uninstall.c:105
 msgid "No UUID given"
 msgstr "Nav norādīts UUID"
 
-#: subprojects/extensions-tool/src/command-disable.c:121
-#: subprojects/extensions-tool/src/command-enable.c:121
-#: subprojects/extensions-tool/src/command-info.c:108
-#: subprojects/extensions-tool/src/command-prefs.c:110
-#: subprojects/extensions-tool/src/command-reset.c:81
-#: subprojects/extensions-tool/src/command-uninstall.c:109
+#: subprojects/extensions-tool/src/command-disable.c:122
+#: subprojects/extensions-tool/src/command-enable.c:122
+#: subprojects/extensions-tool/src/command-info.c:109
+#: subprojects/extensions-tool/src/command-prefs.c:111
+#: subprojects/extensions-tool/src/command-reset.c:82
+#: subprojects/extensions-tool/src/command-uninstall.c:110
 msgid "More than one UUID given"
-msgstr "Ir norādīts vairāk kā viens UUID"
+msgstr "Ir norādīts vairāk nekā viens UUID"
 
-#: subprojects/extensions-tool/src/command-enable.c:98
+#: subprojects/extensions-tool/src/command-enable.c:99
 msgid "Enable an extension"
-msgstr "Ieslēgt paplašinājumu"
+msgstr "Iespējot paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-info.c:50
-#: subprojects/extensions-tool/src/command-list.c:66
-#: subprojects/extensions-tool/src/main.c:150
+#: subprojects/extensions-tool/src/command-info.c:51
+#: subprojects/extensions-tool/src/command-list.c:67
+#: subprojects/extensions-tool/src/main.c:152
+#, c-format
 msgid "Failed to connect to GNOME Shell\n"
 msgstr "Neizdevās savienoties ar GNOME čaulu\n"
 
-#: subprojects/extensions-tool/src/command-info.c:59
-#: subprojects/extensions-tool/src/main.c:159
+#: subprojects/extensions-tool/src/command-info.c:60
+#: subprojects/extensions-tool/src/main.c:161
 #, c-format
 msgid "Extension “%s” doesn't exist\n"
 msgstr "Paplašinājums \"%s\" neeksistē\n"
 
-#: subprojects/extensions-tool/src/command-info.c:85
+#: subprojects/extensions-tool/src/command-info.c:86
 msgid "Show extensions info"
-msgstr "Rādīt informāciju par paplašinājumu"
+msgstr "Rādīt informāciju par paplašinājumiem"
 
-#: subprojects/extensions-tool/src/command-install.c:190
+#: subprojects/extensions-tool/src/command-install.c:195
 msgid "Overwrite an existing extension"
 msgstr "Pārrakstīt esošo paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-install.c:192
+#: subprojects/extensions-tool/src/command-install.c:198
+msgid "Print extension UUID on success"
+msgstr "Sekmīgas izpildes gadījumā izdrukāt paplašinājuma UUID"
+
+#: subprojects/extensions-tool/src/command-install.c:200
 msgid "EXTENSION_BUNDLE"
 msgstr "PAPLAŠINĀJUMA_SAINIS"
 
-#: subprojects/extensions-tool/src/command-install.c:201
+#: subprojects/extensions-tool/src/command-install.c:209
 msgid "Install an extension bundle"
 msgstr "Instalēt paplašinājuma saini"
 
-#: subprojects/extensions-tool/src/command-install.c:219
+#: subprojects/extensions-tool/src/command-install.c:227
 msgid "No extension bundle specified"
-msgstr "Nav norādīt paplašinājuma sainis"
+msgstr "Nav norādīts paplašinājuma sainis"
 
-#: subprojects/extensions-tool/src/command-install.c:225
+#: subprojects/extensions-tool/src/command-install.c:233
 msgid "More than one extension bundle specified"
-msgstr "Ir norādīts vairāk kā viens paplašinājuma sainis"
+msgstr "Ir norādīts vairāk nekā viens paplašinājuma sainis"
 
-#: subprojects/extensions-tool/src/command-list.c:140
+#: subprojects/extensions-tool/src/command-list.c:141
 msgid "Show user-installed extensions"
-msgstr "Rādīt lietotāja instalētus paplašinājumus"
+msgstr "Rādīt lietotāja instalētos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:143
+#: subprojects/extensions-tool/src/command-list.c:144
 msgid "Show system-installed extensions"
-msgstr "Rādīt sistēmas instalētus paplašinājumus"
+msgstr "Rādīt sistēmas instalētos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:146
+#: subprojects/extensions-tool/src/command-list.c:147
 msgid "Show enabled extensions"
-msgstr "Rādīt ieslēgtos paplašinājumus"
+msgstr "Rādīt iespējotos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:149
+#: subprojects/extensions-tool/src/command-list.c:150
 msgid "Show disabled extensions"
-msgstr "Rādīt izslēgtos paplašinājumus"
+msgstr "Rādīt atspējotos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:152
+#: subprojects/extensions-tool/src/command-list.c:153
 msgid "Show extensions in active state"
 msgstr "Rādīt aktīvos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:155
+#: subprojects/extensions-tool/src/command-list.c:156
 msgid "Show extensions in inactive state"
 msgstr "Rādīt neaktīvos paplašinājumus"
 
-#: subprojects/extensions-tool/src/command-list.c:158
+#: subprojects/extensions-tool/src/command-list.c:159
 msgid "Show extensions with preferences"
 msgstr "Rādīt paplašinājumus ar iestatījumiem"
 
-#: subprojects/extensions-tool/src/command-list.c:161
+#: subprojects/extensions-tool/src/command-list.c:162
 msgid "Show extensions with updates"
 msgstr "Rādīt paplašinājumus ar atjauninājumiem"
 
-#: subprojects/extensions-tool/src/command-list.c:164
+#: subprojects/extensions-tool/src/command-list.c:165
 msgid "Print extension details"
-msgstr "Izdrukāt informāciju par paplašinājumu"
+msgstr "Parādīt sīkāku informāciju par paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-list.c:172
+#: subprojects/extensions-tool/src/command-list.c:173
 msgid "List installed extensions"
 msgstr "Rādīt instalētos paplašinājumus"
 
 #: subprojects/extensions-tool/src/command-pack.c:444
+#: subprojects/extensions-tool/src/command-upload.c:427
 msgid "FILE"
 msgstr "DATNE"
 
@@ -3416,11 +3347,11 @@ msgstr "GSettings shēma, kas ir jāiekļauj"
 #: subprojects/extensions-tool/src/command-pack.c:451
 #: subprojects/extensions-tool/src/command-pack.c:462
 msgid "DIRECTORY"
-msgstr "DIREKTORIJS"
+msgstr "DIREKTORIJA"
 
 #: subprojects/extensions-tool/src/command-pack.c:453
 msgid "The directory where translations are found"
-msgstr "Direktorijs, kurā ir tulkojumi"
+msgstr "Direktorija, kurā ir tulkojumi"
 
 #: subprojects/extensions-tool/src/command-pack.c:457
 msgid "The gettext domain to use for translations"
@@ -3432,11 +3363,11 @@ msgstr "Pārrakstīt esošo paku"
 
 #: subprojects/extensions-tool/src/command-pack.c:464
 msgid "The directory where the pack should be created"
-msgstr "Direktorijs, kurā jāizveido paka"
+msgstr "Direktorija, kurā jāizveido paka"
 
 #: subprojects/extensions-tool/src/command-pack.c:466
 msgid "SOURCE_DIRECTORY"
-msgstr "AVOTA_DIREKTORIJS"
+msgstr "AVOTA_DIREKTORIJA"
 
 #: subprojects/extensions-tool/src/command-pack.c:475
 msgid "Create an extension bundle"
@@ -3444,174 +3375,233 @@ msgstr "Izveidot paplašinājuma saini"
 
 #: subprojects/extensions-tool/src/command-pack.c:495
 msgid "More than one source directory specified"
-msgstr "Ir norādīts vairāk kā viens avota direktorijs"
+msgstr "Norādīta vairāk nekā viena avota direktorija"
 
-#: subprojects/extensions-tool/src/command-prefs.c:47
+#: subprojects/extensions-tool/src/command-prefs.c:48
 #, c-format
 msgid "Extension “%s” doesn't have preferences\n"
-msgstr "Paplašinājumam “%s” nav iestatījumi\n"
+msgstr "Paplašinājumam „%s” nav iestatījumu\n"
 
-#: subprojects/extensions-tool/src/command-prefs.c:62
+#: subprojects/extensions-tool/src/command-prefs.c:63
 #, c-format
 msgid "Failed to open prefs for extension “%s”: %s\n"
-msgstr "Neizdevās atvērt paplašinājuma “%s” iestatījumus: %s\n"
+msgstr "Neizdevās atvērt paplašinājuma „%s” iestatījumus: %s\n"
 
-#: subprojects/extensions-tool/src/command-prefs.c:87
+#: subprojects/extensions-tool/src/command-prefs.c:88
 msgid "Opens extension preferences"
 msgstr "Atver paplašinājuma iestatījumus"
 
-#: subprojects/extensions-tool/src/command-reset.c:58
+#: subprojects/extensions-tool/src/command-reset.c:59
 msgid "Reset an extension"
-msgstr "Pārstatīt paplašinājumu"
+msgstr "Atiestatīt paplašinājumu"
 
-#: subprojects/extensions-tool/src/command-uninstall.c:49
+#: subprojects/extensions-tool/src/command-uninstall.c:50
+#, c-format
 msgid "Cannot uninstall system extensions\n"
 msgstr "Nevar atinstalēt sistēmas paplašinājumus\n"
 
-#: subprojects/extensions-tool/src/command-uninstall.c:64
+#: subprojects/extensions-tool/src/command-uninstall.c:65
 #, c-format
 msgid "Failed to uninstall “%s”\n"
-msgstr "Neizdevās atinstalēt “%s”\n"
+msgstr "Neizdevās atinstalēt „%s”\n"
 
-#: subprojects/extensions-tool/src/command-uninstall.c:86
+#: subprojects/extensions-tool/src/command-uninstall.c:87
 msgid "Uninstall an extension"
 msgstr "Atinstalēt paplašinājumu"
 
-#: subprojects/extensions-tool/src/main.c:76
+#: subprojects/extensions-tool/src/command-upload.c:226
+#, c-format
+msgid "Login to extensions.gnome.org\n"
+msgstr "Pierakstīties vietnē extensions.gnome.org\n"
+
+#: subprojects/extensions-tool/src/command-upload.c:256
+#, c-format
+msgid "Warning! Password will be echoed"
+msgstr "Brīdinājums! Parole būs redzama ekrānā"
+
+#: subprojects/extensions-tool/src/command-upload.c:419
+msgid "USERNAME"
+msgstr "LIETOTĀJVĀRDS"
+
+#: subprojects/extensions-tool/src/command-upload.c:421
+msgid "Username to log into https://extensions.gnome.org"
+msgstr "Lietotājvārds pierakstīšanās vietnē https://extensions.gnome.org"
+
+#: subprojects/extensions-tool/src/command-upload.c:423
+msgid "PASSWORD"
+msgstr "PAROLE"
+
+#: subprojects/extensions-tool/src/command-upload.c:425
+msgid "Password to log into https://extensions.gnome.org"
+msgstr "Parole pierakstīšanās vietnē https://extensions.gnome.org"
+
+#: subprojects/extensions-tool/src/command-upload.c:429
+msgid ""
+"Read https://extensions.gnome.org password from file, use \"-\" for stdin"
+msgstr ""
+"Nolasīt https://extensions.gnome.org paroli no datnes; standarta ievadei "
+"lietojiet \"-\""
+
+#: subprojects/extensions-tool/src/command-upload.c:432
+msgid "Accept the terms of service at https://extensions.gnome.org/upload/"
+msgstr ""
+"Pieņemt pakalpojuma noteikumus vietnē https://extensions.gnome.org/upload/"
+
+#: subprojects/extensions-tool/src/command-upload.c:434
+msgid "FILE…"
+msgstr "DATNE…"
+
+#: subprojects/extensions-tool/src/command-upload.c:443
+msgid "Upload new extension versions"
+msgstr "Augšupielādēt jaunas paplašinājumu versijas"
+
+#: subprojects/extensions-tool/src/command-upload.c:461
+msgid "Only one of --password and --password-file can be used"
+msgstr "Var lietot tikai vienu no --password un --password-file"
+
+#: subprojects/extensions-tool/src/command-upload.c:467
+msgid "You must accept the terms of service to upload extensions"
+msgstr "Lai augšupielādētu paplašinājumus, jāpieņem pakalpojuma noteikumi"
+
+#: subprojects/extensions-tool/src/command-upload.c:473
+msgid "No files given"
+msgstr "Nav norādīta neviena datne"
+
+#: subprojects/extensions-tool/src/main.c:78
 msgid "Do not print error messages"
 msgstr "Nedrukāt kļūdu paziņojumus"
 
-#: subprojects/extensions-tool/src/main.c:249
+#: subprojects/extensions-tool/src/main.c:251
 msgid "Path"
 msgstr "Ceļš"
 
-#: subprojects/extensions-tool/src/main.c:252
+#: subprojects/extensions-tool/src/main.c:254
 msgid "URL"
 msgstr "URL"
 
-#: subprojects/extensions-tool/src/main.c:255
+#: subprojects/extensions-tool/src/main.c:257
 msgid "Original author"
 msgstr "Sākotnējais autors"
 
-#: subprojects/extensions-tool/src/main.c:261
 #: subprojects/extensions-tool/src/main.c:263
 #: subprojects/extensions-tool/src/main.c:265
+#: subprojects/extensions-tool/src/main.c:267
 msgid "Version"
 msgstr "Versija"
 
-#: subprojects/extensions-tool/src/main.c:268
+#: subprojects/extensions-tool/src/main.c:270
 msgid "Enabled"
-msgstr "Aktivēta"
+msgstr "Iespējots"
 
-#: subprojects/extensions-tool/src/main.c:268
+#: subprojects/extensions-tool/src/main.c:270
 msgid "Yes"
 msgstr "Jā"
 
-#: subprojects/extensions-tool/src/main.c:268
+#: subprojects/extensions-tool/src/main.c:270
 msgid "No"
 msgstr "Nē"
 
-#: subprojects/extensions-tool/src/main.c:271
+#: subprojects/extensions-tool/src/main.c:273
 msgid "State"
 msgstr "Stāvoklis"
 
-#: subprojects/extensions-tool/src/main.c:309
-msgid "“version” takes no arguments"
-msgstr "“version” nepieņem argumentus"
-
 #: subprojects/extensions-tool/src/main.c:311
-#: subprojects/extensions-tool/src/main.c:331
+msgid "“version” takes no arguments"
+msgstr "„version” nepieņem argumentus"
+
+#: subprojects/extensions-tool/src/main.c:313
+#: subprojects/extensions-tool/src/main.c:333
 msgid "Usage:"
 msgstr "Lietošana:"
 
-#: subprojects/extensions-tool/src/main.c:314
+#: subprojects/extensions-tool/src/main.c:316
 msgid "Print version information and exit."
 msgstr "Parādīt informāciju par versiju un iziet."
 
-#: subprojects/extensions-tool/src/main.c:329
-#: subprojects/extensions-tool/src/main.c:332
+#: subprojects/extensions-tool/src/main.c:331
+#: subprojects/extensions-tool/src/main.c:334
 msgid "COMMAND"
 msgstr "KOMANDA"
 
-#: subprojects/extensions-tool/src/main.c:332
+#: subprojects/extensions-tool/src/main.c:334
 msgid "[ARGS…]"
 msgstr "[ARG…]"
 
-#: subprojects/extensions-tool/src/main.c:334
+#: subprojects/extensions-tool/src/main.c:336
 msgid "Commands:"
 msgstr "Komandas:"
 
-#: subprojects/extensions-tool/src/main.c:335
-msgid "Print help"
-msgstr "Drukāt palīdzību"
-
 #: subprojects/extensions-tool/src/main.c:337
-msgid "Enable extension"
-msgstr "Ieslēgt paplašinājumu"
-
-#: subprojects/extensions-tool/src/main.c:338
-msgid "Disable extension"
-msgstr "Izslēgt paplašinājumu"
+msgid "Print help"
+msgstr "Parādīt palīdzību"
 
 #: subprojects/extensions-tool/src/main.c:339
-msgid "Reset extension"
-msgstr "Pārstatīt paplašinājumu"
+msgid "Enable extension"
+msgstr "Iespējot paplašinājumu"
 
 #: subprojects/extensions-tool/src/main.c:340
+msgid "Disable extension"
+msgstr "Atspējot paplašinājumu"
+
+#: subprojects/extensions-tool/src/main.c:341
+msgid "Reset extension"
+msgstr "Atiestatīt paplašinājumu"
+
+#: subprojects/extensions-tool/src/main.c:342
 msgid "Uninstall extension"
 msgstr "Atinstalēt paplašinājumu"
 
-#: subprojects/extensions-tool/src/main.c:341
+#: subprojects/extensions-tool/src/main.c:343
 msgid "List extensions"
 msgstr "Uzskaitīt paplašinājumus"
 
-#: subprojects/extensions-tool/src/main.c:342
-#: subprojects/extensions-tool/src/main.c:343
+#: subprojects/extensions-tool/src/main.c:344
+#: subprojects/extensions-tool/src/main.c:345
 msgid "Show extension info"
 msgstr "Rādīt informāciju par paplašinājumu"
 
-#: subprojects/extensions-tool/src/main.c:344
+#: subprojects/extensions-tool/src/main.c:346
 msgid "Open extension preferences"
 msgstr "Atvērt paplašinājuma iestatījumus"
 
-#: subprojects/extensions-tool/src/main.c:345
+#: subprojects/extensions-tool/src/main.c:347
 msgid "Create extension"
 msgstr "Izveidot paplašinājumu"
 
-#: subprojects/extensions-tool/src/main.c:346
+#: subprojects/extensions-tool/src/main.c:348
 msgid "Package extension"
 msgstr "Pakot paplašinājumu"
 
-#: subprojects/extensions-tool/src/main.c:347
+#: subprojects/extensions-tool/src/main.c:349
 msgid "Install extension bundle"
 msgstr "Instalēt paplašinājuma saini"
 
-#: subprojects/extensions-tool/src/main.c:349
+#: subprojects/extensions-tool/src/main.c:351
 #, c-format
 msgid "Use “%s” to get detailed help.\n"
-msgstr "Lietojiet “%s”, lai iegūtu detalizētu palīdzību.\n"
+msgstr "Lietojiet „%s”, lai iegūtu detalizētu palīdzību.\n"
 
-#: subprojects/extensions-tool/src/templates/00-plain.desktop.in:4
+#: subprojects/extensions-tool/src/templates/00-plain.desktop.in:3
 msgid "Plain"
 msgstr "Vienkāršs"
 
-#: subprojects/extensions-tool/src/templates/00-plain.desktop.in:5
+#: subprojects/extensions-tool/src/templates/00-plain.desktop.in:4
 msgid "An empty extension"
 msgstr "Tukšs paplašinājums"
 
-#: subprojects/extensions-tool/src/templates/indicator.desktop.in:4
+#: subprojects/extensions-tool/src/templates/indicator.desktop.in:3
 msgid "Indicator"
 msgstr "Indikators"
 
-#: subprojects/extensions-tool/src/templates/indicator.desktop.in:5
+#: subprojects/extensions-tool/src/templates/indicator.desktop.in:4
 msgid "Add an icon to the top bar"
 msgstr "Pievienot ikonu augšējā joslā"
 
-#: subprojects/extensions-tool/src/templates/quick-settings.desktop.in:4
+#: subprojects/extensions-tool/src/templates/quick-settings.desktop.in:3
 msgid "Quick Settings Item"
 msgstr "Ātro iestatījumu vienums"
 
-#: subprojects/extensions-tool/src/templates/quick-settings.desktop.in:5
+#: subprojects/extensions-tool/src/templates/quick-settings.desktop.in:4
 msgid "Add an item to quick settings"
 msgstr "Pievienot vienumu pie ātrajiem iestatījumiem"
 
@@ -3619,7 +3609,7 @@ msgstr "Pievienot vienumu pie ātrajiem iestatījumiem"
 #. * The device has been disabled
 #: subprojects/gvc/gvc-mixer-control.c:1872
 msgid "Disabled"
-msgstr "Deaktivēta"
+msgstr "Atspējota"
 
 #. translators:
 #. * The number of sound outputs on a particular device
@@ -3627,8 +3617,8 @@ msgstr "Deaktivēta"
 #, c-format
 msgid "%u Output"
 msgid_plural "%u Outputs"
-msgstr[0] "%u izvadkanāls"
-msgstr[1] "%u izvadkanāli"
+msgstr[0] "%u izvadkanālu"
+msgstr[1] "%u izvadkanāls"
 msgstr[2] "%u izvadkanāli"
 
 #. translators:
@@ -3637,414 +3627,10 @@ msgstr[2] "%u izvadkanāli"
 #, c-format
 msgid "%u Input"
 msgid_plural "%u Inputs"
-msgstr[0] "%u ievadkanāls"
-msgstr[1] "%u ievadkanāli"
+msgstr[0] "%u ievadkanālu"
+msgstr[1] "%u ievadkanāls"
 msgstr[2] "%u ievadkanāli"
 
 #: subprojects/gvc/gvc-mixer-control.c:2872
 msgid "System Sounds"
 msgstr "Sistēmas skaņas"
-
-#~ msgid "Could not parse command:"
-#~ msgstr "Neizdevās apstrādāt komandu:"
-
-#, javascript-format
-#~ msgid "Try to login again to start a session for user %s."
-#~ msgstr "Mēģiniet vēlreiz ierakstīties, lai sāktu sesiju lietotājam %s."
-
-#~ msgid "Move Titlebar Onscreen"
-#~ msgstr "Pārvietot virsraksta joslu uz ekrāna"
-
-#, javascript-format
-#~ msgid "%s is now known as %s"
-#~ msgstr "%s tagad zināms kā %s"
-
-#~ msgid "Network Manager"
-#~ msgstr "Tīkla pārvaldnieks"
-
-#~ msgid "Disabling"
-#~ msgstr "Izslēdz"
-
-#~ msgid "Enabling"
-#~ msgstr "Ieslēdz"
-
-#, javascript-format
-#~ msgid "%d %%"
-#~ msgstr "%d %%"
-
-#~ msgid "Thunderbolt"
-#~ msgstr "Thunderbolt"
-
-#~ msgid "No Thanks"
-#~ msgstr "Nē, paldies"
-
-#~ msgid "No Matches"
-#~ msgstr "Nekas neatbilst"
-
-#~ msgid "The extension had an error"
-#~ msgstr "Paplašinājumam gadījās kļūda"
-
-#~ msgid "The extension can be updated"
-#~ msgstr "Paplašinājumu var atjaunināt"
-
-#~ msgid "Help"
-#~ msgstr "Palīdzība"
-
-#~ msgid "Manually Installed"
-#~ msgstr "Pašrocīgi instalētie"
-
-#~ msgid "Built-In"
-#~ msgstr "Iebūvētie"
-
-#~ msgid "Extension Updates Ready"
-#~ msgstr "Paplašinājumu atjauninājumi ir gatavi"
-
-#~ msgid "Screenshot / Screencast"
-#~ msgstr "Ekrānattēls / ekrānieraksts"
-
-#~ msgid "Power Profiles"
-#~ msgstr "Jaudas profili"
-
-#~ msgid ""
-#~ "Whether the default Bluetooth adapter had set up devices associated to it"
-#~ msgstr ""
-#~ "Vai noklusējuma Bluetooth adapterim ir iestatītas ar to asociētās ierīces"
-
-#~ msgid ""
-#~ "The shell will only show a Bluetooth menu item if a Bluetooth adapter is "
-#~ "powered, or if there were devices set up associated with the default "
-#~ "adapter. This will be reset if the default adapter is ever seen not to "
-#~ "have devices associated to it."
-#~ msgstr ""
-#~ "Čaula rādīs Bluetooth izvēlnes vienumu tikai tad, ja Bluetooth adapteris "
-#~ "ir ieslēgts vai ja ir iestatītas ierīces, kas ir saistītas ar noklusējuma "
-#~ "adapteri. Tas tiks atiestatīts, ja noklusējuma adapteris jebkad tiks "
-#~ "redzēts bez saistītajām ierīcēm."
-
-#~ msgid "Attach modal dialog to the parent window"
-#~ msgstr "Pievienot modālo dialoglodziņu vecāka logam"
-
-#~ msgid ""
-#~ "This key overrides the key in org.gnome.mutter when running GNOME Shell."
-#~ msgstr ""
-#~ "Šī atslēga pārraksta org.gnome.mutter atslēgu, darbinot GNOME čaulu."
-
-#~ msgid "Enable edge tiling when dropping windows on screen edges"
-#~ msgstr "Aktivēt logu sānisko izklāšanu, kad to nomet uz ekrāna malas"
-
-#~ msgid "Workspaces are managed dynamically"
-#~ msgstr "Darbvietas tiek pārvaldītas dinamiski"
-
-#~ msgid "Workspaces only on primary monitor"
-#~ msgstr "Darbvietas tikai uz galvenā monitora"
-
-#~ msgid "Delay focus changes in mouse mode until the pointer stops moving"
-#~ msgstr ""
-#~ "Peles režīmā aizkavēt fokusa izmaiņas, līdz rādītājs pārstāj kustēties"
-
-#~ msgid "Region & Language Settings"
-#~ msgstr "Vietas un valodas iestatījumi"
-
-#~ msgid "Applications"
-#~ msgstr "Lietotnes"
-
-#, javascript-format
-#~ msgid "Unable to start %s"
-#~ msgstr "Nevar palaist %s"
-
-#, javascript-format
-#~ msgid "Couldn’t find the %s application"
-#~ msgstr "Nevarēja atrast %s lietotni"
-
-#~ msgid "Log Out"
-#~ msgstr "Izrakstīties"
-
-#~ msgid "Evolution Calendar"
-#~ msgstr "Evolution kalendārs"
-
-#~ msgid "Bluetooth On"
-#~ msgstr "Bluetooth ieslēgts"
-
-#~ msgid "Bluetooth Off"
-#~ msgstr "Bluetooth izslēgts"
-
-#~ msgid "Location In Use"
-#~ msgstr "Atrašanās vieta tiek izmantota"
-
-#~ msgid "Location Disabled"
-#~ msgstr "Atrašanās vieta ir izslēgta"
-
-#, javascript-format
-#~ msgid "%s Off"
-#~ msgstr "%s ir izslēgta"
-
-#, javascript-format
-#~ msgid "%s Connected"
-#~ msgstr "%s ir savienots"
-
-#, javascript-format
-#~ msgid "%s Unmanaged"
-#~ msgstr "%s nav pārvaldīts"
-
-#, javascript-format
-#~ msgid "%s Connecting"
-#~ msgstr "%s savienojas"
-
-#, javascript-format
-#~ msgid "%s Requires Authentication"
-#~ msgstr "%s pieprasa autentificēšanos"
-
-#, javascript-format
-#~ msgid "Firmware Missing For %s"
-#~ msgstr "%s trūkst aparātprogrammatūras"
-
-#, javascript-format
-#~ msgid "%s Unavailable"
-#~ msgstr "%s nav pieejams"
-
-#, javascript-format
-#~ msgid "%s Connection Failed"
-#~ msgstr "%s neizdevās savienoties"
-
-#, javascript-format
-#~ msgid "%s Hardware Disabled"
-#~ msgstr "%s ir izslēgts aparatūrā"
-
-#, javascript-format
-#~ msgid "%s Disabled"
-#~ msgstr "%s ir izslēgts"
-
-#~ msgid "Connect to Internet"
-#~ msgstr "Savienoties ar internetu"
-
-#~ msgid "Airplane Mode is On"
-#~ msgstr "Lidmašīnas režīms ir ieslēgts"
-
-#~ msgid "Wi-Fi is disabled when airplane mode is on."
-#~ msgstr "Wi-Fi tiek izslēgts, kad ir ieslēgts lidmašīnas režīms."
-
-#~ msgid "Turn Off Airplane Mode"
-#~ msgstr "Izslēgt lidmašīnas režīmu"
-
-#~ msgid "Wi-Fi is Off"
-#~ msgstr "Wi-Fi ir izslēgts"
-
-#~ msgid "Wi-Fi needs to be turned on in order to connect to a network."
-#~ msgstr "Lai savienotos ar tīklu, jāieslēdz Wi-Fi."
-
-#~ msgid "Turn On Wi-Fi"
-#~ msgstr "Ieslēgt Wi-Fi"
-
-#~ msgid "Select a network"
-#~ msgstr "Izvēlieties tīklu"
-
-#~ msgid "Use hardware switch to turn off"
-#~ msgstr "Lai izslēgtu, izmantot aparatūras slēdzi"
-
-#~ msgid "Select Network"
-#~ msgstr "Izvēlieties tīklu"
-
-#~ msgid "Wi-Fi Settings"
-#~ msgstr "Wi-Fi iestatījumi"
-
-#, javascript-format
-#~ msgid "%s Not Connected"
-#~ msgstr "%s nav savienots"
-
-#~ msgid "connecting…"
-#~ msgstr "savienojas…"
-
-#~ msgid "authentication required"
-#~ msgstr "nepieciešama autentifikācija"
-
-#~ msgid "connection failed"
-#~ msgstr "savienojums neizdevās"
-
-#~ msgid "VPN Off"
-#~ msgstr "VPN ir izslēgts"
-
-#, javascript-format
-#~ msgid "%s Wi-Fi Connection"
-#~ msgid_plural "%s Wi-Fi Connections"
-#~ msgstr[0] "%s Wi-Fi savienojums"
-#~ msgstr[1] "%s Wi-Fi savienojumi"
-#~ msgstr[2] "%s Wi-Fi savienojumu"
-
-#~ msgid "Night Light Disabled"
-#~ msgstr "Nakts gaisma ir izslēgta"
-
-#~ msgid "Resume"
-#~ msgstr "Turpināt"
-
-#~ msgid "Disable Until Tomorrow"
-#~ msgstr "Izslēgt līdz rītdienai"
-
-#~ msgid "Fully Charged"
-#~ msgstr "Pilnībā uzlādēta"
-
-#~ msgid "Not Charging"
-#~ msgstr "Nelādējas"
-
-#~ msgid "Estimating…"
-#~ msgstr "Novērtē…"
-
-#, javascript-format
-#~ msgid "%d∶%02d Remaining (%d %%)"
-#~ msgstr "Atlicis %d.%02d (%d %%)"
-
-#, javascript-format
-#~ msgid "%d∶%02d Until Full (%d %%)"
-#~ msgstr "Līdz pilnai %d.%02d (%d %%)"
-
-#~ msgid "Screen is Being Shared"
-#~ msgstr "Ekrāns tiek koplietots"
-
-#~ msgid "Turn off"
-#~ msgstr "Izslēgt"
-
-#~ msgid "Lock"
-#~ msgstr "Bloķēt"
-
-#~ msgid "Power Off / Log Out"
-#~ msgstr "Izslēgt / izrakstīties"
-
-#~ msgid "Remove from Favorites"
-#~ msgstr "Izņemt no izlases"
-
-#~ msgid "Add to Favorites"
-#~ msgstr "Pievienot izlasei"
-
-#~ msgid "Author"
-#~ msgstr "Autors"
-
-#~ msgid "Warning"
-#~ msgstr "Brīdinājums"
-
-#~ msgid ""
-#~ "Extensions can cause system issues, including performance problems. If "
-#~ "you encounter problems with your system, it is recommended to disable all "
-#~ "extensions."
-#~ msgstr ""
-#~ "Paplašinājumi var radīt problēmas, piemēram, ar veiktspēju. Ja jūsu "
-#~ "sistēmā rodas problēmas, vēlams izslēgt visus paplašinājumus."
-
-#~ msgid "Failed to connect to GNOME Shell"
-#~ msgstr "Neizdevās savienoties ar GNOME čaulu"
-
-#~ msgid "Enable introspection API"
-#~ msgstr "Ieslēgt introspekcijas API"
-
-#~ msgid ""
-#~ "Enables a D-Bus API that allows to introspect the application state of "
-#~ "the shell."
-#~ msgstr "Ieslēdz D-Bus API, kas ļauj izpētīt lietotnes stāvokli."
-
-#~ msgid "Minimize"
-#~ msgstr "Minimizēt"
-
-#~ msgid "Unmaximize"
-#~ msgstr "Atjaunot"
-
-#~ msgid "App Picker View"
-#~ msgstr "Lietotņu izvēles skats"
-
-#~ msgid "Index of the currently selected view in the application picker."
-#~ msgstr "Pašlaik izvēlētā skata rādītājs lietotņu izvēlē."
-
-#~ msgid "Frequently used applications will appear here"
-#~ msgstr "Šeit parādīsies biežāk izmantotās lietotnes"
-
-#~ msgid "Frequent"
-#~ msgstr "Biežāk izmantotās"
-
-#~ msgid "All"
-#~ msgstr "Visas"
-
-#~ msgctxt "calendar heading"
-#~ msgid "%A, %B %-d"
-#~ msgstr "%A, %-d. %B"
-
-#~ msgctxt "calendar heading"
-#~ msgid "%A, %B %-d, %Y"
-#~ msgstr "%A, %-d. %B, %Y."
-
-#~ msgid "On"
-#~ msgstr "Ieslēgts"
-
-#~ msgid "Copy Error"
-#~ msgstr "Kopēšanas kļūda"
-
-#~ msgid "Browse in Software"
-#~ msgstr "Pārlūkot “Programmatūrā”"
-
-#~ msgid "Next"
-#~ msgstr "Nākamais"
-
-#~ msgctxt "button"
-#~ msgid "Sign In"
-#~ msgstr "Ierakstīties"
-
-#~ msgid "Password:"
-#~ msgstr "Parole:"
-
-#~ msgid "Type again:"
-#~ msgstr "Ierakstiet vēlreiz:"
-
-#~ msgid "Password: "
-#~ msgstr "Parole: "
-
-#~ msgid "Authentication required by wireless network"
-#~ msgstr "Bezvadu tīkls pieprasa autentifikāciju"
-
-#~ msgid "Mobile broadband network password"
-#~ msgstr "Mobilās platjoslas tīkla parole"
-
-#~ msgid "%A, %B %d"
-#~ msgstr "%A, %d. %B"
-
-#~ msgid "%d new message"
-#~ msgid_plural "%d new messages"
-#~ msgstr[0] "%d jauns ziņojums"
-#~ msgstr[1] "%d jauni ziņojumi"
-#~ msgstr[2] "%d jaunu ziņojumu"
-
-#~ msgid "Account Settings"
-#~ msgstr "Konta iestatījumi"
-
-#~ msgid "Orientation Lock"
-#~ msgstr "Orientācijas slēdzis"
-
-#~ msgid ""
-#~ "Keybinding that pauses and resumes all running tweens, for debugging "
-#~ "purposes"
-#~ msgstr ""
-#~ "Taustiņu sasaiste, kas pauzē un turpina visus tvīnus (tweens) "
-#~ "atkļūdošanas nolūkiem"
-
-#~ msgid "Which keyboard to use"
-#~ msgstr "Kuru tastatūru izmantot"
-
-#~ msgid "The type of keyboard to use."
-#~ msgstr "Izmantojamās tastatūras tips."
-
-#~ msgid "network-workgroup"
-#~ msgstr "network-workgroup"
-
-#~ msgid "toggle-switch-us"
-#~ msgstr "toggle-switch-intl"
-
-#~ msgid "There was an error loading the preferences dialog for %s:"
-#~ msgstr "Ielādējot %s iestatījumu dialogu, gadījās kļūda:"
-
-#~ msgid "%s all day."
-#~ msgstr "%s visu dienu."
-
-#~ msgid "%s, then %s later."
-#~ msgstr "%s, pēc tam %s."
-
-#~ msgid "%s, then %s, followed by %s later."
-#~ msgstr "%s, pēc tam %s, vēl pēc tam %s."
-
-#~ msgid "Feels like %s."
-#~ msgstr "Komforta temperatūra %s."
-
