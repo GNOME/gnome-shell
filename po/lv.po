@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
 "POT-Creation-Date: 2026-12-17 21:23+0000\n"
-"PO-Revision-Date: 2026-12-28 17:30+0200\n"
+"PO-Revision-Date: 2026-12-28 23:30+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
@@ -573,7 +573,7 @@ msgstr "Gatavs"
 #: js/gdm/conflictingSessionDialog.js:50
 #, javascript-format
 msgid "Remote login is not possible because a remote session is already running for %s. To login remotely, you must log out from the remote session or force stop it."
-msgstr "Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas attālā sesija. Lai pierakstītos attāli, ir jāizrakstās no attālās sesijas vai tā piespiedu kārtā jāaptur."
+msgstr "Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas attālā sesija. Lai pierakstītos attālināti, ir jāizrakstās no attālās sesijas vai tā piespiedu kārtā jāaptur."
 
 #. Translators: is running for <username>
 #: js/gdm/conflictingSessionDialog.js:53
@@ -585,7 +585,7 @@ msgstr "Pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas attāl�
 #: js/gdm/conflictingSessionDialog.js:56
 #, javascript-format
 msgid "Remote login is not possible because a local session is already running for %s. To login remotely, you must log out from the local session or force stop it."
-msgstr "Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas lokālā sesija. Lai pierakstītos attāli, ir jāizrakstās no lokālās sesijas vai tā piespiedu kārtā jāaptur."
+msgstr "Attālā pierakstīšanās nav iespējama, jo lietotājam %s jau darbojas lokālā sesija. Lai pierakstītos attālināti, ir jāizrakstās no lokālās sesijas vai tā piespiedu kārtā jāaptur."
 
 #. Translators: is running for <username>
 #: js/gdm/conflictingSessionDialog.js:59
