@@ -21,21 +21,22 @@
 # Liu Tao <lyuutau@outlook.com>, 2021.
 # Nanling <neithern@outlook.com>, 2023.
 # lumingzh <lumingzh@qq.com>, 2022-2026.
+# Clover Yan <i@cloveryan.com>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-shell master\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-08-02 12:05+0000\n"
-"PO-Revision-Date: 2026-08-03 08:40+0800\n"
-"Last-Translator: lumingzh <lumingzh@qq.com>\n"
+"POT-Creation-Date: 2026-12-17 21:23+0000\n"
+"PO-Revision-Date: 2026-12-28 15:21+0800\n"
+"Last-Translator: Clover Yan <i@cloveryan.com>\n"
 "Language-Team: Chinese (China) <i18n-zh@googlegroups.com>\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Gtranslator 50.0\n"
+"X-Generator: Gtranslator 51.0\n"
 "X-DL-Team: zh_CN\n"
 "X-DL-Module: gnome-shell\n"
 "X-DL-Branch: main\n"
@@ -119,7 +120,7 @@ msgid "Open new window of pinned app 9"
 msgstr "为固定应用 9 打开新窗口"
 
 #. Translators: name of the folder under ~/Pictures for screenshots.
-#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2694
+#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2692
 msgid "Screenshots"
 msgstr "截图"
 
@@ -144,7 +145,7 @@ msgid "Record a screencast interactively"
 msgstr "交互式录屏"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1328
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "系统"
 
@@ -591,33 +592,33 @@ msgstr "错误详情"
 msgid "Copy Error"
 msgstr "复制错误"
 
-#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1427
+#: js/gdm/authPrompt.js:63 js/misc/timeLimitsManager.js:1443
 msgid "Screen Time Limit Reached"
 msgstr "已达到屏幕时间限制"
 
-#: js/gdm/authPrompt.js:67
+#: js/gdm/authPrompt.js:69
 msgid ""
 "Daily limit for screen time on this device has been reached. Resume tomorrow."
 msgstr "此设备已达到每日屏幕使用时间的限制。请明天继续。"
 
 #. Translators: this is for ignoring a screen time limit for parental controls
-#: js/gdm/authPrompt.js:75
+#: js/gdm/authPrompt.js:77
 msgid "Ignore"
 msgstr "忽略"
 
-#: js/gdm/authPrompt.js:269
+#: js/gdm/authPrompt.js:312
 msgid "Back"
 msgstr "返回"
 
-#: js/gdm/authPrompt.js:366
+#: js/gdm/authPrompt.js:409
 msgid "Submit"
 msgstr "提交"
 
-#: js/gdm/authPrompt.js:533 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:575 js/gdm/authServicesLegacy.js:35
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
-#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:349
+#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:347
 #: subprojects/extensions-tool/src/command-upload.c:252
 msgid "Password"
 msgstr "密码"
@@ -634,46 +635,46 @@ msgstr "插入安全密钥"
 msgid "Unlock with fingerprint"
 msgstr "使用指纹解锁"
 
-#: js/gdm/authServicesLegacy.js:31
+#: js/gdm/authServicesLegacy.js:41
 msgid "Smartcard"
 msgstr "智能卡"
 
-#: js/gdm/authServicesLegacy.js:37
+#: js/gdm/authServicesLegacy.js:47
 msgid "Fingerprint"
 msgstr "指纹"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/authServicesLegacy.js:194
+#: js/gdm/authServicesLegacy.js:219
 msgid "(or swipe finger across reader)"
 msgstr "（或将手指划过指纹读取器）"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/authServicesLegacy.js:197
+#: js/gdm/authServicesLegacy.js:222
 msgid "(or place finger on reader)"
 msgstr "（或将手指置于指纹读取器上）"
 
-#: js/gdm/authServicesSSSDSwitchable.js:467
+#: js/gdm/authServicesSSSDSwitchable.js:478
 msgid "Insert Smartcard"
 msgstr "插入智能卡"
 
-#: js/gdm/authServicesSSSDSwitchable.js:468
+#: js/gdm/authServicesSSSDSwitchable.js:479
 msgid "Select Identity"
 msgstr "选择身份"
 
-#: js/gdm/authServicesSSSDSwitchable.js:507
+#: js/gdm/authServicesSSSDSwitchable.js:533
 msgid "Organization"
 msgstr "组织"
 
-#: js/gdm/authServicesSSSDSwitchable.js:534
+#: js/gdm/authServicesSSSDSwitchable.js:560
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
 "access your account."
 msgstr "您还剩 %d 次尝试机会。如果通行密钥被锁定，您可能无法访问您的账户。"
 
-#: js/gdm/authServicesSSSDSwitchable.js:561 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:587 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "完成"
 
@@ -728,11 +729,11 @@ msgid ""
 "data loss"
 msgstr "强行停止将退出任何正在运行的应用和进程，可能会导致数据丢失"
 
-#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:191
-#: js/ui/audioDeviceSelection.js:60 js/ui/components/networkAgent.js:114
-#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:402
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:399
-#: js/ui/shellMountOperation.js:409
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
+#: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
+#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
+#: js/ui/extensionDownloader.js:306 js/ui/shellMountOperation.js:397
+#: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "取消"
 
@@ -740,52 +741,56 @@ msgstr "取消"
 msgid "Force Stop"
 msgstr "强行停止"
 
-#: js/gdm/loginDialog.js:53 js/gdm/loginDialog.js:534 js/ui/unlockDialog.js:679
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:537 js/ui/unlockDialog.js:772
 msgid "Login Options"
 msgstr "登录选项"
 
-#: js/gdm/loginDialog.js:54
+#: js/gdm/loginDialog.js:53
 msgid "Session Type"
 msgstr "会话类型"
 
-#: js/gdm/loginDialog.js:332 js/ui/status/accessibility.js:35
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
 msgstr "无障碍"
 
-#: js/gdm/loginDialog.js:450
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "未列出？"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1100
+#: js/gdm/loginDialog.js:1122
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "（如 user 或 %s）"
 
-#: js/gdm/loginDialog.js:1107 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1129 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "用户名"
 
-#: js/gdm/loginDialog.js:1171
+#: js/gdm/loginDialog.js:1194
 msgid "Login Attempt Timed Out"
 msgstr "登录超时"
 
-#: js/gdm/loginDialog.js:1172
+#: js/gdm/loginDialog.js:1195
 msgid "Login took too long, please try again"
 msgstr "登录时间过长，请重试"
 
-#: js/gdm/loginDialog.js:1534
+#: js/gdm/loginDialog.js:1558
 msgid "Login Window"
 msgstr "登录窗口"
 
-#: js/gdm/userVerifier.js:306
+#: js/gdm/userVerifier.js:194
+msgid "User verifier connection closed unexpectedly"
+msgstr "用户身份验证服务连接意外关闭"
+
+#: js/gdm/userVerifier.js:343
 msgid "Authentication error"
 msgstr "认证出错"
 
-#: js/gdm/webLogin.js:63
+#: js/gdm/webLogin.js:104
 msgid "Login code: "
 msgstr "登录授权码："
 
@@ -948,7 +953,7 @@ msgid "Break in %d second"
 msgid_plural "Break in %d seconds"
 msgstr[0] "将在 %d 后开始休息"
 
-#: js/misc/brightnessManager.js:292 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:205 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "亮度"
 
@@ -1046,31 +1051,31 @@ msgctxt "search-result"
 msgid "Lock Screen Rotation"
 msgstr "锁定屏幕旋转"
 
-#: js/misc/timeLimitsManager.js:468
+#: js/misc/timeLimitsManager.js:473
 msgid "GNOME needs to save screen time data"
 msgstr "GNOME 需要保存屏幕时间数据"
 
-#: js/misc/timeLimitsManager.js:1392
+#: js/misc/timeLimitsManager.js:1408
 msgid "Screen Time Limit is almost up"
 msgstr "屏幕使用时间即将用尽"
 
-#: js/misc/timeLimitsManager.js:1394
+#: js/misc/timeLimitsManager.js:1410
 #, javascript-format
 msgid "The computer will lock in %d second."
 msgid_plural "The computer will lock in %d seconds."
 msgstr[0] "计算机将在 %d 秒后锁定。"
 
-#: js/misc/timeLimitsManager.js:1402
+#: js/misc/timeLimitsManager.js:1418
 #, javascript-format
 msgid "Screen Time Limit in %d Minute"
 msgid_plural "Screen Time Limit in %d Minutes"
 msgstr[0] "%d 分钟后达到屏幕时间限制"
 
-#: js/misc/timeLimitsManager.js:1406
+#: js/misc/timeLimitsManager.js:1422
 msgid "Your screen time limit is approaching"
 msgstr "即将达到您的屏幕时间限制"
 
-#: js/misc/timeLimitsManager.js:1428
+#: js/misc/timeLimitsManager.js:1444
 msgid "It’s time to stop using the device"
 msgstr "是时候停止使用该设备了"
 
@@ -1227,15 +1232,15 @@ msgstr "允许"
 msgid "App grid"
 msgstr "应用网格"
 
-#: js/ui/appDisplay.js:1737
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
 msgstr "未命名文件夹"
 
-#: js/ui/appDisplay.js:2564
+#: js/ui/appDisplay.js:2561
 msgid "Folder name"
 msgstr "文件夹名称"
 
-#: js/ui/appDisplay.js:2587
+#: js/ui/appDisplay.js:2584
 msgid "Edit folder name"
 msgstr "编辑文件夹名称"
 
@@ -1249,7 +1254,7 @@ msgstr "%s 已固定到快捷栏"
 msgid "%s Unpinned From Dash"
 msgstr "%s 已从快捷栏移除"
 
-#: js/ui/appFavorites.js:149 js/ui/main.js:304
+#: js/ui/appFavorites.js:149 js/ui/main.js:352
 msgid "Undo"
 msgstr "撤消"
 
@@ -1286,23 +1291,23 @@ msgstr "使用集成显卡启动"
 msgid "Launch Using Discrete Graphics Card"
 msgstr "使用独立显卡启动"
 
-#: js/ui/audioDeviceSelection.js:46
+#: js/ui/audioDeviceSelection.js:47
 msgid "Select Audio Device"
 msgstr "选择声音设备"
 
-#: js/ui/audioDeviceSelection.js:67 js/ui/status/volume.js:81
+#: js/ui/audioDeviceSelection.js:68 js/ui/status/volume.js:81
 msgid "Sound Settings"
 msgstr "声音设置"
 
-#: js/ui/audioDeviceSelection.js:75
+#: js/ui/audioDeviceSelection.js:76
 msgid "Headphones"
 msgstr "耳机"
 
-#: js/ui/audioDeviceSelection.js:77
+#: js/ui/audioDeviceSelection.js:78
 msgid "Headset"
 msgstr "耳麦"
 
-#: js/ui/audioDeviceSelection.js:79 js/ui/status/volume.js:372
+#: js/ui/audioDeviceSelection.js:80 js/ui/status/volume.js:372
 msgid "Microphone"
 msgstr "麦克风"
 
@@ -1376,7 +1381,7 @@ msgstr "六"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
 #.
-#: js/ui/calendar.js:425
+#: js/ui/calendar.js:431
 msgid "%OB"
 msgstr "%OB"
 
@@ -1389,7 +1394,7 @@ msgstr "%OB"
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
 #.
-#: js/ui/calendar.js:435
+#: js/ui/calendar.js:441
 msgid "%OB %Y"
 msgstr "%Y %OB"
 
@@ -1444,19 +1449,19 @@ msgstr "强制退出"
 msgid "Wait"
 msgstr "等待"
 
-#: js/ui/components/automountManager.js:82
+#: js/ui/components/automountManager.js:87
 msgid "External drive connected"
 msgstr "外部驱动器已连接"
 
-#: js/ui/components/automountManager.js:95
+#: js/ui/components/automountManager.js:100
 msgid "External drive disconnected"
 msgstr "外部驱动器已断开"
 
-#: js/ui/components/automountManager.js:209
+#: js/ui/components/automountManager.js:214
 msgid "Unable to unlock volume"
 msgstr "无法解锁卷"
 
-#: js/ui/components/automountManager.js:210
+#: js/ui/components/automountManager.js:215
 msgid "The installed udisks version does not support the PIM setting"
 msgstr "安装的 udisks 版本不支持 PIM 设置"
 
@@ -1481,7 +1486,7 @@ msgid ""
 msgstr "此外，您也可以通过按下路由器的“WPS”按钮来连接"
 
 #: js/ui/components/networkAgent.js:108 js/ui/status/bluetooth.js:245
-#: js/ui/status/network.js:360 js/ui/status/network.js:444
+#: js/ui/status/network.js:361 js/ui/status/network.js:445
 msgid "Connect"
 msgstr "连接"
 
@@ -1564,11 +1569,11 @@ msgstr "认证"
 #. * requested authentication was not gained; this can happen
 #. * because of an authentication error (like invalid password),
 #. * for instance.
-#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:432
+#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:430
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "抱歉，认证失败。请重试。"
 
-#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:408
+#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:411
 msgid "Windows"
 msgstr "窗口"
 
@@ -1578,7 +1583,7 @@ msgstr "显示应用"
 
 #. Translators: this is the name of the dock/favorites area on
 #. the bottom of the overview
-#: js/ui/dash.js:400
+#: js/ui/dash.js:401
 msgid "Dash"
 msgstr "Dash"
 
@@ -1638,183 +1643,183 @@ msgstr "%-m月%-d日"
 msgid "No Events"
 msgstr "无事件"
 
-#: js/ui/dateMenu.js:412
+#: js/ui/dateMenu.js:411
 msgid "Add World Clocks…"
 msgstr "添加世界时钟…"
 
-#: js/ui/dateMenu.js:413
+#: js/ui/dateMenu.js:412
 msgid "World Clocks"
 msgstr "世界时钟"
 
-#: js/ui/dateMenu.js:704
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "正在载入…"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "在线以获取天气信息"
 
-#: js/ui/dateMenu.js:716
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "天气信息不可用"
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "天气"
 
-#: js/ui/dateMenu.js:728
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "选择天气位置…"
 
-#: js/ui/endSessionDialog.js:46
+#: js/ui/endSessionDialog.js:47
 #, javascript-format
 msgctxt "title"
 msgid "Log Out %s"
 msgstr "登出 %s"
 
-#: js/ui/endSessionDialog.js:47
+#: js/ui/endSessionDialog.js:48
 msgctxt "title"
 msgid "Log Out"
 msgstr "登出"
 
-#: js/ui/endSessionDialog.js:50
+#: js/ui/endSessionDialog.js:51
 #, javascript-format
 msgid "%s will be logged out automatically in %d second"
 msgid_plural "%s will be logged out automatically in %d seconds"
 msgstr[0] "%s 将在 %d 秒后自动登出"
 
-#: js/ui/endSessionDialog.js:56
+#: js/ui/endSessionDialog.js:57
 #, javascript-format
 msgid "You will be logged out automatically in %d second"
 msgid_plural "You will be logged out automatically in %d seconds"
 msgstr[0] "您将在 %d 秒后自动登出"
 
-#: js/ui/endSessionDialog.js:63
+#: js/ui/endSessionDialog.js:64
 msgctxt "button"
 msgid "Log Out"
 msgstr "登出"
 
-#: js/ui/endSessionDialog.js:69 js/ui/status/system.js:180
+#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:180
 msgctxt "title"
 msgid "Power Off"
 msgstr "关机"
 
-#: js/ui/endSessionDialog.js:70
+#: js/ui/endSessionDialog.js:71
 msgctxt "title"
 msgid "Install Updates & Power Off"
 msgstr "安装更新并关机"
 
-#: js/ui/endSessionDialog.js:73
+#: js/ui/endSessionDialog.js:74
 #, javascript-format
 msgid "The system will power off automatically in %d second"
 msgid_plural "The system will power off automatically in %d seconds"
 msgstr[0] "系统将在 %d 秒后自动关机"
 
-#: js/ui/endSessionDialog.js:77 js/ui/endSessionDialog.js:96
+#: js/ui/endSessionDialog.js:78 js/ui/endSessionDialog.js:97
 msgctxt "checkbox"
 msgid "Install pending software updates"
 msgstr "安装挂起的软件更新"
 
-#: js/ui/endSessionDialog.js:81
+#: js/ui/endSessionDialog.js:82
 msgctxt "button"
 msgid "Power Off"
 msgstr "关机"
 
-#: js/ui/endSessionDialog.js:88
+#: js/ui/endSessionDialog.js:89
 msgctxt "title"
 msgid "Restart"
 msgstr "重启"
 
-#: js/ui/endSessionDialog.js:89
+#: js/ui/endSessionDialog.js:90
 msgctxt "title"
 msgid "Install Updates & Restart"
 msgstr "安装更新并重启"
 
-#: js/ui/endSessionDialog.js:92
+#: js/ui/endSessionDialog.js:93
 #, javascript-format
 msgid "The system will restart automatically in %d second"
 msgid_plural "The system will restart automatically in %d seconds"
 msgstr[0] "系统将在 %d 秒后自动重启"
 
-#: js/ui/endSessionDialog.js:100
+#: js/ui/endSessionDialog.js:101
 msgctxt "button"
 msgid "Restart"
 msgstr "重启"
 
-#: js/ui/endSessionDialog.js:108
+#: js/ui/endSessionDialog.js:109
 msgctxt "title"
 msgid "Restart & Install Updates"
 msgstr "重启并安装更新"
 
-#: js/ui/endSessionDialog.js:111
+#: js/ui/endSessionDialog.js:112
 #, javascript-format
 msgid "The system will automatically restart and install updates in %d second"
 msgid_plural ""
 "The system will automatically restart and install updates in %d seconds"
 msgstr[0] "系统将在 %d 秒后自动重启并安装更新"
 
-#: js/ui/endSessionDialog.js:118
+#: js/ui/endSessionDialog.js:119
 msgctxt "button"
 msgid "Restart & Install"
 msgstr "重启并安装"
 
-#: js/ui/endSessionDialog.js:120
+#: js/ui/endSessionDialog.js:121
 msgctxt "button"
 msgid "Install & Power Off"
 msgstr "安装并关机"
 
-#: js/ui/endSessionDialog.js:121
+#: js/ui/endSessionDialog.js:122
 msgctxt "checkbox"
 msgid "Power off after updates are installed"
 msgstr "安装更新后关机"
 
-#: js/ui/endSessionDialog.js:262
+#: js/ui/endSessionDialog.js:263
 msgid "Low battery power: please plug in before installing updates"
 msgstr "电池电量低：请在安装更新前插入电源"
 
-#: js/ui/endSessionDialog.js:271
+#: js/ui/endSessionDialog.js:272
 msgid "Some applications are busy or have unsaved work"
 msgstr "有些应用程序正忙或有未保存的工作"
 
-#: js/ui/endSessionDialog.js:276
+#: js/ui/endSessionDialog.js:277
 msgid "Other users are logged in"
 msgstr "有其他用户登录"
 
-#: js/ui/endSessionDialog.js:432
+#: js/ui/endSessionDialog.js:436
 msgctxt "button"
 msgid "Boot Options"
 msgstr "启动选项"
 
 #. Translators: Remote here refers to a remote session, like a ssh login
-#: js/ui/endSessionDialog.js:637
+#: js/ui/endSessionDialog.js:641
 #, javascript-format
 msgid "%s (remote)"
 msgstr "%s（远程）"
 
 #. Translators: Console here refers to a tty like a VT console
-#: js/ui/endSessionDialog.js:640
+#: js/ui/endSessionDialog.js:644
 #, javascript-format
 msgid "%s (console)"
 msgstr "%s（控制台）"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:310
 msgid "Install"
 msgstr "安装"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:316
 msgid "Install Extension"
 msgstr "安装扩展"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:317
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
 msgstr "从 extensions.gnome.org 下载并安装“%s”？"
 
-#: js/ui/extensionSystem.js:354
+#: js/ui/extensionSystem.js:356
 msgid "Extension Updates Available"
 msgstr "扩展更新可用"
 
-#: js/ui/extensionSystem.js:355
+#: js/ui/extensionSystem.js:357
 msgid "Extension updates are ready to be installed"
 msgstr "扩展更新已做好安装准备"
 
@@ -1886,7 +1891,7 @@ msgstr "保持开启"
 msgid "Turn On"
 msgstr "开启"
 
-#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:455
+#: js/ui/kbdA11yDialog.js:67 js/ui/status/network.js:456
 msgid "Turn Off"
 msgstr "关闭"
 
@@ -1952,19 +1957,11 @@ msgstr "查看源"
 msgid "Web Page"
 msgstr "网页"
 
-#: js/ui/main.js:300
-msgid "System was put in unsafe mode"
-msgstr "系统已置于不安全模式"
-
-#: js/ui/main.js:301
-msgid "Apps now have unrestricted access"
-msgstr "应用现在可以不受限制地访问"
-
-#: js/ui/main.js:362
+#: js/ui/main.js:309
 msgid "Logged in as a privileged user"
 msgstr "以特权用户身份登录"
 
-#: js/ui/main.js:363
+#: js/ui/main.js:310
 msgid ""
 "Running a session as a privileged user should be avoided for security "
 "reasons. If possible, you should log in as a normal user."
@@ -1972,17 +1969,25 @@ msgstr ""
 "出于安全原因，应避免以特权用户身份运行会话。如有可能，你应该以正常用户身份登"
 "录。"
 
-#: js/ui/main.js:411
+#: js/ui/main.js:348
+msgid "System was put in unsafe mode"
+msgstr "系统已置于不安全模式"
+
+#: js/ui/main.js:349
+msgid "Apps now have unrestricted access"
+msgstr "应用现在可以不受限制地访问"
+
+#: js/ui/main.js:403
 msgid "Screen Lock disabled"
 msgstr "屏幕锁定已禁用"
 
-#: js/ui/main.js:412
+#: js/ui/main.js:404
 msgid "Screen Locking requires the GNOME display manager"
 msgstr "屏幕锁定需要 GNOME 显示管理器"
 
 #. Translators: this is the string displayed in the header when a message
 #. source doesn't have a name
-#: js/ui/messageList.js:405
+#: js/ui/messageList.js:407
 msgid "Unknown App"
 msgstr "未知应用"
 
@@ -2002,11 +2007,11 @@ msgstr "未知标题"
 #. in the search entry when no search is
 #. active; it should not exceed ~30
 #. characters.
-#: js/ui/overviewControls.js:331
+#: js/ui/overviewControls.js:332
 msgid "Type to search"
 msgstr "输入以搜索"
 
-#: js/ui/overviewControls.js:396
+#: js/ui/overviewControls.js:399
 msgid "Apps"
 msgstr "应用"
 
@@ -2075,15 +2080,15 @@ msgstr "顶栏"
 msgid "Open menu"
 msgstr "打开菜单"
 
-#: js/ui/runDialog.js:74
+#: js/ui/runDialog.js:69
 msgid "Run a Command"
 msgstr "运行一个命令"
 
-#: js/ui/runDialog.js:93
+#: js/ui/runDialog.js:88
 msgid "Press ESC to close"
 msgstr "按 Esc 以关闭"
 
-#: js/ui/screenShield.js:226
+#: js/ui/screenShield.js:230
 msgid "GNOME needs to lock the screen"
 msgstr "GNOME 需要锁定屏幕"
 
@@ -2092,130 +2097,130 @@ msgstr "GNOME 需要锁定屏幕"
 msgid "Screen Capture"
 msgstr "屏幕捕获"
 
-#: js/ui/screenshot.js:1690
+#: js/ui/screenshot.js:1683
 msgid "Selection"
 msgstr "选区"
 
-#: js/ui/screenshot.js:1700
+#: js/ui/screenshot.js:1693
 msgid "Area Selection"
 msgstr "选择区域"
 
-#: js/ui/screenshot.js:1705
+#: js/ui/screenshot.js:1698
 msgid "Screen"
 msgstr "屏幕"
 
-#: js/ui/screenshot.js:1715
+#: js/ui/screenshot.js:1708
 msgid "Screen Selection"
 msgstr "选择屏幕"
 
-#: js/ui/screenshot.js:1720
+#: js/ui/screenshot.js:1713
 msgid "Window"
 msgstr "窗口"
 
-#: js/ui/screenshot.js:1730
+#: js/ui/screenshot.js:1723
 msgid "Window Selection"
 msgstr "选择窗口"
 
-#: js/ui/screenshot.js:1755 js/ui/status/system.js:117
+#: js/ui/screenshot.js:1748 js/ui/status/system.js:117
 msgid "Take Screenshot"
 msgstr "截图"
 
-#: js/ui/screenshot.js:1771
+#: js/ui/screenshot.js:1764
 msgid "Record Screen"
 msgstr "录制屏幕"
 
 #. Translators: since this string refers to an action,
 #. it needs to be phrased as a verb.
-#: js/ui/screenshot.js:1788
+#: js/ui/screenshot.js:1781
 msgid "Capture"
 msgstr "捕获"
 
-#: js/ui/screenshot.js:1810
+#: js/ui/screenshot.js:1803
 msgid "Show Pointer"
 msgstr "显示指针"
 
 #. Translators: this is the folder where recorded
 #. screencasts are stored.
-#: js/ui/screenshot.js:2443
+#: js/ui/screenshot.js:2436
 msgid "Screencasts"
 msgstr "录屏"
 
 #. Translators: this is a filename used for screencast
 #. * recording, where "%d" and "%t" date and time, e.g.
 #. * "Screencast From 07-17-2013 10:00:46 PM"
-#: js/ui/screenshot.js:2448
+#: js/ui/screenshot.js:2441
 #, no-c-format
 msgid "Screencast From %d %t"
 msgstr "录屏 %d %t"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2494
+#: js/ui/screenshot.js:2487
 msgid "Screencast Recorded"
 msgstr "屏幕已录制"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2507
+#: js/ui/screenshot.js:2500
 msgid "Screencast Failed to Start"
 msgstr "录屏启动失败"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2513
+#: js/ui/screenshot.js:2506
 msgid "Screencast Failed: Out of Disk Space"
 msgstr "录屏失败：磁盘空间不足"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
-#: js/ui/screenshot.js:2519
+#: js/ui/screenshot.js:2512
 msgid "Screencast Failed, Please Try Again"
 msgstr "录屏失败，请重试"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2522
+#: js/ui/screenshot.js:2515
 msgid "Screencast Failed"
 msgstr "录屏失败"
 
 #. Translators: notification body when a screencast was recorded.
-#: js/ui/screenshot.js:2535
+#: js/ui/screenshot.js:2528
 msgid "Click here to view the video"
 msgstr "点击这里查看该视频"
 
 #. Translators: button on the screencast notification.
 #. Translators: button on the screenshot notification.
-#: js/ui/screenshot.js:2543 js/ui/screenshot.js:2761
+#: js/ui/screenshot.js:2536 js/ui/screenshot.js:2759
 msgid "Show in Files"
 msgstr "显示文件"
 
 #. Translators: this is the name of the file that the screenshot is
 #. saved to. The placeholder is a timestamp, e.g. "2017-05-21 12-24-03".
-#: js/ui/screenshot.js:2707
+#: js/ui/screenshot.js:2705
 #, javascript-format
 msgid "Screenshot From %s"
 msgstr "截图 %s"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2751
+#: js/ui/screenshot.js:2749
 msgid "Screenshot Captured"
 msgstr "已获取截图"
 
 #. Translators: notification body when a screenshot was captured.
-#: js/ui/screenshot.js:2753
+#: js/ui/screenshot.js:2751
 msgid "You can paste the image from the clipboard"
 msgstr "您可以从剪贴板粘贴该图像"
 
-#: js/ui/screenshot.js:2812 js/ui/screenshot.js:2975
+#: js/ui/screenshot.js:2810 js/ui/screenshot.js:2973
 msgid "Screenshot taken"
 msgstr "已获取屏幕截图"
 
-#: js/ui/search.js:887
+#: js/ui/search.js:874
 msgid "Searching"
 msgstr "正在搜索"
 
-#: js/ui/search.js:890
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "无结果"
 
-#: js/ui/search.js:1026
+#: js/ui/search.js:1014
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2245,50 +2250,50 @@ msgstr "隐藏文本"
 msgid "Caps lock is on"
 msgstr "大写锁定已开启"
 
-#: js/ui/shellMountOperation.js:303
+#: js/ui/shellMountOperation.js:301
 msgid "Hidden Volume"
 msgstr "隐藏卷"
 
-#: js/ui/shellMountOperation.js:306
+#: js/ui/shellMountOperation.js:304
 msgid "Windows System Volume"
 msgstr "Windows 系统卷"
 
-#: js/ui/shellMountOperation.js:309
+#: js/ui/shellMountOperation.js:307
 msgid "Uses Keyfiles"
 msgstr "使用密钥文件"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:317
+#: js/ui/shellMountOperation.js:315
 #, javascript-format
 msgid ""
 "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
 msgstr "要解锁使用密钥文件的卷，请改用 <i>%s</i> 实用工具"
 
-#: js/ui/shellMountOperation.js:321
+#: js/ui/shellMountOperation.js:319
 msgid ""
 "You need an external utility like <i>Disks</i> to unlock a volume that uses "
 "keyfiles"
 msgstr "您需要像<i>磁盘</i>这样的外部实用程序来解锁使用密钥文件的卷"
 
-#: js/ui/shellMountOperation.js:329
+#: js/ui/shellMountOperation.js:327
 msgid "PIM Number"
 msgstr "PIM 号码"
 
-#: js/ui/shellMountOperation.js:388
+#: js/ui/shellMountOperation.js:386
 msgid "Remember Password"
 msgstr "记住密码"
 
-#: js/ui/shellMountOperation.js:403
+#: js/ui/shellMountOperation.js:401
 msgid "Unlock"
 msgstr "解锁"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:417
+#: js/ui/shellMountOperation.js:415
 #, javascript-format
 msgid "Open %s"
 msgstr "打开 %s"
 
-#: js/ui/shellMountOperation.js:453
+#: js/ui/shellMountOperation.js:451
 msgid "The PIM must be a number or empty"
 msgstr "PIM 必须是数字或留空"
 
@@ -2337,7 +2342,7 @@ msgstr "无障碍设置"
 msgid "Large Text"
 msgstr "大号文本"
 
-#: js/ui/status/autoRotate.js:14
+#: js/ui/status/autoRotate.js:12
 msgid "Auto Rotate"
 msgstr "自动旋转"
 
@@ -2380,26 +2385,26 @@ msgstr "低"
 msgid "High"
 msgstr "高"
 
-#: js/ui/status/backlight.js:158 js/ui/status/keyboard.js:877
+#: js/ui/status/backlight.js:156 js/ui/status/keyboard.js:877
 msgid "Keyboard"
 msgstr "键盘"
 
-#: js/ui/status/backlight.js:160
+#: js/ui/status/backlight.js:158
 msgid "Open keyboard brightness menu"
 msgstr "打开键盘亮度菜单"
 
-#: js/ui/status/bluetooth.js:245 js/ui/status/network.js:360
+#: js/ui/status/bluetooth.js:245 js/ui/status/network.js:361
 msgid "Disconnect"
 msgstr "断开连接"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:266 js/ui/status/network.js:354
+#: js/ui/status/bluetooth.js:266 js/ui/status/network.js:355
 #, javascript-format
 msgid "Disconnect %s"
 msgstr "断开与 %s 的连接"
 
 #. Translators: %s is a device name like "MyPhone"
-#: js/ui/status/bluetooth.js:268 js/ui/status/network.js:356
+#: js/ui/status/bluetooth.js:268 js/ui/status/network.js:357
 #, javascript-format
 msgid "Connect to %s"
 msgstr "连接至 %s"
@@ -2412,7 +2417,7 @@ msgstr "蓝牙"
 msgid "Open Bluetooth menu"
 msgstr "打开蓝牙菜单"
 
-#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1925
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "蓝牙设置"
 
@@ -2489,116 +2494,116 @@ msgstr "拒绝访问"
 msgid "Grant Access"
 msgstr "允许访问"
 
-#: js/ui/status/network.js:62
+#: js/ui/status/network.js:63
 msgid "<unknown>"
 msgstr "<未知>"
 
-#: js/ui/status/network.js:1060
+#: js/ui/status/network.js:1061
 msgid "Secure"
 msgstr "安全"
 
-#: js/ui/status/network.js:1060
+#: js/ui/status/network.js:1061
 msgid "Not secure"
 msgstr "不安全"
 
-#: js/ui/status/network.js:1061
+#: js/ui/status/network.js:1062
 #, javascript-format
 msgid "Signal strength %s%%"
 msgstr "信号强度 %s%%"
 
 #. translators: The first placeholder is the network name, the second and indication whether it is secure, and the last the signal strength indication
-#: js/ui/status/network.js:1063
+#: js/ui/status/network.js:1064
 #, javascript-format
 msgid "%s, %s, %s"
 msgstr "%s, %s, %s"
 
 #. Translators: %s is a network identifier
-#: js/ui/status/network.js:1166
+#: js/ui/status/network.js:1167
 #, javascript-format
 msgid "%s Hotspot"
 msgstr "%s 热点"
 
-#: js/ui/status/network.js:1447
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
 msgstr[0] "%d 台设备已连接"
 
-#: js/ui/status/network.js:1545 js/ui/status/network.js:1562
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1546
+#: js/ui/status/network.js:1556
 msgid "Open VPN menu"
 msgstr "打开 VPN 菜单"
 
-#: js/ui/status/network.js:1547
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "VPN 设置"
 
-#: js/ui/status/network.js:1807
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Wi–Fi"
 
-#: js/ui/status/network.js:1808
+#: js/ui/status/network.js:1819
 msgid "Open Wi–Fi menu"
 msgstr "打开 Wi–Fi 菜单"
 
-#: js/ui/status/network.js:1810
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "所有网络"
 
-#: js/ui/status/network.js:1907
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "有线连接"
 
-#: js/ui/status/network.js:1908
+#: js/ui/status/network.js:1932
 msgid "Open wired connections menu"
 msgstr "打开有线连接菜单"
 
-#: js/ui/status/network.js:1909
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "有线设置"
 
-#: js/ui/status/network.js:1923
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "蓝牙网络共享"
 
-#: js/ui/status/network.js:1924
+#: js/ui/status/network.js:1948
 msgid "Open Bluetooth tethers menu"
 msgstr "打开蓝牙网络共享菜单"
 
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1931
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "网络共享"
 
-#: js/ui/status/network.js:1944
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "移动设备连接"
 
-#: js/ui/status/network.js:1945
+#: js/ui/status/network.js:1969
 msgid "Open mobile connections menu"
 msgstr "打开移动设备连接菜单"
 
-#: js/ui/status/network.js:1947
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "移动宽带设置"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1956
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "移动设备"
 
-#: js/ui/status/network.js:1990
+#: js/ui/status/network.js:2014
 msgid "Sign in to Network"
 msgstr "登录网络"
 
-#: js/ui/status/network.js:2177
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "连接失败"
 
-#: js/ui/status/network.js:2178
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "网络连接激活失败"
 
@@ -2652,7 +2657,7 @@ msgstr "停止屏幕录制"
 msgid "Stop Screen Sharing"
 msgstr "停止屏幕共享"
 
-#: js/ui/status/rfkill.js:97
+#: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
 msgstr "飞行模式"
 
@@ -2676,11 +2681,11 @@ msgstr "关机…"
 msgid "Log Out…"
 msgstr "登出…"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:672
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:765
 msgid "Switch User…"
 msgstr "切换用户…"
 
-#: js/ui/status/system.js:248
+#: js/ui/status/system.js:246
 msgctxt "action"
 msgid "Lock Screen"
 msgstr "锁屏"
@@ -2779,27 +2784,27 @@ msgstr "解锁选项"
 
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:420
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%-m月%-d日 %A"
 
-#: js/ui/unlockDialog.js:435
+#: js/ui/unlockDialog.js:433
 msgid "Swipe up"
 msgstr "向上滑动"
 
-#: js/ui/unlockDialog.js:437
+#: js/ui/unlockDialog.js:435
 msgid "Click or press a key"
 msgstr "单击或按键"
 
-#: js/ui/unlockDialog.js:653
+#: js/ui/unlockDialog.js:746
 msgid "Unlock Window"
 msgstr "解锁窗口"
 
-#: js/ui/unlockDialog.js:667
+#: js/ui/unlockDialog.js:760
 msgid "Log in as another user"
 msgstr "以另一个用户身份登录"
 
-#: js/ui/unlockDialog.js:695
+#: js/ui/unlockDialog.js:788
 msgid "Background Authentication Methods"
 msgstr "后台认证方法"
 
@@ -2922,15 +2927,15 @@ msgstr "移至右边显示器"
 msgid "Close"
 msgstr "关闭"
 
-#: src/calendar-server/reminder-watcher.c:124
+#: src/calendar-server/reminder-watcher.c:130
 msgid "Reminders"
 msgstr "提醒"
 
-#: src/calendar-server/reminder-watcher.c:129
+#: src/calendar-server/reminder-watcher.c:135
 msgid "Snooze"
-msgstr "稍候提醒"
+msgstr "稍后提醒"
 
-#: src/calendar-server/reminder-watcher.c:130
+#: src/calendar-server/reminder-watcher.c:136
 msgid "Dismiss"
 msgstr "忽略"
 
@@ -2972,7 +2977,7 @@ msgstr "密码不匹配"
 msgid "Password cannot be blank"
 msgstr "密码不能为空"
 
-#: src/shell-polkit-authentication-agent.c:342
+#: src/shell-polkit-authentication-agent.c:347
 msgid "Authentication dialog was dismissed by the user"
 msgstr "认证对话框已被用户取消"
 
@@ -3713,9 +3718,6 @@ msgstr "系统声音"
 #, javascript-format
 #~ msgid "%s has been pinned to the dash."
 #~ msgstr "%s 已固定到快捷栏。"
-
-#~ msgid "Screencast ended unexpectedly"
-#~ msgstr "录屏意外结束"
 
 #~ msgctxt "title"
 #~ msgid "Restart & Install Upgrade"
