@@ -7,13 +7,14 @@
 # Aviary.pl <community-poland@mozilla.org>, 2009-2025.
 # Victoria Niedzielska <victorian@gnome.org>, 2026.
 # Marcel Mrówka <micro.mail88@gmail.com>, 2026.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: gnome-shell\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/gnome-shell/issues/\n"
-"POT-Creation-Date: 2026-08-25 11:16+0000\n"
-"PO-Revision-Date: 2026-08-23 20:10+0200\n"
+"POT-Creation-Date: 2026-12-16 08:37+0000\n"
+"PO-Revision-Date: 2026-12-14 18:49+0100\n"
 "Last-Translator: Marcel Mrówka <micro.mail88@gmail.com>\n"
 "Language-Team: Polish <https://l10n.gnome.org/teams/pl/>\n"
 "Language: pl\n"
@@ -22,6 +23,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
+"X-Generator: Gtranslator 51.0\n"
 
 #: data/50-gnome-shell-launchers.xml:6
 msgid "Launchers"
@@ -100,12 +102,11 @@ msgid "Open new window of pinned app 9"
 msgstr "Otwarcie nowego okna 9. przypiętej aplikacji"
 
 #. Translators: name of the folder under ~/Pictures for screenshots.
-#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2706
+#: data/50-gnome-shell-screenshots.xml:6 js/ui/screenshot.js:2692
 msgid "Screenshots"
 msgstr "Zrzuty ekranu"
 
-#: data/50-gnome-shell-screenshots.xml:9
-#: data/org.gnome.shell.gschema.xml.in:267
+#: data/50-gnome-shell-screenshots.xml:9 data/org.gnome.shell.gschema.xml.in:267
 msgid "Take a screenshot interactively"
 msgstr "Interaktywne wykonanie zrzutu ekranu"
 
@@ -125,7 +126,7 @@ msgid "Record a screencast interactively"
 msgstr "Interaktywne nagranie ekranu"
 
 #: data/50-gnome-shell-system.xml:6
-#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1328
+#: data/X-GNOME-Shell-System.directory.desktop.in:2 js/ui/messageTray.js:1332
 msgid "System"
 msgstr "System"
 
@@ -152,7 +153,7 @@ msgstr "Wyświetlenie wszystkich aplikacji"
 #: data/org.gnome.shell.gschema.xml.in:6
 msgid "Enable internal tools useful for developers and testers from Alt-F2"
 msgstr ""
-"Włącza wewnętrzne narzędzia przydatne programistom i testerom w oknie "
+"Włącz wewnętrzne narzędzia przydatne programistom i testerom w oknie "
 "dialogowym Alt-F2"
 
 #: data/org.gnome.shell.gschema.xml.in:9
@@ -160,8 +161,8 @@ msgid ""
 "Allows access to internal debugging and monitoring tools using the Alt-F2 "
 "dialog."
 msgstr ""
-"Umożliwia dostęp do wewnętrznych narzędzi debugowania i monitorowania, "
-"używając okna dialogowego Alt-F2."
+"Zezwalaj na dostęp do wewnętrznych narzędzi debugowania i monitorowania za "
+"pomocą okna dialogowego Alt-F2."
 
 #: data/org.gnome.shell.gschema.xml.in:16
 msgid "UUIDs of extensions to enable"
@@ -175,10 +176,10 @@ msgid ""
 "DisableExtension D-Bus methods on org.gnome.Shell."
 msgstr ""
 "Rozszerzenia powłoki GNOME mają własność UUID; ten klucz zawiera "
-"rozszerzenia, które mają zostać wczytane. Każde rozszerzenie, które ma "
-"zostać wczytane, musi znajdować się na tej liście. Można także manipulować "
-"tą listą za pomocą metod EnableExtension i DisableExtension usługi D-Bus na "
-"org.gnome.Shell."
+"rozszerzenia, które mają zostać wczytane. Każde rozszerzenie, które ma zostać "
+"wczytane, musi znajdować się na tej liście. Można także manipulować tą listą "
+"za pomocą metod EnableExtension i DisableExtension usługi D-Bus na org.gnome."
+"Shell."
 
 #: data/org.gnome.shell.gschema.xml.in:26
 msgid "UUIDs of extensions to force disabling"
@@ -194,50 +195,48 @@ msgid ""
 msgstr ""
 "Rozszerzenia powłoki GNOME mają własność UUID; ten klucz zawiera "
 "rozszerzenia, które mają zostać wyłączone, nawet jeśli zostały wczytane jako "
-"część obecnego trybu. Każde rozszerzenie, które ma zostać wczytane, musi "
-"znajdować się na tej liście. Można także manipulować tą listą za pomocą "
-"metod EnableExtension i DisableExtension usługi D-Bus na org.gnome.Shell. "
-"Ten klucz jest przetwarzany przed ustawieniem „enabled-extensions”."
+"część obecnego trybu. Można także manipulować tą listą za pomocą metod "
+"EnableExtension i DisableExtension usługi D-Bus na org.gnome.Shell. Ten klucz "
+"ma pierwszeństwo przed ustawieniem „enabled-extensions”."
 
 #: data/org.gnome.shell.gschema.xml.in:37
 msgid "Disable user extensions"
-msgstr "Wyłączenie rozszerzeń użytkownika"
+msgstr "Wyłącz rozszerzenia użytkownika"
 
 #: data/org.gnome.shell.gschema.xml.in:38
 msgid ""
 "Disable all extensions the user has enabled without affecting the “enabled-"
 "extension” setting."
 msgstr ""
-"Wyłączenie wszystkich rozszerzeń włączonych przez użytkownika bez zmiany "
+"Wyłącz wszystkie rozszerzenia włączone przez użytkownika bez zmiany "
 "ustawienia „enabled-extension”."
 
 #: data/org.gnome.shell.gschema.xml.in:45
 msgid "Allow extension installation"
-msgstr "Zezwolenie na instalowanie rozszerzeń"
+msgstr "Zezwalaj na instalowanie rozszerzeń"
 
 #: data/org.gnome.shell.gschema.xml.in:46
 msgid ""
 "Allow users to install extensions in their home folder. If disabled, the "
-"InstallRemoteExtension D-Bus method will fail, and extensions are only "
-"loaded from system directories on startup. It does not affect extensions "
-"that are already loaded, so a change only takes full effect on the next "
-"login."
+"InstallRemoteExtension D-Bus method will fail, and extensions are only loaded "
+"from system directories on startup. It does not affect extensions that are "
+"already loaded, so a change only takes full effect on the next login."
 msgstr ""
-"Zezwolenie użytkownikom na instalowanie rozszerzeń w katalogu domowym. Po "
+"Zezwalaj użytkownikom na instalowanie rozszerzeń w katalogu domowym. Po "
 "wyłączeniu metoda „InstallRemoteExtension” magistrali D-Bus się nie "
 "powiedzie, a rozszerzenia będą wczytywane tylko z katalogów systemowych "
-"podczas uruchamiania. Nie wpływa to na już wczytane rozszerzenia, więc "
-"zmiana jest w pełni uwzględniana dopiero po następnym zalogowaniu."
+"podczas uruchamiania. Nie wpływa to na już wczytane rozszerzenia, więc zmiana "
+"jest w pełni uwzględniana dopiero po następnym zalogowaniu."
 
 #: data/org.gnome.shell.gschema.xml.in:56
 msgid "Disables the validation of extension version compatibility"
-msgstr "Wyłącza sprawdzanie zgodności wersji rozszerzeń"
+msgstr "Wyłącz sprawdzanie zgodności wersji rozszerzeń"
 
 #: data/org.gnome.shell.gschema.xml.in:57
 msgid ""
 "GNOME Shell will only load extensions that claim to support the current "
-"running version. Enabling this option will disable this check and try to "
-"load all extensions regardless of the versions they claim to support."
+"running version. Enabling this option will disable this check and try to load "
+"all extensions regardless of the versions they claim to support."
 msgstr ""
 "Powłoka GNOME będzie wczytywała tylko rozszerzenia, które obsługują obecnie "
 "uruchomioną wersję. Włączenie tej opcji wyłączy sprawdzanie zgodności "
@@ -260,24 +259,26 @@ msgstr ""
 msgid "History for command (Alt-F2) dialog"
 msgstr "Historia okna dialogowego poleceń (Alt-F2)"
 
-#. Translators: looking glass is a debugger and inspector tool, see https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/docs/looking-glass.md
+#. Translators: looking glass is a debugger and inspector tool, see
+#. https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/docs/looking-
+#. glass.md
 #: data/org.gnome.shell.gschema.xml.in:80
 msgid "History for the looking glass dialog"
 msgstr "Historia okna dialogowego „Looking Glass”"
 
 #: data/org.gnome.shell.gschema.xml.in:84
 msgid "Always show the “Log Out” action in the system menu"
-msgstr "Wyświetlanie działania „Wyloguj się” w menu systemowym"
+msgstr "Zawsze wyświetlaj działanie „Wyloguj się” w menu systemowym"
 
 #: data/org.gnome.shell.gschema.xml.in:85
 msgid ""
-"This key overrides the automatic hiding of the “Log out” action in the "
-"system menu for logged-in situations where there is a single, local, non-"
-"system user and only a single available session type (e.g. GNOME on Wayland)."
+"This key overrides the automatic hiding of the “Log out” action in the system "
+"menu for logged-in situations where there is a single, local, non-system user "
+"and only a single available session type (e.g. GNOME on Wayland)."
 msgstr ""
 "Ten klucz zastępuje automatyczne ukrywanie działania „Wyloguj się” w menu "
 "systemowym w sytuacjach, gdy po zalogowaniu jest tylko jeden lokalny, "
-"niesystemowy użytkownik i tylko jeden dostępny typ sesji (np. GNOME na "
+"niesystemowy użytkownik i tylko jeden dostępny rodzaj sesji (np. GNOME na "
 "Wayland)."
 
 #: data/org.gnome.shell.gschema.xml.in:94
@@ -291,12 +292,12 @@ msgstr ""
 msgid ""
 "The shell will request a password when an encrypted device or a remote "
 "filesystem is mounted. If the password can be saved for future use a "
-"“Remember Password” checkbox will be present. This key sets the default "
-"state of the checkbox."
+"“Remember Password” checkbox will be present. This key sets the default state "
+"of the checkbox."
 msgstr ""
 "Powłoka poprosi o hasło podczas montowania zaszyfrowanego urządzenia lub "
 "zdalnego systemu plików. Jeśli hasło może zostać zapisane do późniejszego "
-"użycia, to obecne będzie pole wyboru „Zapamiętanie hasła”. Ten klucz ustawia "
+"użycia, to obecne będzie pole wyboru „Zapamiętaj hasło”. Ten klucz ustawia "
 "domyślną wartość tego pola."
 
 #: data/org.gnome.shell.gschema.xml.in:104
@@ -306,8 +307,8 @@ msgstr "Ostatnio wybrany niedomyślny profil zasilania"
 #: data/org.gnome.shell.gschema.xml.in:105
 msgid ""
 "Some systems support more than two power profiles. In order to still support "
-"toggling between two profiles, this key records the last selected non-"
-"default profile."
+"toggling between two profiles, this key records the last selected non-default "
+"profile."
 msgstr ""
 "Niektóre komputery obsługują więcej niż dwa profile zasilania. Aby nadal "
 "obsługiwać przełączanie między dwoma profilami, ten klucz zachowuje ostatnio "
@@ -315,19 +316,19 @@ msgstr ""
 
 #: data/org.gnome.shell.gschema.xml.in:113
 msgid "The last version the “Welcome to GNOME” dialog was shown for"
-msgstr "Ostatnia wersja, dla której wyświetlono okno „Witamy w GNOME”"
+msgstr "Ostatnia wersja, dla której wyświetlono okno „GNOME – Witamy!”"
 
 #: data/org.gnome.shell.gschema.xml.in:114
 msgid ""
 "This key determines for which version the “Welcome to GNOME” dialog was last "
 "shown. An empty string represents the oldest possible version, and a huge "
-"number will represent versions that do not exist yet. This huge number can "
-"be used to effectively disable the dialog."
+"number will represent versions that do not exist yet. This huge number can be "
+"used to effectively disable the dialog."
 msgstr ""
-"Ten klucz określa, dla której wersji ostatnio wyświetlono okno „Witamy "
-"w GNOME”. Pusty ciąg oznacza najstarszą możliwą wersję, a wielka liczba "
-"będzie oznaczać wersje, które jeszcze nie istnieją. Ta wielka liczba może "
-"być używana do wyłączenia tego okna."
+"Ten klucz określa, dla której wersji ostatnio wyświetlono okno „GNOME – "
+"Witamy!”. Pusty ciąg oznacza najstarszą możliwą wersję, a wielka liczba "
+"będzie oznaczać wersje, które jeszcze nie istnieją. Ta wielka liczba może być "
+"używana do wyłączenia tego okna."
 
 #: data/org.gnome.shell.gschema.xml.in:125
 msgid "Layout of the app picker"
@@ -335,12 +336,12 @@ msgstr "Układ ekranu wyboru aplikacji"
 
 #: data/org.gnome.shell.gschema.xml.in:126
 msgid ""
-"Layout of the app picker. Each entry in the array is a page. Pages are "
-"stored in the order they appear in GNOME Shell. Each page contains an "
-"“application id” → 'data' pair. Currently, the following values are stored "
-"as 'data': • “position”: the position of the application icon in the page"
+"Layout of the app picker. Each entry in the array is a page. Pages are stored "
+"in the order they appear in GNOME Shell. Each page contains an “application "
+"id” → 'data' pair. Currently, the following values are stored as 'data': • "
+"“position”: the position of the application icon in the page"
 msgstr ""
-"Układ ekranu wyboru aplikacji. Każdy wpis w macierzy to strona. Strony są "
+"Układ ekranu wyboru aplikacji. Każdy wpis w tablicy to strona. Strony są "
 "przechowywane w kolejności, w jakiej są wyświetlane w powłoce GNOME. Każda "
 "strona zawiera parę „identyfikator aplikacji” → „data”. Obecnie następujące "
 "wartości są przechowywane jako „data”: • „position”: położenie ikony "
@@ -501,16 +502,16 @@ msgstr "Zmiana jasności ekranu na bieżącym monitorze"
 #: data/org.gnome.shell.gschema.xml.in:312
 #: data/org.gnome.shell.gschema.xml.in:339
 msgid "Limit switcher to current workspace."
-msgstr "Ograniczenie przełącznika do bieżącego obszaru roboczego."
+msgstr "Ograniczaj przełącznik do bieżącego obszaru roboczego."
 
 #: data/org.gnome.shell.gschema.xml.in:313
 msgid ""
 "If true, only applications that have windows on the current workspace are "
 "shown in the switcher. Otherwise, all applications are included."
 msgstr ""
-"Jeśli wynosi wartość „true”, to tylko aplikacje mające okna na bieżącym "
-"obszarze roboczym są wyświetlane w przełączniku. W przeciwnym przypadku "
-"wszystkie aplikacje są załączone."
+"Jeśli ma wartość „true”, to tylko aplikacje mające okna na bieżącym obszarze "
+"roboczym są wyświetlane w przełączniku. W przeciwnym przypadku wszystkie "
+"aplikacje są załączone."
 
 #: data/org.gnome.shell.gschema.xml.in:330
 msgid "The application icon mode."
@@ -518,20 +519,20 @@ msgstr "Tryb ikon aplikacji."
 
 #: data/org.gnome.shell.gschema.xml.in:331
 msgid ""
-"Configures how the windows are shown in the switcher. Valid possibilities "
-"are “thumbnail-only” (shows a thumbnail of the window), “app-icon-only” "
-"(shows only the application icon) or “both”."
+"Configures how the windows are shown in the switcher. Valid possibilities are "
+"“thumbnail-only” (shows a thumbnail of the window), “app-icon-only” (shows "
+"only the application icon) or “both”."
 msgstr ""
 "Konfiguruje, jak wyświetlać okna w przełączniku. Prawidłowe wartości to "
-"„thumbnail-only” (wyświetla miniaturę okna), „app-icon-only” (wyświetla "
-"tylko ikonę aplikacji) lub „both” (wyświetla oba)."
+"„thumbnail-only” (wyświetla miniaturę okna), „app-icon-only” (wyświetla tylko "
+"ikonę aplikacji) lub „both” (wyświetla oba)."
 
 #: data/org.gnome.shell.gschema.xml.in:340
 msgid ""
 "If true, only windows from the current workspace are shown in the switcher. "
 "Otherwise, all windows are included."
 msgstr ""
-"Jeśli wynosi wartość „true”, to tylko okna z bieżącego obszaru roboczego są "
+"Jeśli ma wartość „true”, to tylko okna z bieżącego obszaru roboczego są "
 "wyświetlane w przełączniku. W przeciwnym przypadku wszystkie okna są "
 "załączone."
 
@@ -600,48 +601,48 @@ msgstr "Informacje o tym problemie mogą być dostępne na %s."
 
 #: js/dbusServices/extensions/ui/extension-error-page.ui:19
 msgid "Error Details"
-msgstr "Informacje o błędzie"
+msgstr "Szczegóły błędu"
 
 #: js/dbusServices/extensions/ui/extension-error-page.ui:26
 msgid "Copy Error"
 msgstr "Skopiuj błąd"
 
-#: js/gdm/authPrompt.js:61 js/misc/timeLimitsManager.js:1443
+#: js/gdm/authPrompt.js:63 js/misc/timeLimitsManager.js:1443
 msgid "Screen Time Limit Reached"
 msgstr "Osiągnięto ograniczenie czasu korzystania z ekranu"
 
-#: js/gdm/authPrompt.js:67
+#: js/gdm/authPrompt.js:69
 msgid ""
 "Daily limit for screen time on this device has been reached. Resume tomorrow."
 msgstr ""
-"Osiągnięto ograniczenie czasu korzystania z ekranu na dzisiaj. Proszę "
-"wznowić jutro."
+"Osiągnięto ograniczenie czasu korzystania z ekranu na dzisiaj. Proszę wznowić "
+"jutro."
 
 #. Translators: this is for ignoring a screen time limit for parental controls
-#: js/gdm/authPrompt.js:75
+#: js/gdm/authPrompt.js:77
 msgid "Ignore"
 msgstr "Zignoruj"
 
-#: js/gdm/authPrompt.js:269
+#: js/gdm/authPrompt.js:312
 msgid "Back"
 msgstr "Wstecz"
 
-#: js/gdm/authPrompt.js:366
+#: js/gdm/authPrompt.js:409
 msgid "Submit"
 msgstr "Prześlij"
 
-#: js/gdm/authPrompt.js:533 js/gdm/authServicesLegacy.js:25
+#: js/gdm/authPrompt.js:575 js/gdm/authServicesLegacy.js:35
 #: js/ui/components/networkAgent.js:214 js/ui/components/networkAgent.js:234
 #: js/ui/components/networkAgent.js:266 js/ui/components/networkAgent.js:299
 #: js/ui/components/networkAgent.js:338 js/ui/components/networkAgent.js:351
-#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:349
+#: js/ui/components/polkitAgent.js:286 js/ui/shellMountOperation.js:347
 #: subprojects/extensions-tool/src/command-upload.c:252
 msgid "Password"
 msgstr "Hasło"
 
 #: js/gdm/authServices.js:33
 msgid "Insert smartcard"
-msgstr "Włóż kartę smartcard"
+msgstr "Włóż kartę inteligentną"
 
 #: js/gdm/authServices.js:37
 msgid "Insert security key"
@@ -651,48 +652,49 @@ msgstr "Włóż klucz bezpieczeństwa"
 msgid "Unlock with fingerprint"
 msgstr "Odblokuj odciskiem palca"
 
-#: js/gdm/authServicesLegacy.js:31
+#: js/gdm/authServicesLegacy.js:41
 msgid "Smartcard"
-msgstr "Karta smartcard"
+msgstr "Karta inteligentna"
 
-#: js/gdm/authServicesLegacy.js:37
+#: js/gdm/authServicesLegacy.js:47
 msgid "Fingerprint"
 msgstr "Odcisk palca"
 
 #. Translators: this message is shown below the password entry field
 #. to indicate the user can swipe their finger on the fingerprint reader
-#: js/gdm/authServicesLegacy.js:194
+#: js/gdm/authServicesLegacy.js:219
 msgid "(or swipe finger across reader)"
 msgstr "(lub przeciągnij palec przez czytnik)"
 
 #. Translators: this message is shown below the password entry field
-#. to indicate the user can place their finger on the fingerprint reader instead
-#: js/gdm/authServicesLegacy.js:197
+#. to indicate the user can place their finger on the fingerprint reader
+#. instead
+#: js/gdm/authServicesLegacy.js:222
 msgid "(or place finger on reader)"
 msgstr "(lub umieść palec na czytniku)"
 
-#: js/gdm/authServicesSSSDSwitchable.js:467
+#: js/gdm/authServicesSSSDSwitchable.js:478
 msgid "Insert Smartcard"
-msgstr "Włóż kartę smartcard"
+msgstr "Włóż kartę inteligentną"
 
-#: js/gdm/authServicesSSSDSwitchable.js:468
+#: js/gdm/authServicesSSSDSwitchable.js:479
 msgid "Select Identity"
 msgstr "Wybierz tożsamość"
 
-#: js/gdm/authServicesSSSDSwitchable.js:507
+#: js/gdm/authServicesSSSDSwitchable.js:533
 msgid "Organization"
 msgstr "Organizacja"
 
-#: js/gdm/authServicesSSSDSwitchable.js:534
+#: js/gdm/authServicesSSSDSwitchable.js:560
 #, javascript-format
 msgid ""
 "You have %d attempts left. If the passkey gets locked, you may not able to "
 "access your account."
 msgstr ""
-"Pozostałe próby: %d. Jeśli klucz zostanie zablokowany, możesz stracić "
-"dostęp do swojego konta."
+"Pozostałe próby: %d. Jeśli klucz zostanie zablokowany, możesz stracić dostęp "
+"do swojego konta."
 
-#: js/gdm/authServicesSSSDSwitchable.js:561 js/ui/padOsd.js:223
+#: js/gdm/authServicesSSSDSwitchable.js:587 js/ui/padOsd.js:223
 msgid "Done"
 msgstr "Gotowe"
 
@@ -701,8 +703,8 @@ msgstr "Gotowe"
 #, javascript-format
 msgid ""
 "Remote login is not possible because a remote session is already running for "
-"%s. To login remotely, you must log out from the remote session or force "
-"stop it."
+"%s. To login remotely, you must log out from the remote session or force stop "
+"it."
 msgstr ""
 "Zdalne logowanie jest niemożliwe, ponieważ dla użytkownika %s jest już "
 "uruchomiona zdalna sesja. Aby zalogować się zdalnie, należy wylogować się ze "
@@ -754,11 +756,11 @@ msgstr ""
 "Wymuszenie zatrzymania zakończy działanie wszystkich uruchomionych aplikacji "
 "i procesów, co może spowodować utratę danych"
 
-#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:191
-#: js/ui/audioDeviceSelection.js:60 js/ui/components/networkAgent.js:114
-#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:402
-#: js/ui/extensionDownloader.js:276 js/ui/shellMountOperation.js:399
-#: js/ui/shellMountOperation.js:409
+#: js/gdm/conflictingSessionDialog.js:94 js/gdm/webLogin.js:232
+#: js/ui/audioDeviceSelection.js:61 js/ui/components/networkAgent.js:114
+#: js/ui/components/polkitAgent.js:144 js/ui/endSessionDialog.js:406
+#: js/ui/extensionDownloader.js:306 js/ui/shellMountOperation.js:397
+#: js/ui/shellMountOperation.js:407
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -766,54 +768,58 @@ msgstr "Anuluj"
 msgid "Force Stop"
 msgstr "Wymuś zatrzymanie"
 
-#: js/gdm/loginDialog.js:53 js/gdm/loginDialog.js:534 js/ui/unlockDialog.js:679
+#: js/gdm/loginDialog.js:52 js/gdm/loginDialog.js:537 js/ui/unlockDialog.js:772
 msgid "Login Options"
 msgstr "Opcje logowania"
 
-#: js/gdm/loginDialog.js:54
+#: js/gdm/loginDialog.js:53
 msgid "Session Type"
-msgstr "Typ sesji"
+msgstr "Rodzaj sesji"
 
-#: js/gdm/loginDialog.js:332 js/ui/status/accessibility.js:35
+#: js/gdm/loginDialog.js:331 js/ui/status/accessibility.js:35
 msgid "Accessibility"
 msgstr "Ułatwienia dostępu"
 
-#: js/gdm/loginDialog.js:450
+#: js/gdm/loginDialog.js:452
 msgid "Not listed?"
 msgstr "Inny użytkownik?"
 
 #. Translators: this message is shown below the username entry field
 #. to clue the user in on how to login to the local network realm
-#: js/gdm/loginDialog.js:1100
+#: js/gdm/loginDialog.js:1122
 #, javascript-format
 msgid "(e.g., user or %s)"
 msgstr "(np. użytkownik lub %s)"
 
-#: js/gdm/loginDialog.js:1107 js/ui/components/networkAgent.js:258
+#: js/gdm/loginDialog.js:1129 js/ui/components/networkAgent.js:258
 #: js/ui/components/networkAgent.js:293 js/ui/components/networkAgent.js:327
 #: subprojects/extensions-tool/src/command-upload.c:234
 msgid "Username"
 msgstr "Nazwa użytkownika"
 
-#: js/gdm/loginDialog.js:1171
+#: js/gdm/loginDialog.js:1194
 msgid "Login Attempt Timed Out"
 msgstr "Próba logowania przekroczyła czas oczekiwania"
 
-#: js/gdm/loginDialog.js:1172
+#: js/gdm/loginDialog.js:1195
 msgid "Login took too long, please try again"
 msgstr "Logowanie zajęło za dużo czasu, proszę spróbować ponownie"
 
-#: js/gdm/loginDialog.js:1535
+#: js/gdm/loginDialog.js:1558
 msgid "Login Window"
 msgstr "Okno logowania"
 
-#: js/gdm/userVerifier.js:315
+#: js/gdm/userVerifier.js:194
+msgid "User verifier connection closed unexpectedly"
+msgstr "Połączenie weryfikatora użytkownika niespodziewanie się zerwało"
+
+#: js/gdm/userVerifier.js:343
 msgid "Authentication error"
 msgstr "Błąd uwierzytelniania"
 
-#: js/gdm/webLogin.js:63
+#: js/gdm/webLogin.js:104
 msgid "Login code: "
-msgstr "Kod logowania:"
+msgstr "Kod logowania: "
 
 #: js/misc/breakManager.js:776
 msgid "Break complete sound"
@@ -851,7 +857,8 @@ msgstr[0] "%d dzień"
 msgstr[1] "%d dni"
 msgstr[2] "%d dni"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1085
 #, javascript-format
 msgid "It will be time for a break in %s"
@@ -876,7 +883,8 @@ msgstr "Niedługo będzie przerwa"
 msgid "Movement Break in Progress"
 msgstr "Trwa przerwa dla ruchu"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1147
 #, javascript-format
 msgid "Continue moving around for %s"
@@ -889,7 +897,8 @@ msgstr[2] "Poruszaj się przez %s"
 msgid "Eyesight Break in Progress"
 msgstr "Trwa przerwa dla oczu"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1156
 #, javascript-format
 msgid "Continue looking away for %s"
@@ -902,7 +911,8 @@ msgstr[2] "Popatrz w inną stronę przez %s"
 msgid "Break in Progress"
 msgstr "Trwa przerwa"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1165
 #, javascript-format
 msgid "%s left in your break"
@@ -915,7 +925,8 @@ msgstr[2] "Przerwa potrwa jeszcze %s"
 msgid "Time for a Movement Break"
 msgstr "Czas na przerwę dla ruchu"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1207
 #, javascript-format
 msgid "Take a break from the device and move around for %s"
@@ -928,7 +939,8 @@ msgstr[2] "Zrób przerwę od tego urządzenia i poruszaj się przez %s"
 msgid "Time for an Eyesight Break"
 msgstr "Czas na przerwę dla oczu"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1216
 #, javascript-format
 msgid ""
@@ -949,7 +961,8 @@ msgstr[2] ""
 msgid "Time for a Break"
 msgstr "Czas na przerwę"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1225
 #, javascript-format
 msgid "It’s time to take a break. Get away from the device for %s!"
@@ -958,7 +971,8 @@ msgstr[0] "Czas zrobić sobie przerwę. Odejdź od tego urządzenia na %s!"
 msgstr[1] "Czas zrobić sobie przerwę. Odejdź od tego urządzenia na %s!"
 msgstr[2] "Czas zrobić sobie przerwę. Odejdź od tego urządzenia na %s!"
 
-#. %s will be replaced with a string that describes a time interval, such as “2 minutes”, “40 seconds” or “1 hour”
+#. %s will be replaced with a string that describes a time interval, such as
+#. “2 minutes”, “40 seconds” or “1 hour”
 #: js/misc/breakManager.js:1249
 #, javascript-format
 msgid "You were due to take a break %s ago"
@@ -1008,7 +1022,7 @@ msgstr[0] "Przerwa za %d sekundę"
 msgstr[1] "Przerwa za %d sekundy"
 msgstr[2] "Przerwa za %d sekund"
 
-#: js/misc/brightnessManager.js:292 js/ui/status/brightness.js:10
+#: js/misc/brightnessManager.js:205 js/ui/status/brightness.js:10
 msgid "Brightness"
 msgstr "Jasność"
 
@@ -1018,12 +1032,13 @@ msgctxt "search-result"
 msgid "Power Off"
 msgstr "Wyłącz komputer"
 
-#. Translators: A list of keywords that match the power-off action, separated by semicolons
+#. Translators: A list of keywords that match the power-off action, separated
+#. by semicolons
 #: js/misc/systemActions.js:101
 msgid "power off;poweroff;shutdown;halt;stop"
 msgstr ""
-"wyłącz komputer;wyłączanie komputera;zakończ;power "
-"off;poweroff;shutdown;halt;stop;zatrzymaj"
+"wyłącz komputer;wyłączanie komputera;zakończ;power off;poweroff;shutdown;halt;"
+"stop;zatrzymaj"
 
 #. Translators: The name of the restart action in search
 #: js/misc/systemActions.js:106
@@ -1031,7 +1046,8 @@ msgctxt "search-result"
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
-#. Translators: A list of keywords that match the restart action, separated by semicolons
+#. Translators: A list of keywords that match the restart action, separated by
+#. semicolons
 #: js/misc/systemActions.js:109
 msgid "reboot;restart;"
 msgstr "uruchom ponownie;restartuj;zrestartuj;reboot;restart;"
@@ -1042,7 +1058,8 @@ msgctxt "search-result"
 msgid "Lock Screen"
 msgstr "Zablokuj ekran"
 
-#. Translators: A list of keywords that match the lock screen action, separated by semicolons
+#. Translators: A list of keywords that match the lock screen action,
+#. separated by semicolons
 #: js/misc/systemActions.js:117
 msgid "lock screen"
 msgstr ""
@@ -1055,7 +1072,8 @@ msgctxt "search-result"
 msgid "Log Out"
 msgstr "Wyloguj się"
 
-#. Translators: A list of keywords that match the logout action, separated by semicolons
+#. Translators: A list of keywords that match the logout action, separated by
+#. semicolons
 #: js/misc/systemActions.js:125
 msgid "logout;log out;sign off"
 msgstr "wyloguj się;wylogowanie;logout;log out;sign off"
@@ -1066,7 +1084,8 @@ msgctxt "search-result"
 msgid "Suspend"
 msgstr "Uśpij"
 
-#. Translators: A list of keywords that match the suspend action, separated by semicolons
+#. Translators: A list of keywords that match the suspend action, separated by
+#. semicolons
 #: js/misc/systemActions.js:133
 msgid "suspend;sleep"
 msgstr "uśpij;uśpienie;wstrzymaj;wstrzymanie;suspend;sleep"
@@ -1077,19 +1096,20 @@ msgctxt "search-result"
 msgid "Switch User"
 msgstr "Przełącz użytkownika"
 
-#. Translators: A list of keywords that match the switch user action, separated by semicolons
+#. Translators: A list of keywords that match the switch user action,
+#. separated by semicolons
 #: js/misc/systemActions.js:141
 msgid "switch user"
 msgstr "przełącz użytkownika;przełączanie użytkowników;switch user;"
 
-#. Translators: A list of keywords that match the lock orientation action, separated by semicolons
+#. Translators: A list of keywords that match the lock orientation action,
+#. separated by semicolons
 #: js/misc/systemActions.js:148
 msgid "lock orientation;unlock orientation;screen;rotation"
 msgstr ""
 "zablokuj orientację;zablokowanie orientacji;blokowanie orientacji;blokada "
-"orientacji;lock orientation;odblokuj orientację;odblokowanie "
-"orientacji;unlock "
-"orientation;ekran;monitor;wyświetlacz;screen;obrót;obracanie;rotation"
+"orientacji;lock orientation;odblokuj orientację;odblokowanie orientacji;"
+"unlock orientation;ekran;monitor;wyświetlacz;screen;obrót;obracanie;rotation"
 
 #. Translators: The name of the screenshot UI action in search
 #: js/misc/systemActions.js:153
@@ -1097,12 +1117,13 @@ msgctxt "search-result"
 msgid "Take a Screenshot"
 msgstr "Wykonaj zrzut ekranu"
 
-#. Translators: A list of keywords that match the screenshot UI action, separated by semicolons
+#. Translators: A list of keywords that match the screenshot UI action,
+#. separated by semicolons
 #: js/misc/systemActions.js:156
 msgid "screenshot;screencast;snip;capture;record"
 msgstr ""
-"zrzut ekranu;screenshot;skrin;nagranie "
-"ekranu;screencast;nagrywanie;snip;capture;record"
+"zrzut ekranu;screenshot;skrin;nagranie ekranu;screencast;nagrywanie;snip;"
+"capture;record"
 
 #: js/misc/systemActions.js:267
 msgctxt "search-result"
@@ -1134,13 +1155,13 @@ msgstr[2] "Zablokowanie komputera nastąpi za %d sekund"
 #, javascript-format
 msgid "Screen Time Limit in %d Minute"
 msgid_plural "Screen Time Limit in %d Minutes"
-msgstr[0] "Ograniczenie czasu korzystania z ekranu za %d minutę"
-msgstr[1] "Ograniczenie czasu korzystania z ekranu za %d minuty"
-msgstr[2] "Ograniczenie czasu korzystania z ekranu za %d minut"
+msgstr[0] "Limit czasu korzystania z ekranu za %d minutę"
+msgstr[1] "Limit czasu korzystania z ekranu za %d minuty"
+msgstr[2] "Limit czasu korzystania z ekranu za %d minut"
 
 #: js/misc/timeLimitsManager.js:1422
 msgid "Your screen time limit is approaching"
-msgstr "Ograniczenie czasu korzystania z ekranu się zbliża"
+msgstr "Limit czasu korzystania z ekranu się zbliża"
 
 #: js/misc/timeLimitsManager.js:1444
 msgid "It’s time to stop using the device"
@@ -1163,7 +1184,7 @@ msgstr "Przed chwilą"
 #, javascript-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
-msgstr[0] "%d minuta temu"
+msgstr[0] "%d minutę temu"
 msgstr[1] "%d minuty temu"
 msgstr[2] "%d minut temu"
 
@@ -1171,7 +1192,7 @@ msgstr[2] "%d minut temu"
 #, javascript-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
-msgstr[0] "%d godzina temu"
+msgstr[0] "%d godzinę temu"
 msgstr[1] "%d godziny temu"
 msgstr[2] "%d godzin temu"
 
@@ -1313,17 +1334,17 @@ msgstr "Zezwól"
 msgid "App grid"
 msgstr "Siatka aplikacji"
 
-#: js/ui/appDisplay.js:1737
+#: js/ui/appDisplay.js:1735
 msgid "Unnamed Folder"
-msgstr "Katalog bez nazwy"
+msgstr "Folder bez nazwy"
 
-#: js/ui/appDisplay.js:2564
+#: js/ui/appDisplay.js:2561
 msgid "Folder name"
-msgstr "Nazwa katalogu"
+msgstr "Nazwa folderu"
 
-#: js/ui/appDisplay.js:2587
+#: js/ui/appDisplay.js:2584
 msgid "Edit folder name"
-msgstr "Modyfikuj nazwę katalogu"
+msgstr "Edytuj nazwę folderu"
 
 #: js/ui/appFavorites.js:104
 #, javascript-format
@@ -1335,7 +1356,7 @@ msgstr "Przypięto aplikację %s do ulubionych"
 msgid "%s Unpinned From Dash"
 msgstr "Odpięto aplikację %s z ulubionych"
 
-#: js/ui/appFavorites.js:149 js/ui/main.js:302
+#: js/ui/appFavorites.js:149 js/ui/main.js:352
 msgid "Undo"
 msgstr "Cofnij"
 
@@ -1350,7 +1371,7 @@ msgstr "Nowe okno"
 
 #: js/ui/appMenu.js:84
 msgid "App Details"
-msgstr "Informacje o aplikacji"
+msgstr "Szczegóły aplikacji"
 
 #: js/ui/appMenu.js:100
 msgid "Quit"
@@ -1372,23 +1393,23 @@ msgstr "Uruchom za pomocą zintegrowanej karty graficznej"
 msgid "Launch Using Discrete Graphics Card"
 msgstr "Uruchom za pomocą dedykowanej karty graficznej"
 
-#: js/ui/audioDeviceSelection.js:46
+#: js/ui/audioDeviceSelection.js:47
 msgid "Select Audio Device"
-msgstr "Wybór urządzenia dźwiękowego"
+msgstr "Wybierz urządzenie dźwiękowe"
 
-#: js/ui/audioDeviceSelection.js:67 js/ui/status/volume.js:81
+#: js/ui/audioDeviceSelection.js:68 js/ui/status/volume.js:81
 msgid "Sound Settings"
 msgstr "Ustawienia dźwięku"
 
-#: js/ui/audioDeviceSelection.js:75
+#: js/ui/audioDeviceSelection.js:76
 msgid "Headphones"
 msgstr "Słuchawki"
 
-#: js/ui/audioDeviceSelection.js:77
+#: js/ui/audioDeviceSelection.js:78
 msgid "Headset"
 msgstr "Słuchawki z mikrofonem"
 
-#: js/ui/audioDeviceSelection.js:79 js/ui/status/volume.js:372
+#: js/ui/audioDeviceSelection.js:80 js/ui/status/volume.js:372
 msgid "Microphone"
 msgstr "Mikrofon"
 
@@ -1398,13 +1419,14 @@ msgstr "Zmień tło…"
 
 #: js/ui/backgroundMenu.js:14
 msgid "Display Settings"
-msgstr "Ustawienia ekranu"
+msgstr "Ustawienia wyświetlacza"
 
 #: js/ui/backgroundMenu.js:15
 msgid "Settings"
 msgstr "Ustawienia"
 
-#. Translators: Enter 0-6 (Sunday-Saturday) for non-work days. Examples: "0" (Sunday) "6" (Saturday) "06" (Sunday and Saturday).
+#. Translators: Enter 0-6 (Sunday-Saturday) for non-work days. Examples: "0"
+#. (Sunday) "6" (Saturday) "06" (Sunday and Saturday).
 #: js/ui/calendar.js:34
 msgctxt "calendar-no-work"
 msgid "06"
@@ -1414,7 +1436,6 @@ msgstr "06"
 #. *
 #. * NOTE: These grid abbreviations are always shown together
 #. * and in order, e.g. "S M T W T F S".
-#.
 #: js/ui/calendar.js:60
 msgctxt "grid sunday"
 msgid "S"
@@ -1461,8 +1482,7 @@ msgstr "S"
 #. * standalone, when this is a month of the current year.
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not change it.
-#.
-#: js/ui/calendar.js:425
+#: js/ui/calendar.js:431
 msgid "%OB"
 msgstr "%OB"
 
@@ -1474,8 +1494,7 @@ msgstr "%OB"
 #. * "%OB" is the new format specifier introduced in glibc 2.27,
 #. * in most cases you should not use the old "%B" here unless you
 #. * absolutely know what you are doing.
-#.
-#: js/ui/calendar.js:435
+#: js/ui/calendar.js:441
 msgid "%OB %Y"
 msgstr "%OB %Y"
 
@@ -1521,7 +1540,7 @@ msgid ""
 "You may choose to wait a short while for it to continue or force the app to "
 "quit entirely"
 msgstr ""
-"Możesz poczekać chwilę dłużej, aby aplikacja wróciła do normy lub wymusić "
+"Możesz poczekać chwilę dłużej, aby aplikacja wróciła do normy, lub wymusić "
 "zakończenie"
 
 #: js/ui/closeDialog.js:69
@@ -1532,19 +1551,19 @@ msgstr "Zakończ"
 msgid "Wait"
 msgstr "Czekaj"
 
-#: js/ui/components/automountManager.js:82
+#: js/ui/components/automountManager.js:87
 msgid "External drive connected"
 msgstr "Podłączono dysk zewnętrzny"
 
-#: js/ui/components/automountManager.js:95
+#: js/ui/components/automountManager.js:100
 msgid "External drive disconnected"
 msgstr "Odłączono dysk zewnętrzny"
 
-#: js/ui/components/automountManager.js:209
+#: js/ui/components/automountManager.js:214
 msgid "Unable to unlock volume"
 msgstr "Nie można odblokować woluminu"
 
-#: js/ui/components/automountManager.js:210
+#: js/ui/components/automountManager.js:215
 msgid "The installed udisks version does not support the PIM setting"
 msgstr "Zainstalowana wersja usługi udisks nie obsługuje ustawienia PIM"
 
@@ -1564,9 +1583,8 @@ msgid "Open with %s"
 msgstr "Otwórz za pomocą „%s”"
 
 #: js/ui/components/networkAgent.js:96
-msgid ""
-"Alternatively you can connect by pushing the “WPS” button on your router"
-msgstr "Można także połączyć naciskając przycisk „WPS” na routerze"
+msgid "Alternatively you can connect by pushing the “WPS” button on your router"
+msgstr "Można także połączyć się, naciskając przycisk „WPS” na routerze"
 
 #: js/ui/components/networkAgent.js:108 js/ui/status/bluetooth.js:245
 #: js/ui/status/network.js:361 js/ui/status/network.js:445
@@ -1620,7 +1638,7 @@ msgstr "Wymagany jest kod PIN"
 
 #: js/ui/components/networkAgent.js:395 js/ui/components/networkAgent.js:759
 msgid "PIN code is needed for the mobile broadband device"
-msgstr "Do korzystania z urządzenia komórkowego wymagane jest podanie kodu PIN"
+msgstr "Do korzystania z danych komórkowych wymagane jest podanie kodu PIN"
 
 #: js/ui/components/networkAgent.js:397
 msgid "PIN"
@@ -1653,11 +1671,11 @@ msgstr "Uwierzytelnij"
 #. * requested authentication was not gained; this can happen
 #. * because of an authentication error (like invalid password),
 #. * for instance.
-#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:432
+#: js/ui/components/polkitAgent.js:263 js/ui/shellMountOperation.js:430
 msgid "Sorry, that didn’t work. Please try again."
 msgstr "To nie zadziałało. Proszę spróbować ponownie."
 
-#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:408
+#: js/ui/ctrlAltTab.js:23 js/ui/overviewControls.js:411
 msgid "Windows"
 msgstr "Okna"
 
@@ -1665,17 +1683,17 @@ msgstr "Okna"
 msgid "Show Apps"
 msgstr "Wyświetl aplikacje"
 
+# Nie „Pasek ulubionych”: są tu też uruchomione aplikacje, nie tylko przypięte.
 #. Translators: this is the name of the dock/favorites area on
 #. the bottom of the overview
-#: js/ui/dash.js:400
+#: js/ui/dash.js:401
 msgid "Dash"
-msgstr "Ulubione"
+msgstr "Pasek aplikacji"
 
 #. Translators: This is the date format to use when the calendar popup is
 #. * shown - it is shown just below the time in the top bar (e.g.,
 #. * "Tue 9:29 AM").  The string itself should become a full date, e.g.,
 #. * "February 17 2015".
-#.
 #: js/ui/dateMenu.js:99
 msgid "%B %-d %Y"
 msgstr "%-d %B %Y"
@@ -1683,18 +1701,19 @@ msgstr "%-d %B %Y"
 #. Translators: This is the accessible name of the date button shown
 #. * below the time in the shell; it should combine the weekday and the
 #. * date, e.g. "Tuesday February 17 2015".
-#.
 #: js/ui/dateMenu.js:106
 msgid "%A %B %e %Y"
 msgstr "%A, %-d %B %Y"
 
-#. Translators: Shown on calendar heading when selected day occurs on current year
+#. Translators: Shown on calendar heading when selected day occurs on current
+#. year
 #: js/ui/dateMenu.js:173
 msgctxt "calendar heading"
 msgid "%B %-d"
 msgstr "%-d %B"
 
-#. Translators: Shown on calendar heading when selected day occurs on different year
+#. Translators: Shown on calendar heading when selected day occurs on
+#. different year
 #: js/ui/dateMenu.js:176
 msgctxt "calendar heading"
 msgid "%B %-d %Y"
@@ -1710,7 +1729,6 @@ msgstr "Jutro"
 
 #. Translators: Shown in calendar event list for all day events
 #. * Keep it short, best if you can use less then 10 characters
-#.
 #: js/ui/dateMenu.js:217
 msgctxt "event list time"
 msgid "All Day"
@@ -1718,7 +1736,6 @@ msgstr "Cały dzień"
 
 #. Translators: Shown in calendar event list as the start/end of events
 #. * that only show day and month
-#.
 #: js/ui/dateMenu.js:239
 msgid "%m/%d"
 msgstr "%-d.%m"
@@ -1727,46 +1744,46 @@ msgstr "%-d.%m"
 msgid "No Events"
 msgstr "Brak wydarzeń"
 
-#: js/ui/dateMenu.js:412
+#: js/ui/dateMenu.js:411
 msgid "Add World Clocks…"
 msgstr "Dodaj zegar światowy…"
 
-#: js/ui/dateMenu.js:413
+#: js/ui/dateMenu.js:412
 msgid "World Clocks"
 msgstr "Zegar światowy"
 
-#: js/ui/dateMenu.js:704
+#: js/ui/dateMenu.js:703
 msgid "Loading…"
 msgstr "Wczytywanie…"
 
-#: js/ui/dateMenu.js:714
+#: js/ui/dateMenu.js:713
 msgid "Go Online for Weather Information"
 msgstr "Prognoza pogody wymaga połączenia z Internetem"
 
-#: js/ui/dateMenu.js:716
+#: js/ui/dateMenu.js:715
 msgid "Weather Information Unavailable"
 msgstr "Prognoza pogody jest niedostępna"
 
-#: js/ui/dateMenu.js:726
+#: js/ui/dateMenu.js:725
 msgid "Weather"
 msgstr "Pogoda"
 
-#: js/ui/dateMenu.js:728
+#: js/ui/dateMenu.js:727
 msgid "Select Weather Location…"
 msgstr "Wybierz położenie pogody…"
 
-#: js/ui/endSessionDialog.js:46
+#: js/ui/endSessionDialog.js:47
 #, javascript-format
 msgctxt "title"
 msgid "Log Out %s"
-msgstr "Wylogowanie użytkownika %s"
+msgstr "Wyloguj użytkownika %s"
 
-#: js/ui/endSessionDialog.js:47
+#: js/ui/endSessionDialog.js:48
 msgctxt "title"
 msgid "Log Out"
-msgstr "Wylogowanie"
+msgstr "Wyloguj się"
 
-#: js/ui/endSessionDialog.js:50
+#: js/ui/endSessionDialog.js:51
 #, javascript-format
 msgid "%s will be logged out automatically in %d second"
 msgid_plural "%s will be logged out automatically in %d seconds"
@@ -1774,7 +1791,7 @@ msgstr[0] "Użytkownik %s zostanie wylogowany za %d sekundę"
 msgstr[1] "Użytkownik %s zostanie wylogowany za %d sekundy"
 msgstr[2] "Użytkownik %s zostanie wylogowany za %d sekund"
 
-#: js/ui/endSessionDialog.js:56
+#: js/ui/endSessionDialog.js:57
 #, javascript-format
 msgid "You will be logged out automatically in %d second"
 msgid_plural "You will be logged out automatically in %d seconds"
@@ -1782,22 +1799,22 @@ msgstr[0] "Wylogowanie nastąpi za %d sekundę"
 msgstr[1] "Wylogowanie nastąpi za %d sekundy"
 msgstr[2] "Wylogowanie nastąpi za %d sekund"
 
-#: js/ui/endSessionDialog.js:63
+#: js/ui/endSessionDialog.js:64
 msgctxt "button"
 msgid "Log Out"
 msgstr "Wyloguj się"
 
-#: js/ui/endSessionDialog.js:69 js/ui/status/system.js:180
+#: js/ui/endSessionDialog.js:70 js/ui/status/system.js:180
 msgctxt "title"
 msgid "Power Off"
-msgstr "Wyłączenie komputera"
+msgstr "Wyłącz komputer"
 
-#: js/ui/endSessionDialog.js:70
+#: js/ui/endSessionDialog.js:71
 msgctxt "title"
 msgid "Install Updates & Power Off"
-msgstr "Instalacja aktualizacji i wyłączenie komputera"
+msgstr "Zainstaluj aktualizacje i wyłącz komputer"
 
-#: js/ui/endSessionDialog.js:73
+#: js/ui/endSessionDialog.js:74
 #, javascript-format
 msgid "The system will power off automatically in %d second"
 msgid_plural "The system will power off automatically in %d seconds"
@@ -1805,27 +1822,27 @@ msgstr[0] "Wyłączenie komputera nastąpi za %d sekundę"
 msgstr[1] "Wyłączenie komputera nastąpi za %d sekundy"
 msgstr[2] "Wyłączenie komputera nastąpi za %d sekund"
 
-#: js/ui/endSessionDialog.js:77 js/ui/endSessionDialog.js:96
+#: js/ui/endSessionDialog.js:78 js/ui/endSessionDialog.js:97
 msgctxt "checkbox"
 msgid "Install pending software updates"
 msgstr "Zainstaluj oczekujące aktualizacje oprogramowania"
 
-#: js/ui/endSessionDialog.js:81
+#: js/ui/endSessionDialog.js:82
 msgctxt "button"
 msgid "Power Off"
 msgstr "Wyłącz komputer"
 
-#: js/ui/endSessionDialog.js:88
-msgctxt "title"
-msgid "Restart"
-msgstr "Ponowne uruchomienie"
-
 #: js/ui/endSessionDialog.js:89
 msgctxt "title"
-msgid "Install Updates & Restart"
-msgstr "Instalacja aktualizacji i ponowne uruchomienie"
+msgid "Restart"
+msgstr "Uruchom ponownie"
 
-#: js/ui/endSessionDialog.js:92
+#: js/ui/endSessionDialog.js:90
+msgctxt "title"
+msgid "Install Updates & Restart"
+msgstr "Zainstaluj aktualizacje i uruchom ponownie"
+
+#: js/ui/endSessionDialog.js:93
 #, javascript-format
 msgid "The system will restart automatically in %d second"
 msgid_plural "The system will restart automatically in %d seconds"
@@ -1833,95 +1850,92 @@ msgstr[0] "Ponowne uruchomienie komputera nastąpi za %d sekundę"
 msgstr[1] "Ponowne uruchomienie komputera nastąpi za %d sekundy"
 msgstr[2] "Ponowne uruchomienie komputera nastąpi za %d sekund"
 
-#: js/ui/endSessionDialog.js:100
+#: js/ui/endSessionDialog.js:101
 msgctxt "button"
 msgid "Restart"
 msgstr "Uruchom ponownie"
 
-#: js/ui/endSessionDialog.js:108
+#: js/ui/endSessionDialog.js:109
 msgctxt "title"
 msgid "Restart & Install Updates"
-msgstr "Ponowne uruchomienie i instalacja aktualizacji"
+msgstr "Uruchom ponownie i zainstaluj aktualizacje"
 
-#: js/ui/endSessionDialog.js:111
+#: js/ui/endSessionDialog.js:112
 #, javascript-format
 msgid "The system will automatically restart and install updates in %d second"
 msgid_plural ""
 "The system will automatically restart and install updates in %d seconds"
 msgstr[0] ""
-"Ponowne uruchomienie komputera i instalacja aktualizacji nastąpi za "
-"%d sekundę"
+"Ponowne uruchomienie komputera i instalacja aktualizacji nastąpi za %d sekundę"
 msgstr[1] ""
-"Ponowne uruchomienie komputera i instalacja aktualizacji nastąpi za "
-"%d sekundy"
+"Ponowne uruchomienie komputera i instalacja aktualizacji nastąpi za %d sekundy"
 msgstr[2] ""
 "Ponowne uruchomienie komputera i instalacja aktualizacji nastąpi za %d sekund"
 
-#: js/ui/endSessionDialog.js:118
+#: js/ui/endSessionDialog.js:119
 msgctxt "button"
 msgid "Restart & Install"
 msgstr "Uruchom ponownie i zainstaluj"
 
-#: js/ui/endSessionDialog.js:120
+#: js/ui/endSessionDialog.js:121
 msgctxt "button"
 msgid "Install & Power Off"
 msgstr "Zainstaluj i wyłącz komputer"
 
-#: js/ui/endSessionDialog.js:121
+#: js/ui/endSessionDialog.js:122
 msgctxt "checkbox"
 msgid "Power off after updates are installed"
 msgstr "Wyłącz komputer po zainstalowaniu aktualizacji"
 
-#: js/ui/endSessionDialog.js:262
+#: js/ui/endSessionDialog.js:263
 msgid "Low battery power: please plug in before installing updates"
 msgstr ""
 "Niski poziom naładowania baterii: proszę podłączyć urządzenie do prądu przed "
 "instalowaniem aktualizacji"
 
-#: js/ui/endSessionDialog.js:271
+#: js/ui/endSessionDialog.js:272
 msgid "Some applications are busy or have unsaved work"
 msgstr "Niektóre aplikacje są zajęte lub mają niezapisane dane"
 
-#: js/ui/endSessionDialog.js:276
+#: js/ui/endSessionDialog.js:277
 msgid "Other users are logged in"
 msgstr "Inni użytkownicy są zalogowani"
 
-#: js/ui/endSessionDialog.js:432
+#: js/ui/endSessionDialog.js:436
 msgctxt "button"
 msgid "Boot Options"
 msgstr "Opcje uruchamiania"
 
 #. Translators: Remote here refers to a remote session, like a ssh login
-#: js/ui/endSessionDialog.js:637
+#: js/ui/endSessionDialog.js:641
 #, javascript-format
 msgid "%s (remote)"
 msgstr "%s (zdalnie)"
 
 #. Translators: Console here refers to a tty like a VT console
-#: js/ui/endSessionDialog.js:640
+#: js/ui/endSessionDialog.js:644
 #, javascript-format
 msgid "%s (console)"
 msgstr "%s (konsola)"
 
-#: js/ui/extensionDownloader.js:280
+#: js/ui/extensionDownloader.js:310
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: js/ui/extensionDownloader.js:286
+#: js/ui/extensionDownloader.js:316
 msgid "Install Extension"
-msgstr "Instalacja rozszerzenia"
+msgstr "Zainstaluj rozszerzenie"
 
-#: js/ui/extensionDownloader.js:287
+#: js/ui/extensionDownloader.js:317
 #, javascript-format
 msgid "Download and install “%s” from extensions.gnome.org?"
-msgstr ""
-"Pobrać i zainstalować rozszerzenie „%s” z witryny extensions.gnome.org?"
+msgstr "Pobrać i zainstalować rozszerzenie „%s” z witryny extensions.gnome.org?"
 
-#: js/ui/extensionSystem.js:354
+#: js/ui/extensionSystem.js:356
 msgid "Extension Updates Available"
 msgstr "Dostępne są aktualizacje rozszerzeń"
 
-#: js/ui/extensionSystem.js:355
+#: js/ui/extensionSystem.js:357
 msgid "Extension updates are ready to be installed"
 msgstr "Aktualizacje rozszerzeń są gotowe do zainstalowania"
 
@@ -1943,7 +1957,7 @@ msgstr "Aplikacja prosi o wyłączenie skrótów"
 #: js/ui/inhibitShortcutsDialog.js:81
 #, javascript-format
 msgid "You can restore shortcuts by pressing %s"
-msgstr "Można je włączyć naciskając klawisze %s"
+msgstr "Można je włączyć, naciskając klawisze %s"
 
 #: js/ui/kbdA11yDialog.js:34
 msgid "Slow Keys Turned On"
@@ -1971,17 +1985,17 @@ msgstr "Wyłączono trwałe klawisze"
 
 #: js/ui/kbdA11yDialog.js:45
 msgid ""
-"You just pressed the Shift key 5 times in a row. This is the shortcut for "
-"the Sticky Keys feature, which affects the way your keyboard works."
+"You just pressed the Shift key 5 times in a row. This is the shortcut for the "
+"Sticky Keys feature, which affects the way your keyboard works."
 msgstr ""
 "Przyciśnięto klawisz Shift pięć razy z rzędu. Jest to skrót klawiszowy dla "
 "funkcji trwałych klawiszy, która wpływa na sposób pracy klawiatury."
 
 #: js/ui/kbdA11yDialog.js:47
 msgid ""
-"You just pressed two keys at once, or pressed the Shift key 5 times in a "
-"row. This turns off the Sticky Keys feature, which affects the way your "
-"keyboard works."
+"You just pressed two keys at once, or pressed the Shift key 5 times in a row. "
+"This turns off the Sticky Keys feature, which affects the way your keyboard "
+"works."
 msgstr ""
 "Przyciśnięto dwa klawisze naraz lub przyciśnięto klawisz Shift pięć razy "
 "z rzędu. Wyłącza to funkcję trwałych klawiszy, która wpływa na sposób pracy "
@@ -2061,19 +2075,11 @@ msgstr "Wyświetl źródło"
 msgid "Web Page"
 msgstr "Strona WWW"
 
-#: js/ui/main.js:298
-msgid "System was put in unsafe mode"
-msgstr "System został przełączony w tryb niezabezpieczony"
-
-#: js/ui/main.js:299
-msgid "Apps now have unrestricted access"
-msgstr "Aplikacje mają teraz nieograniczony dostęp"
-
-#: js/ui/main.js:360
+#: js/ui/main.js:309
 msgid "Logged in as a privileged user"
 msgstr "Zalogowano jako uprawniony użytkownik"
 
-#: js/ui/main.js:361
+#: js/ui/main.js:310
 msgid ""
 "Running a session as a privileged user should be avoided for security "
 "reasons. If possible, you should log in as a normal user."
@@ -2081,17 +2087,25 @@ msgstr ""
 "Należy unikać działania jako uprawniony użytkownik z powodów bezpieczeństwa. "
 "Jeśli to możliwe, należy zalogować się jako zwykły użytkownik."
 
-#: js/ui/main.js:409
+#: js/ui/main.js:348
+msgid "System was put in unsafe mode"
+msgstr "System został przełączony w tryb niezabezpieczony"
+
+#: js/ui/main.js:349
+msgid "Apps now have unrestricted access"
+msgstr "Aplikacje mają teraz nieograniczony dostęp"
+
+#: js/ui/main.js:403
 msgid "Screen Lock disabled"
 msgstr "Blokada ekranu jest wyłączona"
 
-#: js/ui/main.js:410
+#: js/ui/main.js:404
 msgid "Screen Locking requires the GNOME display manager"
 msgstr "Blokowanie ekranu wymaga menedżera wyświetlania GNOME"
 
 #. Translators: this is the string displayed in the header when a message
 #. source doesn't have a name
-#: js/ui/messageList.js:405
+#: js/ui/messageList.js:407
 msgid "Unknown App"
 msgstr "Nieznana aplikacja"
 
@@ -2111,11 +2125,11 @@ msgstr "Nieznany tytuł"
 #. in the search entry when no search is
 #. active; it should not exceed ~30
 #. characters.
-#: js/ui/overviewControls.js:331
+#: js/ui/overviewControls.js:332
 msgid "Type to search"
 msgstr "Pisz, aby wyszukać"
 
-#: js/ui/overviewControls.js:396
+#: js/ui/overviewControls.js:399
 msgid "Apps"
 msgstr "Aplikacje"
 
@@ -2147,7 +2161,7 @@ msgstr "Przydzielenie klawiszy"
 
 #: js/ui/padOsd.js:743
 msgid "Edit…"
-msgstr "Modyfikuj…"
+msgstr "Edytuj…"
 
 #: js/ui/padOsd.js:791
 msgid "None"
@@ -2184,15 +2198,15 @@ msgstr "Górny pasek"
 msgid "Open menu"
 msgstr "Otwórz menu"
 
-#: js/ui/runDialog.js:74
+#: js/ui/runDialog.js:69
 msgid "Run a Command"
-msgstr "Proszę wprowadzić polecenie:"
+msgstr "Uruchom polecenie"
 
-#: js/ui/runDialog.js:93
+#: js/ui/runDialog.js:88
 msgid "Press ESC to close"
 msgstr "Naciśnij klawisz Esc, aby zamknąć"
 
-#: js/ui/screenShield.js:226
+#: js/ui/screenShield.js:230
 msgid "GNOME needs to lock the screen"
 msgstr "Środowisko GNOME musi zablokować ekran"
 
@@ -2201,130 +2215,131 @@ msgstr "Środowisko GNOME musi zablokować ekran"
 msgid "Screen Capture"
 msgstr "Przechwytywanie ekranu"
 
-#: js/ui/screenshot.js:1697
+#: js/ui/screenshot.js:1683
 msgid "Selection"
 msgstr "Zaznaczenie"
 
-#: js/ui/screenshot.js:1707
+#: js/ui/screenshot.js:1693
 msgid "Area Selection"
 msgstr "Wybór obszaru"
 
-#: js/ui/screenshot.js:1712
+#: js/ui/screenshot.js:1698
 msgid "Screen"
 msgstr "Ekran"
 
-#: js/ui/screenshot.js:1722
+#: js/ui/screenshot.js:1708
 msgid "Screen Selection"
 msgstr "Wybór ekranu"
 
-#: js/ui/screenshot.js:1727
+#: js/ui/screenshot.js:1713
 msgid "Window"
 msgstr "Okno"
 
-#: js/ui/screenshot.js:1737
+#: js/ui/screenshot.js:1723
 msgid "Window Selection"
 msgstr "Wybór okna"
 
-#: js/ui/screenshot.js:1762 js/ui/status/system.js:117
+#: js/ui/screenshot.js:1748 js/ui/status/system.js:117
 msgid "Take Screenshot"
 msgstr "Wykonaj zrzut ekranu"
 
-#: js/ui/screenshot.js:1778
+#: js/ui/screenshot.js:1764
 msgid "Record Screen"
 msgstr "Nagraj ekran"
 
 #. Translators: since this string refers to an action,
 #. it needs to be phrased as a verb.
-#: js/ui/screenshot.js:1795
+#: js/ui/screenshot.js:1781
 msgid "Capture"
 msgstr "Wykonaj"
 
-#: js/ui/screenshot.js:1817
+# Jako dołącz kursor do zrzutu ekranu
+#: js/ui/screenshot.js:1803
 msgid "Show Pointer"
-msgstr "Widoczny kursor"
+msgstr "Dołącz kursor"
 
 #. Translators: this is the folder where recorded
 #. screencasts are stored.
-#: js/ui/screenshot.js:2450
+#: js/ui/screenshot.js:2436
 msgid "Screencasts"
 msgstr "Nagrania ekranu"
 
 #. Translators: this is a filename used for screencast
 #. * recording, where "%d" and "%t" date and time, e.g.
 #. * "Screencast From 07-17-2013 10:00:46 PM"
-#: js/ui/screenshot.js:2455
+#: js/ui/screenshot.js:2441
 #, no-c-format
 msgid "Screencast From %d %t"
 msgstr "Nagranie ekranu z %d %t"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2501
+#: js/ui/screenshot.js:2487
 msgid "Screencast Recorded"
 msgstr "Nagrano ekran"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2514
+#: js/ui/screenshot.js:2500
 msgid "Screencast Failed to Start"
 msgstr "Rozpoczęcie nagrania ekranu się nie powiodło"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2520
+#: js/ui/screenshot.js:2506
 msgid "Screencast Failed: Out of Disk Space"
 msgstr "Nagranie ekranu się nie powiodło: brak miejsca na dysku"
 
 #. We can encourage user to try again on service crashes since the
 #. recorder will auto-blocklist the pipeline that crashed.
 #. Translators: notification title.
-#: js/ui/screenshot.js:2526
+#: js/ui/screenshot.js:2512
 msgid "Screencast Failed, Please Try Again"
 msgstr "Nagranie ekranu się nie powiodło, proszę spróbować ponownie"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2529
+#: js/ui/screenshot.js:2515
 msgid "Screencast Failed"
 msgstr "Nagranie ekranu się nie powiodło"
 
 #. Translators: notification body when a screencast was recorded.
-#: js/ui/screenshot.js:2542
+#: js/ui/screenshot.js:2528
 msgid "Click here to view the video"
 msgstr "Kliknij tutaj, aby wyświetlić wideo"
 
 #. Translators: button on the screencast notification.
 #. Translators: button on the screenshot notification.
-#: js/ui/screenshot.js:2550 js/ui/screenshot.js:2773
+#: js/ui/screenshot.js:2536 js/ui/screenshot.js:2759
 msgid "Show in Files"
-msgstr "Wyświetl w Menedżerze plików"
+msgstr "Wyświetl w Plikach"
 
 #. Translators: this is the name of the file that the screenshot is
 #. saved to. The placeholder is a timestamp, e.g. "2017-05-21 12-24-03".
-#: js/ui/screenshot.js:2719
+#: js/ui/screenshot.js:2705
 #, javascript-format
 msgid "Screenshot From %s"
 msgstr "Zrzut ekranu z %s"
 
 #. Translators: notification title.
-#: js/ui/screenshot.js:2763
+#: js/ui/screenshot.js:2749
 msgid "Screenshot Captured"
 msgstr "Wykonano zrzut ekranu"
 
 #. Translators: notification body when a screenshot was captured.
-#: js/ui/screenshot.js:2765
+#: js/ui/screenshot.js:2751
 msgid "You can paste the image from the clipboard"
 msgstr "Można wkleić obraz ze schowka"
 
-#: js/ui/screenshot.js:2824 js/ui/screenshot.js:2987
+#: js/ui/screenshot.js:2810 js/ui/screenshot.js:2973
 msgid "Screenshot taken"
 msgstr "Wykonano zrzut ekranu"
 
-#: js/ui/search.js:887
+#: js/ui/search.js:874
 msgid "Searching"
 msgstr "Wyszukiwanie"
 
-#: js/ui/search.js:890
+#: js/ui/search.js:877
 msgid "No results"
 msgstr "Brak wyników"
 
-#: js/ui/search.js:1026
+#: js/ui/search.js:1014
 #, javascript-format
 msgid "%d more"
 msgid_plural "%d more"
@@ -2356,28 +2371,27 @@ msgstr "Ukryj tekst"
 msgid "Caps lock is on"
 msgstr "Klawisz Caps Lock jest włączony"
 
-#: js/ui/shellMountOperation.js:303
+#: js/ui/shellMountOperation.js:301
 msgid "Hidden Volume"
 msgstr "Ukryty wolumin"
 
-#: js/ui/shellMountOperation.js:306
+#: js/ui/shellMountOperation.js:304
 msgid "Windows System Volume"
 msgstr "Systemowy wolumin Windows"
 
-#: js/ui/shellMountOperation.js:309
+#: js/ui/shellMountOperation.js:307
 msgid "Uses Keyfiles"
 msgstr "Używa plików kluczy"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:317
+#: js/ui/shellMountOperation.js:315
 #, javascript-format
-msgid ""
-"To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
+msgid "To unlock a volume that uses keyfiles, use the <i>%s</i> utility instead"
 msgstr ""
 "Do odblokowania woluminu używającego plików kluczy należy użyć narzędzia "
 "<i>%s</i>"
 
-#: js/ui/shellMountOperation.js:321
+#: js/ui/shellMountOperation.js:319
 msgid ""
 "You need an external utility like <i>Disks</i> to unlock a volume that uses "
 "keyfiles"
@@ -2385,25 +2399,25 @@ msgstr ""
 "Do odblokowania woluminu używającego plików kluczy potrzeba zewnętrznego "
 "narzędzia, takiego jak <i>Dyski</i>"
 
-#: js/ui/shellMountOperation.js:329
+#: js/ui/shellMountOperation.js:327
 msgid "PIM Number"
 msgstr "Numer PIM"
 
-#: js/ui/shellMountOperation.js:388
+#: js/ui/shellMountOperation.js:386
 msgid "Remember Password"
 msgstr "Zapamiętaj hasło"
 
-#: js/ui/shellMountOperation.js:403
+#: js/ui/shellMountOperation.js:401
 msgid "Unlock"
 msgstr "Odblokuj"
 
 #. Translators: %s is the Disks application
-#: js/ui/shellMountOperation.js:417
+#: js/ui/shellMountOperation.js:415
 #, javascript-format
 msgid "Open %s"
 msgstr "Otwórz aplikację %s"
 
-#: js/ui/shellMountOperation.js:453
+#: js/ui/shellMountOperation.js:451
 msgid "The PIM must be a number or empty"
 msgstr "PIM musi być numerem lub być pusty"
 
@@ -2413,7 +2427,7 @@ msgstr "Wysoki kontrast"
 
 #: js/ui/status/accessibility.js:48 js/ui/status/accessibility.js:169
 msgid "Zoom"
-msgstr "Powiększanie"
+msgstr "Przybliżenie"
 
 #: js/ui/status/accessibility.js:55 js/ui/status/accessibility.js:221
 msgid "Screen Reader"
@@ -2451,7 +2465,7 @@ msgstr "Ustawienia ułatwień dostępu"
 msgid "Large Text"
 msgstr "Duży tekst"
 
-#: js/ui/status/autoRotate.js:14
+#: js/ui/status/autoRotate.js:12
 msgid "Auto Rotate"
 msgstr "Automatyczne obracanie"
 
@@ -2470,7 +2484,7 @@ msgstr "Ustawienia aplikacji"
 
 #: js/ui/status/backgroundApps.js:238
 msgid "No Background Apps"
-msgstr "Nie ma aplikacji w tle"
+msgstr "Brak aplikacji w tle"
 
 #: js/ui/status/backgroundApps.js:240
 #, javascript-format
@@ -2496,11 +2510,11 @@ msgstr "Niska"
 msgid "High"
 msgstr "Wysoka"
 
-#: js/ui/status/backlight.js:158 js/ui/status/keyboard.js:877
+#: js/ui/status/backlight.js:156 js/ui/status/keyboard.js:877
 msgid "Keyboard"
 msgstr "Klawiatura"
 
-#: js/ui/status/backlight.js:160
+#: js/ui/status/backlight.js:158
 msgid "Open keyboard brightness menu"
 msgstr "Otwórz menu jasności klawiatury"
 
@@ -2528,7 +2542,7 @@ msgstr "Bluetooth"
 msgid "Open Bluetooth menu"
 msgstr "Otwórz menu Bluetooth"
 
-#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1939
+#: js/ui/status/bluetooth.js:303 js/ui/status/network.js:1949
 msgid "Bluetooth Settings"
 msgstr "Ustawienia Bluetooth"
 
@@ -2625,7 +2639,9 @@ msgstr "niezabezpieczona"
 msgid "Signal strength %s%%"
 msgstr "siła sygnału: %s%%"
 
-#. translators: The first placeholder is the network name, the second and indication whether it is secure, and the last the signal strength indication
+#. translators: The first placeholder is the network name, the second and
+#. indication whether it is secure, and the last the signal strength
+#. indication
 #: js/ui/status/network.js:1064
 #, javascript-format
 msgid "%s, %s, %s"
@@ -2637,7 +2653,7 @@ msgstr "%s, %s, %s"
 msgid "%s Hotspot"
 msgstr "Hotspot %s"
 
-#: js/ui/status/network.js:1448
+#: js/ui/status/network.js:1457
 #, javascript-format
 msgid "%d connected"
 msgid_plural "%d connected"
@@ -2645,81 +2661,81 @@ msgstr[0] "%d połączone"
 msgstr[1] "%d połączone"
 msgstr[2] "%d połączonych"
 
-#: js/ui/status/network.js:1546 js/ui/status/network.js:1563
+#: js/ui/status/network.js:1555 js/ui/status/network.js:1572
 msgid "VPN"
 msgstr "VPN"
 
-#: js/ui/status/network.js:1547
+#: js/ui/status/network.js:1556
 msgid "Open VPN menu"
 msgstr "Otwórz menu sieci VPN"
 
-#: js/ui/status/network.js:1548
+#: js/ui/status/network.js:1557
 msgid "VPN Settings"
 msgstr "Ustawienia sieci VPN"
 
-#: js/ui/status/network.js:1808
+#: js/ui/status/network.js:1818
 msgid "Wi–Fi"
 msgstr "Wi-Fi"
 
-#: js/ui/status/network.js:1809
+#: js/ui/status/network.js:1819
 msgid "Open Wi–Fi menu"
 msgstr "Otwórz menu sieci Wi-Fi"
 
-#: js/ui/status/network.js:1811
+#: js/ui/status/network.js:1821
 msgid "All Networks"
 msgstr "Wszystkie sieci"
 
-#: js/ui/status/network.js:1921
+#: js/ui/status/network.js:1931
 msgid "Wired Connections"
 msgstr "Połączenia przewodowe"
 
-#: js/ui/status/network.js:1922
+#: js/ui/status/network.js:1932
 msgid "Open wired connections menu"
 msgstr "Otwórz menu połączeń przewodowych"
 
-#: js/ui/status/network.js:1923
+#: js/ui/status/network.js:1933
 msgid "Wired Settings"
 msgstr "Ustawienia sieci przewodowej"
 
-#: js/ui/status/network.js:1937
+#: js/ui/status/network.js:1947
 msgid "Bluetooth Tethers"
 msgstr "Połączenia Bluetooth"
 
-#: js/ui/status/network.js:1938
+#: js/ui/status/network.js:1948
 msgid "Open Bluetooth tethers menu"
 msgstr "Otwórz menu połączeń Bluetooth"
 
 #. Translators: "Tether" from "Bluetooth Tether"
-#: js/ui/status/network.js:1945
+#: js/ui/status/network.js:1955
 msgid "Tether"
 msgstr "Połączenie"
 
-#: js/ui/status/network.js:1958
+#: js/ui/status/network.js:1968
 msgid "Mobile Connections"
 msgstr "Połączenia komórkowe"
 
-#: js/ui/status/network.js:1959
+#: js/ui/status/network.js:1969
 msgid "Open mobile connections menu"
 msgstr "Otwórz menu połączeń komórkowych"
 
-#: js/ui/status/network.js:1961
+#: js/ui/status/network.js:1971
 msgid "Mobile Broadband Settings"
 msgstr "Ustawienia sieci komórkowej"
 
 #. Translators: "Mobile" from "Mobile Broadband"
-#: js/ui/status/network.js:1970
+#: js/ui/status/network.js:1980
 msgid "Mobile"
 msgstr "Sieć komórkowa"
 
-#: js/ui/status/network.js:2004
+#: js/ui/status/network.js:2014
 msgid "Sign in to Network"
 msgstr "Logowanie do sieci"
 
-#: js/ui/status/network.js:2191
+#: js/ui/status/network.js:2201
 msgid "Connection failed"
 msgstr "Połączenie się nie powiodło"
 
-#: js/ui/status/network.js:2192
+#: js/ui/status/network.js:2202
 msgid "Activation of network connection failed"
 msgstr "Włączenie połączenia sieciowego się nie powiodło"
 
@@ -2773,7 +2789,7 @@ msgstr "Zatrzymaj nagrywanie ekranu"
 msgid "Stop Screen Sharing"
 msgstr "Zatrzymaj udostępnianie ekranu"
 
-#: js/ui/status/rfkill.js:97
+#: js/ui/status/rfkill.js:114
 msgid "Airplane Mode"
 msgstr "Tryb samolotowy"
 
@@ -2797,11 +2813,11 @@ msgstr "Wyłącz komputer…"
 msgid "Log Out…"
 msgstr "Wyloguj się…"
 
-#: js/ui/status/system.js:204 js/ui/unlockDialog.js:672
+#: js/ui/status/system.js:204 js/ui/unlockDialog.js:765
 msgid "Switch User…"
 msgstr "Przełącz użytkownika…"
 
-#: js/ui/status/system.js:248
+#: js/ui/status/system.js:246
 msgctxt "action"
 msgid "Lock Screen"
 msgstr "Zablokuj ekran"
@@ -2815,8 +2831,8 @@ msgid ""
 "New device has been detected while you were away. Please disconnect and "
 "reconnect the device to start using it."
 msgstr ""
-"Podczas nieobecności wykryto nowe urządzenie. Proszę je rozłączyć "
-"i podłączyć ponownie, aby zacząć je używać."
+"Podczas nieobecności wykryto nowe urządzenie. Proszę je rozłączyć i podłączyć "
+"ponownie, aby zacząć go używać."
 
 #: js/ui/status/thunderbolt.js:314
 msgid "Unauthorized Thunderbolt device"
@@ -2871,28 +2887,24 @@ msgstr "Otwórz menu wejścia dźwięku"
 
 #. Translators: this is for display mirroring i.e. cloning.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:20
 msgid "Mirror"
 msgstr "Ten sam obraz"
 
 #. Translators: this is for the desktop spanning displays.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:29
 msgid "Join Displays"
-msgstr "Połączone ekrany"
+msgstr "Połączone"
 
 #. Translators: this is for using only external displays.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:39
 msgid "External Only"
 msgstr "Tylko zewnętrzny"
 
 #. Translators: this is for using only the laptop display.
 #. * Try to keep it under around 15 characters.
-#.
 #: js/ui/switchMonitor.js:47
 msgid "Built-in Only"
 msgstr "Tylko wbudowany"
@@ -2903,29 +2915,29 @@ msgstr "Opcje odblokowywania"
 
 #. Translators: This is a time format for a date in
 #. long format
-#: js/ui/unlockDialog.js:420
+#: js/ui/unlockDialog.js:418
 msgid "%A %B %-d"
 msgstr "%A, %-d %B"
 
-#: js/ui/unlockDialog.js:435
+#: js/ui/unlockDialog.js:433
 msgid "Swipe up"
 msgstr "Przeciągnij w górę"
 
-#: js/ui/unlockDialog.js:437
+#: js/ui/unlockDialog.js:435
 msgid "Click or press a key"
 msgstr "Kliknij lub naciśnij klawisz"
 
-#: js/ui/unlockDialog.js:653
+#: js/ui/unlockDialog.js:746
 msgid "Unlock Window"
 msgstr "Okno odblokowania"
 
-#: js/ui/unlockDialog.js:667
+#: js/ui/unlockDialog.js:760
 msgid "Log in as another user"
 msgstr "Zaloguj się jako inny użytkownik"
 
-#: js/ui/unlockDialog.js:695
+#: js/ui/unlockDialog.js:788
 msgid "Background Authentication Methods"
-msgstr "Metody uwierzytelniania w tle"
+msgstr "Metody uwierzytelniania w tle"
 
 #: js/ui/welcomeDialog.js:47
 #, javascript-format
@@ -2935,7 +2947,7 @@ msgstr "GNOME %s"
 #: js/ui/welcomeDialog.js:51
 #, javascript-format
 msgid "Welcome to %s"
-msgstr "Witamy w systemie %s"
+msgstr "%s – Witamy!"
 
 #: js/ui/welcomeDialog.js:52
 msgid "If you want to learn your way around, check out the tour"
@@ -2948,7 +2960,7 @@ msgstr "Rozpocznij przewodnik"
 #: js/ui/windowAttentionHandler.js:18
 #, javascript-format
 msgid "“%s” is ready"
-msgstr "Aplikacja %s jest gotowa"
+msgstr "Okno „%s” jest gotowe"
 
 #. Translators: This string should be shorter than 30 characters
 #: js/ui/windowManager.js:60
@@ -2976,7 +2988,7 @@ msgstr[2] "Zmienione ustawienia zostaną przywrócone za %d sekund"
 #: js/ui/windowManager.js:490
 #, javascript-format
 msgid "%d × %d"
-msgstr "%d×%d"
+msgstr "%d × %d"
 
 #. Translators: entry in the window right click menu.
 #: js/ui/windowMenu.js:27
@@ -3078,7 +3090,7 @@ msgstr "Wyświetla listę możliwych trybów"
 
 #: src/main.c:539
 msgid "Force animations to be enabled"
-msgstr "Wymusza wyłączenie animacji"
+msgstr "Wymusza włączenie animacji"
 
 #: src/shell-app.c:264
 msgctxt "program"
@@ -3149,8 +3161,8 @@ msgstr "Opis"
 #, c-format
 msgid ""
 "UUID is a globally-unique identifier for your extension.\n"
-"This should be in the format of an email address "
-"(clicktofocus@janedoe.example.com)\n"
+"This should be in the format of an email address (clicktofocus@janedoe."
+"example.com)\n"
 msgstr ""
 "UUID to globalnie unikalny identyfikator rozszerzenia.\n"
 "Musi być w formacie adresu e-mail (kliknięcie-aktywuje@alicja.example.com)\n"
@@ -3465,7 +3477,7 @@ msgstr "PLIK…"
 
 #: subprojects/extensions-tool/src/command-upload.c:443
 msgid "Upload new extension versions"
-msgstr "Wysyłanie nowych wersji rozszerzeń"
+msgstr "Wysyła nowe wersje rozszerzeń"
 
 #: subprojects/extensions-tool/src/command-upload.c:461
 msgid "Only one of --password and --password-file can be used"
@@ -3481,7 +3493,7 @@ msgstr "Nie podano plików"
 
 #: subprojects/extensions-tool/src/main.c:78
 msgid "Do not print error messages"
-msgstr "Bez wyświetlania komunikatów o błędach"
+msgstr "Nie wyświetla komunikatów o błędach"
 
 #: subprojects/extensions-tool/src/main.c:251
 msgid "Path"
@@ -3680,8 +3692,8 @@ msgstr "Dźwięki systemowe"
 #~ "The installed version of this extension (%s) is incompatible with the "
 #~ "current version of GNOME (%s). The extension has been disabled."
 #~ msgstr ""
-#~ "Zainstalowana wersja tego rozszerzenia (%s) jest niezgodna z obecną "
-#~ "wersją środowiska GNOME (%s). Rozszerzenie zostało wyłączone."
+#~ "Zainstalowana wersja tego rozszerzenia (%s) jest niezgodna z obecną wersją "
+#~ "środowiska GNOME (%s). Rozszerzenie zostało wyłączone."
 
 #, javascript-format
 #~ msgid ""
@@ -3692,9 +3704,9 @@ msgstr "Dźwięki systemowe"
 #~ "środowiska GNOME (%s). Rozszerzenie zostało wyłączone."
 
 #~ msgid ""
-#~ "An error has occurred in this extension. This could cause issues "
-#~ "elsewhere in the system. It is recommended to turn the extension off "
-#~ "until the error is resolved."
+#~ "An error has occurred in this extension. This could cause issues elsewhere "
+#~ "in the system. It is recommended to turn the extension off until the error "
+#~ "is resolved."
 #~ msgstr ""
 #~ "W tym rozszerzeniu wystąpił błąd. Może to powodować problemy w innym "
 #~ "miejscu systemu. Zalecane jest wyłączenie rozszerzenia do czasu "
@@ -3712,8 +3724,8 @@ msgstr "Dźwięki systemowe"
 #~ msgstr "Usunąć rozszerzenie „%s”?"
 
 #~ msgid ""
-#~ "If you remove the extension, you need to return to download it if you "
-#~ "want to enable it again"
+#~ "If you remove the extension, you need to return to download it if you want "
+#~ "to enable it again"
 #~ msgstr ""
 #~ "Po usunięciu rozszerzenia jego ponowne włączenie będzie wymagało pobrania "
 #~ "od nowa"
@@ -3735,11 +3747,9 @@ msgstr "Dźwięki systemowe"
 #, javascript-format
 #~ msgid "%d extension will be updated on next login."
 #~ msgid_plural "%d extensions will be updated on next login."
-#~ msgstr[0] ""
-#~ "%d rozszerzenie zostanie zaktualizowane po następnym zalogowaniu."
+#~ msgstr[0] "%d rozszerzenie zostanie zaktualizowane po następnym zalogowaniu."
 #~ msgstr[1] "%d rozszerzenia zostaną zaktualizowane po następnym zalogowaniu."
-#~ msgstr[2] ""
-#~ "%d rozszerzeń zostanie zaktualizowanych po następnym zalogowaniu."
+#~ msgstr[2] "%d rozszerzeń zostanie zaktualizowanych po następnym zalogowaniu."
 
 #~ msgid "Updates Details"
 #~ msgstr "Informacje o aktualizacji"
@@ -3747,8 +3757,8 @@ msgstr "Dźwięki systemowe"
 #~ msgid ""
 #~ "A new version of this extension is ready and will be loaded on next login."
 #~ msgstr ""
-#~ "Nowa wersja tego rozszerzenia jest gotowa i zostanie wczytana po "
-#~ "następnym zalogowaniu."
+#~ "Nowa wersja tego rozszerzenia jest gotowa i zostanie wczytana po następnym "
+#~ "zalogowaniu."
 
 #~ msgid "Extension Details"
 #~ msgstr "Informacje o rozszerzeniu"
@@ -3810,8 +3820,8 @@ msgstr "Dźwięki systemowe"
 #~ msgstr "Brak zainstalowanych rozszerzeń"
 
 #~ msgid ""
-#~ "To find and add extensions, visit <a href=\"https://"
-#~ "extensions.gnome.org\">extensions.gnome.org</a>."
+#~ "To find and add extensions, visit <a href=\"https://extensions.gnome."
+#~ "org\">extensions.gnome.org</a>."
 #~ msgstr ""
 #~ "Witryna <a href=\"https://extensions.gnome.org\">extensions.gnome.org</a> "
 #~ "umożliwia wyszukiwanie i dodawanie rozszerzeń."
@@ -3823,8 +3833,8 @@ msgstr "Dźwięki systemowe"
 #~ "We’re very sorry, but it was not possible to get the list of installed "
 #~ "extensions. Make sure you are logged into GNOME and try again."
 #~ msgstr ""
-#~ "Nie można wyświetlić listy zainstalowanych rozszerzeń. Proszę się "
-#~ "upewnić, że zalogowano w środowisku GNOME i spróbować ponownie."
+#~ "Nie można wyświetlić listy zainstalowanych rozszerzeń. Proszę się upewnić, "
+#~ "że zalogowano w środowisku GNOME i spróbować ponownie."
 
 #~ msgctxt "shortcut window"
 #~ msgid "General"
@@ -3850,9 +3860,6 @@ msgstr "Dźwięki systemowe"
 #~ msgid "%s has been pinned to the dash."
 #~ msgstr "Przypięto program „%s” do ulubionych."
 
-#~ msgid "Screencast ended unexpectedly"
-#~ msgstr "Nagranie ekranu zakończyło się niespodziewanie"
-
 #~ msgctxt "title"
 #~ msgid "Restart & Install Upgrade"
 #~ msgstr "Ponowne uruchomienie i instalacja aktualizacji"
@@ -3860,8 +3867,8 @@ msgstr "Dźwięki systemowe"
 #, javascript-format
 #~ msgid ""
 #~ "%s %s will be installed after restart. Upgrade installation can take a "
-#~ "long time: ensure that you have backed up and that the computer is "
-#~ "plugged in."
+#~ "long time: ensure that you have backed up and that the computer is plugged "
+#~ "in."
 #~ msgstr ""
 #~ "System %s %s zostanie zainstalowany po ponownym uruchomieniu. Instalacja "
 #~ "aktualizacji może zająć dużo czasu. Proszę się upewnić, że wykonano kopię "
